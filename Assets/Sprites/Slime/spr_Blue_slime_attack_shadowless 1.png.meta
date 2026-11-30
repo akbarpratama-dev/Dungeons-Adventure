@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: d5e290b71e9eb43c3af4c8bdf8306bee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 222788558768186990
+    second: spr_Blue_slime_attack_shadowless 1_0
+  - first:
+      213: 5873396382964634839
+    second: spr_Blue_slime_attack_shadowless 1_1
+  - first:
+      213: 8109792655330811385
+    second: spr_Blue_slime_attack_shadowless 1_2
+  - first:
+      213: -8776983247716256598
+    second: spr_Blue_slime_attack_shadowless 1_3
+  - first:
+      213: 234159994138850526
+    second: spr_Blue_slime_attack_shadowless 1_4
+  - first:
+      213: -5553250321702461178
+    second: spr_Blue_slime_attack_shadowless 1_5
+  - first:
+      213: -8672750025159906872
+    second: spr_Blue_slime_attack_shadowless 1_6
+  - first:
+      213: 6227823431694537476
+    second: spr_Blue_slime_attack_shadowless 1_7
+  - first:
+      213: -6649809071569426338
+    second: spr_Blue_slime_attack_shadowless 1_8
+  - first:
+      213: 7507957629056861506
+    second: spr_Blue_slime_attack_shadowless 1_9
+  - first:
+      213: -3829668471510435447
+    second: spr_Blue_slime_attack_shadowless 1_10
+  - first:
+      213: -5981265531585093770
+    second: spr_Blue_slime_attack_shadowless 1_11
+  - first:
+      213: 3044303640226542416
+    second: spr_Blue_slime_attack_shadowless 1_12
+  - first:
+      213: -3116402030046629313
+    second: spr_Blue_slime_attack_shadowless 1_13
+  - first:
+      213: -7550530530008828556
+    second: spr_Blue_slime_attack_shadowless 1_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6626698301871300800000000000000
+      internalID: 222788558768186990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_1
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 24
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d4dba744ee728150800000000000000
+      internalID: 5873396382964634839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_2
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 23
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd9017d375cb8070800000000000000
+      internalID: 8109792655330811385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 23
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa471581d34e13680800000000000000
+      internalID: -8776983247716256598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_4
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 23
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4f0472647ef3300800000000000000
+      internalID: 234159994138850526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_5
+      rect:
+        serializedVersion: 2
+        x: 342
+        y: 23
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601e91a3144eee2b0800000000000000
+      internalID: -5553250321702461178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_6
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 23
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c965946dc334a780800000000000000
+      internalID: -8672750025159906872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_7
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 35
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403d10a2a6cad6650800000000000000
+      internalID: 6227823431694537476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_8
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 35
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e582fe0b1e127b3a0800000000000000
+      internalID: -6649809071569426338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_9
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 35
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2454e9c4faf913860800000000000000
+      internalID: 7507957629056861506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_10
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 35
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9897b1cc0d84adac0800000000000000
+      internalID: -3829668471510435447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_11
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 35
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f159a60b64efca0800000000000000
+      internalID: -5981265531585093770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_12
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 26
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053b128080a8f3a20800000000000000
+      internalID: 3044303640226542416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_13
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 24
+        width: 21
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32b3c57dd050c4d0800000000000000
+      internalID: -3116402030046629313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_attack_shadowless 1_14
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 24
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475f415cc70273790800000000000000
+      internalID: -7550530530008828556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spr_Blue_slime_attack_shadowless 1_0: 222788558768186990
+      spr_Blue_slime_attack_shadowless 1_1: 5873396382964634839
+      spr_Blue_slime_attack_shadowless 1_10: -3829668471510435447
+      spr_Blue_slime_attack_shadowless 1_11: -5981265531585093770
+      spr_Blue_slime_attack_shadowless 1_12: 3044303640226542416
+      spr_Blue_slime_attack_shadowless 1_13: -3116402030046629313
+      spr_Blue_slime_attack_shadowless 1_14: -7550530530008828556
+      spr_Blue_slime_attack_shadowless 1_2: 8109792655330811385
+      spr_Blue_slime_attack_shadowless 1_3: -8776983247716256598
+      spr_Blue_slime_attack_shadowless 1_4: 234159994138850526
+      spr_Blue_slime_attack_shadowless 1_5: -5553250321702461178
+      spr_Blue_slime_attack_shadowless 1_6: -8672750025159906872
+      spr_Blue_slime_attack_shadowless 1_7: 6227823431694537476
+      spr_Blue_slime_attack_shadowless 1_8: -6649809071569426338
+      spr_Blue_slime_attack_shadowless 1_9: 7507957629056861506
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

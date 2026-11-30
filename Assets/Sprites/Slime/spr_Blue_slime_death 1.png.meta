@@ -1,0 +1,1861 @@
+fileFormatVersion: 2
+guid: 7c5c8f3a922c44fe3b90a3118b8f3f21
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8786540327244912288
+    second: spr_Blue_slime_death 1_0
+  - first:
+      213: 6021687953029172677
+    second: spr_Blue_slime_death 1_1
+  - first:
+      213: -8450490214517213279
+    second: spr_Blue_slime_death 1_2
+  - first:
+      213: 3909226060437677355
+    second: spr_Blue_slime_death 1_3
+  - first:
+      213: 8209796597958134947
+    second: spr_Blue_slime_death 1_4
+  - first:
+      213: -3434761012685943000
+    second: spr_Blue_slime_death 1_5
+  - first:
+      213: 190881468290781558
+    second: spr_Blue_slime_death 1_6
+  - first:
+      213: 8705356317625022523
+    second: spr_Blue_slime_death 1_7
+  - first:
+      213: 9147445038063045902
+    second: spr_Blue_slime_death 1_8
+  - first:
+      213: 3164349120536954324
+    second: spr_Blue_slime_death 1_9
+  - first:
+      213: 3666795304831279492
+    second: spr_Blue_slime_death 1_10
+  - first:
+      213: 4294170027177749412
+    second: spr_Blue_slime_death 1_11
+  - first:
+      213: 406459091747208344
+    second: spr_Blue_slime_death 1_12
+  - first:
+      213: 7229864004823946909
+    second: spr_Blue_slime_death 1_13
+  - first:
+      213: -6449135118109121724
+    second: spr_Blue_slime_death 1_14
+  - first:
+      213: -7761699740205003540
+    second: spr_Blue_slime_death 1_15
+  - first:
+      213: 8836245962637940926
+    second: spr_Blue_slime_death 1_16
+  - first:
+      213: 8272156152924547149
+    second: spr_Blue_slime_death 1_17
+  - first:
+      213: -3380863105365166365
+    second: spr_Blue_slime_death 1_18
+  - first:
+      213: 4402560205713431324
+    second: spr_Blue_slime_death 1_19
+  - first:
+      213: -8696754843210521476
+    second: spr_Blue_slime_death 1_20
+  - first:
+      213: 3121818144686489207
+    second: spr_Blue_slime_death 1_21
+  - first:
+      213: 4388252092177185173
+    second: spr_Blue_slime_death 1_22
+  - first:
+      213: -4414904811088219681
+    second: spr_Blue_slime_death 1_23
+  - first:
+      213: 7099718464498548395
+    second: spr_Blue_slime_death 1_24
+  - first:
+      213: 4369148483593847734
+    second: spr_Blue_slime_death 1_25
+  - first:
+      213: -8679485234919557764
+    second: spr_Blue_slime_death 1_26
+  - first:
+      213: -2666126960965595927
+    second: spr_Blue_slime_death 1_27
+  - first:
+      213: 5854923302532284623
+    second: spr_Blue_slime_death 1_28
+  - first:
+      213: -6820401799466172463
+    second: spr_Blue_slime_death 1_29
+  - first:
+      213: 3754277986200478981
+    second: spr_Blue_slime_death 1_30
+  - first:
+      213: -1556726073187888462
+    second: spr_Blue_slime_death 1_31
+  - first:
+      213: -3840531724937102426
+    second: spr_Blue_slime_death 1_32
+  - first:
+      213: 6656443412258409331
+    second: spr_Blue_slime_death 1_33
+  - first:
+      213: 4311681576648514261
+    second: spr_Blue_slime_death 1_34
+  - first:
+      213: 5177242006324438257
+    second: spr_Blue_slime_death 1_35
+  - first:
+      213: -2347553383156558383
+    second: spr_Blue_slime_death 1_36
+  - first:
+      213: -9107469712286842608
+    second: spr_Blue_slime_death 1_37
+  - first:
+      213: -8763978771363128104
+    second: spr_Blue_slime_death 1_38
+  - first:
+      213: 6012483845836183560
+    second: spr_Blue_slime_death 1_39
+  - first:
+      213: 2117844008123968077
+    second: spr_Blue_slime_death 1_40
+  - first:
+      213: -4203907632753513291
+    second: spr_Blue_slime_death 1_41
+  - first:
+      213: 5840463942240807063
+    second: spr_Blue_slime_death 1_42
+  - first:
+      213: 3020224557476264274
+    second: spr_Blue_slime_death 1_43
+  - first:
+      213: -3493167408283523867
+    second: spr_Blue_slime_death 1_44
+  - first:
+      213: -4781395790492471901
+    second: spr_Blue_slime_death 1_45
+  - first:
+      213: -8184737021153831676
+    second: spr_Blue_slime_death 1_46
+  - first:
+      213: -3036991877855457303
+    second: spr_Blue_slime_death 1_47
+  - first:
+      213: -1479314491356104884
+    second: spr_Blue_slime_death 1_48
+  - first:
+      213: 6779144048793264910
+    second: spr_Blue_slime_death 1_49
+  - first:
+      213: 8650501059398366232
+    second: spr_Blue_slime_death 1_50
+  - first:
+      213: 8794569577042943397
+    second: spr_Blue_slime_death 1_51
+  - first:
+      213: 3761935397464265079
+    second: spr_Blue_slime_death 1_52
+  - first:
+      213: 5367648138537805073
+    second: spr_Blue_slime_death 1_53
+  - first:
+      213: -844187350094487314
+    second: spr_Blue_slime_death 1_54
+  - first:
+      213: -4987485523119681495
+    second: spr_Blue_slime_death 1_55
+  - first:
+      213: 7683391876727596772
+    second: spr_Blue_slime_death 1_56
+  - first:
+      213: 8249070559449026311
+    second: spr_Blue_slime_death 1_57
+  - first:
+      213: -8323659911351417431
+    second: spr_Blue_slime_death 1_58
+  - first:
+      213: -570579420645737714
+    second: spr_Blue_slime_death 1_59
+  - first:
+      213: 994564845615193057
+    second: spr_Blue_slime_death 1_60
+  - first:
+      213: 2685579444745466869
+    second: spr_Blue_slime_death 1_61
+  - first:
+      213: -481345933263896998
+    second: spr_Blue_slime_death 1_62
+  - first:
+      213: 5639620082710326591
+    second: spr_Blue_slime_death 1_63
+  - first:
+      213: 8710839314651376381
+    second: spr_Blue_slime_death 1_64
+  - first:
+      213: 1247019274989977461
+    second: spr_Blue_slime_death 1_65
+  - first:
+      213: 8171470442940415629
+    second: spr_Blue_slime_death 1_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_0
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 38
+        width: 6
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6d312efdf00f970800000000000000
+      internalID: 8786540327244912288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_1
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 49
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd8d8cf945519350800000000000000
+      internalID: 6021687953029172677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_2
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a779c92ce3d9ba80800000000000000
+      internalID: -8450490214517213279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_3
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b256617d36c504630800000000000000
+      internalID: 3909226060437677355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_4
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ac418b228e0fe170800000000000000
+      internalID: 8209796597958134947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_5
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f4e7e9e074550d0800000000000000
+      internalID: -3434761012685943000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_6
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6715daf1fa526a200800000000000000
+      internalID: 190881468290781558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_7
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38fd3ba273afc870800000000000000
+      internalID: 8705356317625022523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_8
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 49
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d48200cc042fe70800000000000000
+      internalID: 9147445038063045902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_9
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 21
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d5ccea72c60aeb20800000000000000
+      internalID: 3164349120536954324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_10
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 21
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 481e988f6e213e230800000000000000
+      internalID: 3666795304831279492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_11
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 7
+        width: 42
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab2f0363e4f79b30800000000000000
+      internalID: 4294170027177749412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_12
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 18
+        width: 28
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89cf153f36804a500800000000000000
+      internalID: 406459091747208344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_13
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 34
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d961ae5c103a55460800000000000000
+      internalID: 7229864004823946909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_14
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443eb9077c11086a0800000000000000
+      internalID: -6449135118109121724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_15
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 24
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cecc6d3a537e84490800000000000000
+      internalID: -7761699740205003540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_16
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb89307f2e6a0aa70800000000000000
+      internalID: 8836245962637940926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_17
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 24
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4821ad713a9cc270800000000000000
+      internalID: 8272156152924547149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_18
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e63c721be2c411d0800000000000000
+      internalID: -3380863105365166365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_19
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 24
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1bd1db6e29091d30800000000000000
+      internalID: 4402560205713431324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_20
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7467c72c8bee4780800000000000000
+      internalID: -8696754843210521476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_21
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 24
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e386fff0de25b20800000000000000
+      internalID: 3121818144686489207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_22
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599f513270436ec30800000000000000
+      internalID: 4388252092177185173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_23
+      rect:
+        serializedVersion: 2
+        x: 539
+        y: 24
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd17ce9277b1bb2c0800000000000000
+      internalID: -4414904811088219681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_24
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baeb7b9d354478260800000000000000
+      internalID: 7099718464498548395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_25
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 24
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b34c87a56552ac30800000000000000
+      internalID: 4369148483593847734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_26
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c753f5b2a264c8780800000000000000
+      internalID: -8679485234919557764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_27
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 33
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eccd8d97a3000bd0800000000000000
+      internalID: -2666126960965595927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_28
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 19
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc0089219bdd04150800000000000000
+      internalID: 5854923302532284623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_29
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 27
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df326d03b01951a0800000000000000
+      internalID: -6820401799466172463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_30
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5056c8bffefd91430800000000000000
+      internalID: 3754277986200478981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_31
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b21c0362e5656ae0800000000000000
+      internalID: -1556726073187888462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_32
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab71828eb0b3bac0800000000000000
+      internalID: -3840531724937102426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_33
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37bc62f1400706c50800000000000000
+      internalID: 6656443412258409331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_34
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da1bb8bc8b26db30800000000000000
+      internalID: 4311681576648514261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_35
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4e23fac2249d740800000000000000
+      internalID: 5177242006324438257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_36
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d5dfa9c2a0db6fd0800000000000000
+      internalID: -2347553383156558383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_37
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0118384dc84cb9180800000000000000
+      internalID: -9107469712286842608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_38
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc16d1bdb7106680800000000000000
+      internalID: -8763978771363128104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_39
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80817d8c332a07350800000000000000
+      internalID: 6012483845836183560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_40
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a2be197e7146d10800000000000000
+      internalID: 2117844008123968077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_41
+      rect:
+        serializedVersion: 2
+        x: 626
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc6c210848b8a5c0800000000000000
+      internalID: -4203907632753513291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_42
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 25
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798adb8e20f7d0150800000000000000
+      internalID: 5840463942240807063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_43
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 24
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259b842bb3ef9e920800000000000000
+      internalID: 3020224557476264274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_44
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 27
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4e940ffb6c58fc0800000000000000
+      internalID: -3493167408283523867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_45
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ade5298cd115adb0800000000000000
+      internalID: -4781395790492471901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_46
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 405132a3b09f96e80800000000000000
+      internalID: -8184737021153831676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_47
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efcdae4aff6ad5d0800000000000000
+      internalID: -3036991877855457303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_48
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47b1afce4b687be0800000000000000
+      internalID: -1479314491356104884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_49
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03a68d489b541e50800000000000000
+      internalID: 6779144048793264910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_50
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814749691e0cc0870800000000000000
+      internalID: 8650501059398366232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_51
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad1a184f669c0a70800000000000000
+      internalID: 8794569577042943397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_52
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77153d9ff44153430800000000000000
+      internalID: 3761935397464265079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_53
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11525d00b87bd7a40800000000000000
+      internalID: 5367648138537805073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_54
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee06db9e318d844f0800000000000000
+      internalID: -844187350094487314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_55
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9205c007754e8cab0800000000000000
+      internalID: -4987485523119681495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_56
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e6687a1434e0aa60800000000000000
+      internalID: 7683391876727596772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_57
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 17
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f8717e7f59a7270800000000000000
+      internalID: 8249070559449026311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_58
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 19
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a54db8496b6c7c80800000000000000
+      internalID: -8323659911351417431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_59
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 3
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b334c3a05e418f0800000000000000
+      internalID: -570579420645737714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_60
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb1cf825776dcd00800000000000000
+      internalID: 994564845615193057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_61
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3f424b648154520800000000000000
+      internalID: 2685579444745466869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_62
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ef9b98c6ae159f0800000000000000
+      internalID: -481345933263896998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_63
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3dab12d594f34e40800000000000000
+      internalID: 5639620082710326591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_64
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa6d45643e13e870800000000000000
+      internalID: 8710839314651376381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_65
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fb7d17c6d4e4110800000000000000
+      internalID: 1247019274989977461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: spr_Blue_slime_death 1_66
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 1
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e3114d215e66170800000000000000
+      internalID: 8171470442940415629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      spr_Blue_slime_death 1_0: 8786540327244912288
+      spr_Blue_slime_death 1_1: 6021687953029172677
+      spr_Blue_slime_death 1_10: 3666795304831279492
+      spr_Blue_slime_death 1_11: 4294170027177749412
+      spr_Blue_slime_death 1_12: 406459091747208344
+      spr_Blue_slime_death 1_13: 7229864004823946909
+      spr_Blue_slime_death 1_14: -6449135118109121724
+      spr_Blue_slime_death 1_15: -7761699740205003540
+      spr_Blue_slime_death 1_16: 8836245962637940926
+      spr_Blue_slime_death 1_17: 8272156152924547149
+      spr_Blue_slime_death 1_18: -3380863105365166365
+      spr_Blue_slime_death 1_19: 4402560205713431324
+      spr_Blue_slime_death 1_2: -8450490214517213279
+      spr_Blue_slime_death 1_20: -8696754843210521476
+      spr_Blue_slime_death 1_21: 3121818144686489207
+      spr_Blue_slime_death 1_22: 4388252092177185173
+      spr_Blue_slime_death 1_23: -4414904811088219681
+      spr_Blue_slime_death 1_24: 7099718464498548395
+      spr_Blue_slime_death 1_25: 4369148483593847734
+      spr_Blue_slime_death 1_26: -8679485234919557764
+      spr_Blue_slime_death 1_27: -2666126960965595927
+      spr_Blue_slime_death 1_28: 5854923302532284623
+      spr_Blue_slime_death 1_29: -6820401799466172463
+      spr_Blue_slime_death 1_3: 3909226060437677355
+      spr_Blue_slime_death 1_30: 3754277986200478981
+      spr_Blue_slime_death 1_31: -1556726073187888462
+      spr_Blue_slime_death 1_32: -3840531724937102426
+      spr_Blue_slime_death 1_33: 6656443412258409331
+      spr_Blue_slime_death 1_34: 4311681576648514261
+      spr_Blue_slime_death 1_35: 5177242006324438257
+      spr_Blue_slime_death 1_36: -2347553383156558383
+      spr_Blue_slime_death 1_37: -9107469712286842608
+      spr_Blue_slime_death 1_38: -8763978771363128104
+      spr_Blue_slime_death 1_39: 6012483845836183560
+      spr_Blue_slime_death 1_4: 8209796597958134947
+      spr_Blue_slime_death 1_40: 2117844008123968077
+      spr_Blue_slime_death 1_41: -4203907632753513291
+      spr_Blue_slime_death 1_42: 5840463942240807063
+      spr_Blue_slime_death 1_43: 3020224557476264274
+      spr_Blue_slime_death 1_44: -3493167408283523867
+      spr_Blue_slime_death 1_45: -4781395790492471901
+      spr_Blue_slime_death 1_46: -8184737021153831676
+      spr_Blue_slime_death 1_47: -3036991877855457303
+      spr_Blue_slime_death 1_48: -1479314491356104884
+      spr_Blue_slime_death 1_49: 6779144048793264910
+      spr_Blue_slime_death 1_5: -3434761012685943000
+      spr_Blue_slime_death 1_50: 8650501059398366232
+      spr_Blue_slime_death 1_51: 8794569577042943397
+      spr_Blue_slime_death 1_52: 3761935397464265079
+      spr_Blue_slime_death 1_53: 5367648138537805073
+      spr_Blue_slime_death 1_54: -844187350094487314
+      spr_Blue_slime_death 1_55: -4987485523119681495
+      spr_Blue_slime_death 1_56: 7683391876727596772
+      spr_Blue_slime_death 1_57: 8249070559449026311
+      spr_Blue_slime_death 1_58: -8323659911351417431
+      spr_Blue_slime_death 1_59: -570579420645737714
+      spr_Blue_slime_death 1_6: 190881468290781558
+      spr_Blue_slime_death 1_60: 994564845615193057
+      spr_Blue_slime_death 1_61: 2685579444745466869
+      spr_Blue_slime_death 1_62: -481345933263896998
+      spr_Blue_slime_death 1_63: 5639620082710326591
+      spr_Blue_slime_death 1_64: 8710839314651376381
+      spr_Blue_slime_death 1_65: 1247019274989977461
+      spr_Blue_slime_death 1_66: 8171470442940415629
+      spr_Blue_slime_death 1_7: 8705356317625022523
+      spr_Blue_slime_death 1_8: 9147445038063045902
+      spr_Blue_slime_death 1_9: 3164349120536954324
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
