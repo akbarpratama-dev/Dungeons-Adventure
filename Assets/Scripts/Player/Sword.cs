@@ -27,16 +27,22 @@ public class Sword : MonoBehaviour
         playerControls.Enable();
     }
 
+    private void OnDisable() {
+        playerControls.Disable();
+    }
+
     void Start()
     {
         playerControls.Combat.Attack.started += _ => Attack();
     }
 
     private void Update() {
+        if (GameplayState.InputLocked) { return; }
         MouseFollowWithOffset();
     }
 
     private void Attack() {
+        if (GameplayState.InputLocked) { return; }
         // Tebasan butuh Daya (GDD 6.4). Tidak cukup = tidak menyerang.
         PlayerStamina stamina = PlayerStamina.Instance;
         if (stamina != null && !stamina.TryUse(stamina.AttackCost)) { return; }
