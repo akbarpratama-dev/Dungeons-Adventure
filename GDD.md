@@ -1,0 +1,794 @@
+# DUNGEON SURVIVOR
+## Game Design Document (GDD) — Expo Demo MVP (Final)
+
+**Versi dokumen:** 2.0 (final, menggabungkan GDD 1.0 + revisi hasil project)
+**Tanggal:** 5 Desember 2026
+**Engine:** Unity 6000.6.2f1, URP 2D
+**Genre:** Top-down action dungeon crawler / action RPG
+**Platform:** PC
+**Target demo:** Expo, sesi bermain 5–10 menit
+**Art direction:** Modern indie dark fantasy, 16-bit inspired top-down pixel art
+
+> **Aturan nomor satu:** dokumen ini adalah satu-satunya sumber kebenaran untuk project ini. Semua orang dan semua AI (Codex, Claude, dll.) yang menulis kode atau aset wajib mengikutinya. Jika permintaan, ide, atau kode lama bertentangan dengan dokumen ini, ikuti dokumen ini dan catat konfliknya di bagian 19 (Log Keputusan). Jangan menambah fitur di luar scope (bagian 2.2).
+
+---
+
+# 1. Ringkasan Game
+
+**Dungeon Survivor** adalah game action dungeon crawler 2D top-down. Pemain mengendalikan Arka, seorang petualang yang terpisah dari rekan-rekannya setelah sebuah altar kuno aktif dan memindahkan seluruh party ke tempat misterius.
+
+Arka terbangun sendirian di dalam kastil yang tidak dikenal. Ia harus menjelajahi dungeon, mengalahkan monster, mengumpulkan Nyr Crystal, menggunakan peninggalan kuno untuk memperkuat diri, mengalahkan penjaga terakhir, dan membebaskan Laras.
+
+Versi MVP ini dirancang sebagai pengalaman singkat yang tetap memiliki awal, tantangan, klimaks, dan penutup, untuk memperlihatkan core gameplay secara cepat kepada pengunjung expo.
+
+## 1.1 Pilar desain
+
+1. **Readable combat:** setiap serangan musuh mengikuti urutan *Telegraph → Attack → Recovery*, sehingga pemain bisa membaca dan merespons dengan bergerak atau dodge.
+2. **Resource-driven progression:** mengalahkan musuh memberi peluang memperoleh Nyr Crystal untuk membuka upgrade.
+3. **Short complete experience:** demo memiliki prolog, eksplorasi, upgrade, boss fight, dan ending.
+4. **Visual consistency:** seluruh aset mengikuti satu panduan pixel art dan palet warna.
+
+## 1.2 Target pengalaman pemain
+
+Pemain diharapkan:
+- memahami kontrol dalam waktu singkat;
+- merasakan perbedaan pola serangan Slime (menerjang) dan Goblin Mage (menembak dari jauh);
+- mengatur Heart dan Daya selama pertarungan;
+- terdorong mengumpulkan minimal 5 Nyr Crystal;
+- memilih upgrade yang sesuai gaya bermain;
+- merasakan klimaks saat melawan boss;
+- memahami tujuan cerita, yaitu menemukan dan membebaskan Laras.
+
+---
+
+# 2. Scope MVP Expo
+
+## 2.1 Konten yang termasuk MVP
+
+- Prolog singkat tentang party dan altar kuno.
+- Arka sebagai karakter yang dimainkan.
+- Laras dan Bima sebagai dua side character.
+- Dungeon dengan alur area singkat yang mewakili Floor 1 dan Floor 2.
+- Dua musuh reguler: **Slime** (Dash Ram) dan **Goblin Mage** (Nyr Bolt).
+- Satu boss: **The Forgotten Knight**.
+- Sistem combat: tebasan, dodge, Heart, dan Daya.
+- Sistem drop: Nyr Crystal atau Heart Pickup.
+- Satu Meja Tempa Lentera untuk upgrade, tiga pilihan, pemain mengambil satu.
+- HUD: Heart, Daya, counter Nyr Crystal, HP boss. Layar Game Over.
+- Boss encounter, adegan pembebasan Laras, layar Victory / To Be Continued.
+
+## 2.2 Di luar scope MVP (DILARANG ditambahkan)
+
+- Menyelamatkan Bima atau karakter lain.
+- Banyak tipe dungeon dan banyak lantai.
+- Procedural generation.
+- Multiplayer.
+- Skill tree kompleks.
+- Sistem quest dan dialog bercabang.
+- Sistem toko dan koin.
+- Objek lingkungan yang dapat dihancurkan.
+- Banyak senjata yang dapat diganti.
+- Banyak boss.
+- Skeleton, Trap, Ghost.
+- Sistem inventory kompleks.
+- Combo serangan.
+- Companion AI untuk Laras.
+
+## 2.3 Target durasi
+
+Target sesi demo **5–10 menit**. Ini target desain yang perlu divalidasi lewat playtest, bukan durasi yang sudah terukur.
+
+---
+
+# 3. Cerita dan Narasi
+
+## 3.1 Premis
+
+Arka dan dua rekannya, Laras dan Bima, menjelajahi reruntuhan kuno yang telah lama dilupakan. Di lorong terdalam mereka menemukan altar yang memancarkan cahaya. Salah satu anggota party menyentuh altar dan tanpa sengaja mengaktifkan mekanismenya.
+
+Cahaya dari altar menyerap mereka semua. Beberapa saat kemudian, Arka terbangun sendirian di sebuah ruangan kastil. Tidak ada lorong tempat mereka masuk, tidak ada altar, dan tidak ada tanda keberadaan kedua rekannya.
+
+Arka harus keluar dari ruangan itu dan mencari Laras serta Bima.
+
+## 3.2 Prolog — The Forgotten Ruins
+
+Di balik perbukitan utara Negeri Sangkala, tersembunyi reruntuhan kuno yang telah lama dilupakan manusia.
+
+Peta-peta lama tidak mencatat keberadaannya. Penduduk desa terdekat bahkan enggan menyebut namanya. Namun, cerita tentang tempat itu masih beredar dari mulut ke mulut.
+
+Arka Wiratama dan rekan-rekannya memutuskan untuk menjelajahi reruntuhan tersebut.
+
+Bagi mereka, tempat itu hanyalah petualangan lain. Mereka telah menghadapi banyak bahaya sebelumnya, dan tidak ada alasan untuk takut pada bangunan tua yang telah ditinggalkan selama ratusan tahun.
+
+Mereka tetap masuk.
+
+Obor menyala di tangan, langkah menggema di lorong batu yang semakin sempit dan dingin. Semakin dalam, semakin sunyi. Bahkan tikus pun tidak ada di sini.
+
+Di ujung lorong terdalam, mereka menemukan sebuah altar kuno.
+
+Permukaannya dipenuhi ukiran yang telah aus, dan dari celahnya memancar cahaya pucat yang berdenyut pelan, seperti napas makhluk yang tertidur.
+
+Tidak ada yang berani bicara.
+
+Lalu salah satu dari mereka mengulurkan tangan, hanya untuk memastikan.
+
+Jemarinya menyentuh batu.
+
+Ukiran di altar menyala satu per satu. Lantai bergetar, dan cahaya itu meledak ke segala arah.
+
+Tidak ada waktu untuk berteriak.
+
+Cahaya menarik mereka semua ke dalamnya, tubuh, suara, dan obor, sampai lorong itu kembali kosong.
+
+## 3.3 Awakening — The Unknown Castle
+
+Dingin.
+
+Itu yang pertama Arka rasakan.
+
+Lalu bau batu lembap dan besi tua.
+
+Arka membuka mata di atas lantai batu yang kasar. Di atasnya, langit-langit tinggi diselimuti bayang-bayang. Obor menyala di dinding, dan banner merah lusuh menggantung diam, seolah sudah lama menunggu seseorang.
+
+Ini bukan lorong tadi.
+
+Tidak ada altar, tidak ada jalan masuk, dan tidak ada tanda-tanda dari mana mereka datang.
+
+Ini sebuah ruangan kastil.
+
+Arka bangkit perlahan dan memanggil nama teman-temannya.
+
+Tidak ada jawaban.
+
+Laras. Bima. Tidak satu pun terlihat.
+
+Arka kini berada sendirian di tempat yang tidak dikenalnya. Di balik pintu batu di hadapannya, terdengar sesuatu bergerak.
+
+Ia tidak tahu di mana dirinya berada.
+
+Namun satu hal jelas.
+
+Ia harus menemukan teman-temannya.
+
+## 3.4 Alur cerita demo
+
+1. **Prolog:** Arka, Laras, dan Bima menjelajahi reruntuhan lalu mengaktifkan altar.
+2. **Awakening:** Arka terbangun sendirian di kastil.
+3. **Floor 1:** Arka belajar combat dan mengalahkan Slime.
+4. **Floor 2:** Goblin Mage muncul bersama Slime. Arka mencari jejak Laras.
+5. **Upgrade chamber:** Arka menggunakan Nyr Crystal pada Meja Tempa Lentera.
+6. **Boss chamber:** Arka melawan The Forgotten Knight.
+7. **Rescue:** setelah boss kalah, akses ke ruang tahanan terbuka dan Arka membebaskan Laras.
+8. **Ending:** Arka dan Laras bertemu kembali. Keberadaan Bima belum diketahui. Layar “To Be Continued”.
+
+**Catatan kontinuitas:** party terdiri dari Arka, Laras, dan Bima. Hanya Laras yang diselamatkan dalam demo. Bima menjadi hook untuk kelanjutan cerita.
+
+---
+
+# 4. Karakter
+
+## 4.1 Arka Wiratama — Main Character
+
+**Peran:** protagonis, dikendalikan pemain. **Senjata:** pedang. **Gameplay:** petarung jarak dekat dengan tebasan dan dodge.
+
+### Visual (anchor utama, sprite sudah ada di project)
+- rambut cokelat gelap, agak berantakan;
+- syal merah/marun di leher;
+- pakaian petualang kulit cokelat gelap;
+- detail armor dan pelindung lengan sederhana;
+- celana dan sepatu bot gelap; sabuk dan pouch kecil;
+- pedang bilah baja terang, gagang beraksen warna hangat;
+- proporsi chibi kecil tetapi tetap terbaca sebagai petualang;
+- siluet dan kontras jelas terhadap lantai dungeon gelap.
+
+### Palet Arka
+Leather Dark `#3A2925` · Leather `#654538` · Leather Light `#8A6048` · Cloth Dark `#18283A` · Cloth `#263B52` · Cloth Light `#3E5870` · Skin Dark `#8A5F4A` · Skin `#B47A5C` · Skin Light `#D29A78` · Cream `#D8C7A5` · Muted Red `#9E3B3B` · Red Highlight `#C94B4B`
+
+### Animasi MVP
+Idle, Walk, Attack/Slash, Hurt, Death, Dodge. Target empat arah (Down, Left, Right, Up). Saat ini baru tersedia arah samping (kanan, di-flip untuk kiri) — lihat bagian 16.
+
+## 4.2 Laras Kinanti — Side Character
+
+**Peran:** rekan Arka, karakter pertama yang diselamatkan. **Senjata:** busur dan panah.
+
+Ciri desain:
+- rambut cokelat sedikit berantakan;
+- **syal hijau gelap** sebagai pembeda dari syal merah Arka;
+- pakaian kulit cokelat, pelindung lengan dan sarung tangan memanah;
+- celana dan sepatu bot gelap;
+- busur kayu (identitas utama), quiver di punggung;
+- siluet ramping, mudah dikenali dari top-down.
+
+Warna: keluarga cokelat kulit dan abu-abu gelap seperti Arka; hijau gelap sebagai aksen, tidak neon; busur cokelat kayu, ujung panah palet Metal.
+
+Peran demo: muncul di prolog, terpisah, ditemukan di ruang tahanan setelah boss. Tidak playable, tidak ada AI companion. Adegan penyelamatan boleh animasi sederhana atau cutscene singkat.
+
+Aset: `Assets/Sprites/Laras/spr_laras_down_idle.png` (64×64, sudah dibersihkan otomatis, masih perlu cleanup manual).
+
+## 4.3 Bima Saputra — Side Character
+
+**Peran:** rekan yang hilang hingga akhir demo. **Senjata:** battle axe.
+
+Ciri desain:
+- rambut cokelat gelap, tebal, berantakan;
+- syal merah marun `#9E3B3B` (satu palet dengan Arka);
+- armor kulit cokelat berlapis, satu pelindung bahu logam lebih tebal;
+- sabuk, pouch, perlengkapan petualang; celana gelap, bot cokelat;
+- battle axe gagang kayu, bilah metal abu-abu;
+- **lebih kekar dari Arka** (bahu/badan lebih lebar).
+
+Palet: Leather `#3A2925 #654538 #8A6048` · Metal `#30343A #555D64 #858E92 #B9C0BE` · Muted Red `#9E3B3B`.
+
+Peran demo: muncul di prolog, terpisah, tidak ditemukan. Nasibnya menjadi hook.
+
+Aset: `Assets/Sprites/Bima/spr_bima_down_idle.png` (64×64, perlu cleanup manual dan badan dilebarkan lagi).
+
+---
+
+# 5. Musuh
+
+Semua musuh reguler memakai komponen bersama: `Rigidbody2D` (gravity 0, rotasi Z dibekukan), `Collider2D`, `EnemyHealth`, `Knockback`, `Flash`, `EnemyPathfinding`, ditambah satu script AI sendiri. Saat mati, `EnemyHealth` memanggil `EnemyDrop` (bagian 7).
+
+**Aturan umum:** menyentuh badan musuh **tidak** memberi damage. Damage hanya datang dari serangan yang aktif (dash Slime, proyektil Goblin Mage, serangan boss).
+
+## 5.1 Slime
+
+**Kategori:** regular enemy — melee / chaser. **Ukuran:** 32×32 px. **HP awal:** 3.
+
+### Desain visual
+Monster lendir hijau sederhana, kompak, mudah dibaca dari top-down. Tubuh membulat dan berubah bentuk (memipih/memanjang) saat ancang-ancang dan menerjang.
+Palet: Shadow `#193A2A` · Dark `#28603C` · Base `#3F8F52` · Light `#65B866` · Highlight `#8BD47A`. Hijau, tidak neon.
+
+### Kemampuan: Dash Ram (menerjang dan menabrak)
+Slime **tidak melompat**. Slime meluncur cepat di lantai dan menabrakkan dirinya ke Arka.
+
+Alur AI:
+1. **Roam:** bergerak acak saat Arka belum terdeteksi.
+2. **Chase:** Arka ≤ 5 unit → kejar. Arka > 7 unit → kembali roam.
+3. **Wind-up (0,6 dtk):** jarak ≤ 3 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
+   - badan memipih ke belakang (squash) dan bergetar;
+   - **garis/panah merah transparan di lantai** sepanjang jalur dash (dari Slime ke arah terkunci, panjang = jarak dash).
+4. **Dash (0,3 dtk):** meluncur lurus ke arah terkunci, kecepatan ±10 unit/dtk (jarak ±3 unit), badan memanjang searah gerak (stretch). Arah **tidak** mengikuti Arka. Berhenti lebih awal bila menabrak dinding.
+5. **Hit:** jika menyentuh Arka selama fase Dash → Arka kehilangan 1 Heart + knockback. Satu dash maksimal memberi damage satu kali.
+6. **Recovery (1,2 dtk):** Slime terpental kecil/diam, terlihat "pusing" (badan rata). Ini jendela pemain membalas.
+
+Cara menghindar: bergerak ke samping keluar dari garis telegraph, atau Dodge.
+
+Catatan teknis:
+- Gunakan collider yang sama; deteksi hit dengan `OnCollisionEnter2D`/`OnTriggerEnter2D` hanya saat state `Dashing`, lalu panggil `PlayerHealth.TakeHit(transform)`.
+- Saat Dash, nonaktifkan `EnemyPathfinding` dan gerakkan lewat `Rigidbody2D.linearVelocity` atau `MovePosition`.
+- Garis telegraph di lantai: `SpriteRenderer` atau `LineRenderer` dengan sorting di bawah karakter.
+
+### Animasi minimum
+Idle, Move, Wind-up (squash), Dash (stretch), Recovery, Hurt, Death. Jika frame sprite belum ada, squash/stretch boleh lewat skala transform sementara.
+
+## 5.2 Goblin Mage
+
+**Kategori:** regular enemy — ranged / projectile. **Ukuran:** 32×32 px. **HP awal:** 2. Muncul mulai Floor 2, bersama Slime.
+
+### Desain visual
+Goblin kecil yang menembakkan proyektil energi dari tongkat. Siluet tongkat harus jelas.
+- tubuh kecil dan lincah, kulit hijau olive muted;
+- pakaian dan perlengkapan kulit cokelat;
+- tongkat kayu dengan aksen energi di ujung;
+- kepala dan telinga goblin terbaca dari top-down;
+- tidak terlalu terang agar tidak menyatu dengan VFX proyektil.
+
+Palet: Shadow `#263022` · Dark `#3D4A2B` · Base `#59663A` · Light `#77834C` · Leather Dark `#38291F` · Leather `#604333` · Leather Light `#806049`.
+
+### AI dan perilaku
+1. **Roam** sampai Arka terdeteksi (≤ 7 unit).
+2. **Jaga jarak:** berusaha berada 4–6 unit dari Arka. Jika Arka < 3 unit → mundur menjauh (kecepatan 2 unit/dtk). Perilaku mundur boleh disederhanakan jika scope terlalu besar.
+3. **Cast / Wind-up (0,6 dtk):** berhenti, menghadap Arka, angkat tongkat, ujung tongkat menyala (telegraph).
+4. **Shoot:** tembak **Nyr Bolt** ke arah posisi Arka **saat tembakan dilepas**.
+5. **Recovery 0,5 dtk**, lalu **cooldown 2 dtk** sebelum cast berikutnya.
+
+### Kemampuan: Nyr Bolt
+- Proyektil 16×16 px, kecepatan 6 unit/dtk, umur 2,5 dtk.
+- Bergerak lurus, **tidak berbelok** setelah ditembakkan.
+- Mengenai Arka → 1 Heart. Mengenai dinding → hancur dengan efek kecil.
+- Bisa dihindari dengan bergerak atau Dodge.
+- Warna kontras dengan lingkungan tetapi tetap mengikuti palet (cyan/ungu muted, tidak neon).
+- Script generik `Scripts/Combat/Projectile.cs` agar bisa dipakai ulang.
+
+**Catatan istilah:** “Nyr Bolt” adalah nama kerja. Hubungan lore dengan Nyr Crystal belum canon.
+
+### Animasi minimum
+Idle, Move, Cast/Wind-up, Shoot, Hurt, Death.
+
+## 5.3 Boss — The Forgotten Knight
+
+**Kategori:** final boss. **Ukuran:** 64×64 atau 96×96 px. **HP awal:** 30. **Peran:** penjaga terakhir sebelum ruang Laras.
+
+### Desain visual
+Ksatria kuno berarmor yang telah lama menjaga bagian terdalam kastil.
+- armor logam tua dan kusam, siluet besar dan berat;
+- pedang besar sebagai senjata utama;
+- aksen merah pada mata/rune/celah armor hanya saat fase 2;
+- palet Metal: Shadow `#30343A` · Dark `#555D64` · Base `#858E92` · Highlight `#B9C0BE`;
+- top-down orthographic pixel art, bukan isometric atau 3D.
+
+### Pola serangan (semua: Telegraph → Attack → Recovery, semua = 1 Heart)
+
+| Serangan | Telegraph | Attack | Recovery |
+|---|---|---|---|
+| **Ancient Slash** | angkat pedang 0,6 dtk + area busur ditandai di lantai | tebasan busur besar ke arah Arka | 1,0 dtk |
+| **Phantom Charge** | diam & bergetar 0,8 dtk + garis arah di lantai | menerjang lurus, arah terkunci, sampai 6 unit atau dinding | 1,2 dtk |
+| **Ruin Breaker** | angkat pedang 1,0 dtk + lingkaran area di lantai | hantam lantai, area radius 2 unit | 1,5 dtk |
+
+### Fase
+
+| Fase | Kondisi | Perilaku |
+|---|---|---|
+| Phase 1 | HP > 50% | Serangan dasar, jeda antar serangan relatif panjang |
+| Phase 2 | HP ≤ 50% | Jeda −40%, lebih agresif, aksen visual merah |
+
+Fase 2 tidak menambah kemampuan baru. Script: `Scripts/Enemies/ForgottenKnightAI.cs` (state machine). HP boss tampil sebagai bar di bawah layar.
+
+---
+
+# 6. Sistem Player dan Combat
+
+## 6.1 Kontrol
+
+| Aksi | Input |
+|---|---|
+| Move | WASD |
+| Attack (Tebasan) | Klik kiri mouse; pedang mengarah ke kursor |
+| Dodge | Space |
+| Interact | E (belum dibuat, tambahkan ke action map) |
+
+Semua input lewat Input System (`Assets/Scripts/Player/Player Controls.inputactions`).
+
+## 6.2 Heart / Health
+
+HUD menampilkan **ikon Heart di pojok kiri atas**, bukan health bar.
+- Mulai dengan 3 Heart, maksimum 3.
+- **Setiap serangan musuh dan boss mengurangi 1 Heart.**
+- Heart Pickup memulihkan 1 Heart, tidak melebihi maksimum.
+- Upgrade Vitality: maksimum menjadi 4.
+- Setelah terkena: invulnerable 1 dtk + flash + knockback.
+- Heart = 0 → animasi Death → layar **Game Over** → tombol Ulangi memuat ulang scene. Checkpoint tidak wajib.
+
+## 6.3 Daya / Stamina
+
+Bar Daya tepat di bawah ikon Heart. Dipakai untuk Tebasan dan Dodge.
+
+| Parameter | Nilai awal |
+|---|---:|
+| Maksimum Daya | 100 |
+| Biaya Tebasan | 20 |
+| Biaya Dodge | 30 |
+| Regenerasi | 25 per detik |
+| Jeda sebelum regenerasi | 1 detik |
+
+Aturan: Daya tidak cukup → aksi **tidak terjadi**. Daya tidak melebihi maksimum. Bar harus jelas menunjukkan konsumsi dan regenerasi.
+
+## 6.4 Tebasan / Sword Attack
+
+- Hitbox di arah pedang (mengikuti kursor).
+- Biaya 20 Daya. Damage dasar **1** (simpan sebagai `float` agar upgrade +20% bekerja; bulatkan di `EnemyHealth`).
+- Damage hanya selama active frames; ada recovery singkat setelahnya.
+- Satu serangan dasar yang responsif. Tidak ada combo.
+
+## 6.5 Dodge
+
+- Gerak cepat ke arah input gerakan.
+- Biaya 30 Daya. Durasi 0,2 dtk, **invulnerability 0,15 dtk**, cooldown 0,25 dtk.
+- Dipakai untuk menghindari Dash Ram Slime, Nyr Bolt, dan serangan boss.
+- Selama i-frames, `PlayerHealth.TakeHit` diabaikan.
+
+---
+
+# 7. Sistem Resource dan Reward
+
+## 7.1 Nyr Crystal
+- Resource utama untuk mengaktifkan Meja Tempa Lentera (5 kristal per aktivasi).
+- Didapat dari musuh reguler, ditampilkan sebagai counter di HUD.
+- Tidak ada koin, tidak ada toko.
+- Visual: pecahan kristal kecil, cyan/turquoise terkendali, tidak neon. Warna kerja `#4FB3B0` (belum final).
+
+## 7.2 Heart Pickup
+- Memulihkan 1 Heart, tidak melebihi maksimum. Warna HP `#B9444C`.
+- **Jika Heart Arka penuh saat roll menghasilkan Heart, drop diganti menjadi Nyr Crystal.**
+
+## 7.3 Random drop musuh reguler
+
+Setiap musuh reguler yang mati melakukan **satu kali roll**:
+
+| Hasil | Peluang | Reward |
+|---|---:|---|
+| Nyr Crystal | 80% | +1 Nyr Crystal |
+| Heart Pickup | 20% | +1 Heart saat diambil |
+
+- Tidak pernah menjatuhkan keduanya sekaligus. Slime dan Goblin Mage memakai tabel yang sama.
+- Pickup diambil dengan disentuh; ada tarikan "magnet" ke Arka dalam radius 1 unit.
+
+## 7.4 Boss reward
+Tidak memakai tabel random. Reward = pintu ruang tahanan Laras terbuka.
+
+---
+
+# 8. Sistem Upgrade — Meja Tempa Lentera
+
+## 8.1 Konsep
+Peninggalan kuno yang menyerap Nyr Crystal dan mengubahnya menjadi peningkatan kemampuan Arka. Bukan toko.
+Visual: pedestal/meja batu kuno dengan rongga kristal di tengah, ukiran rune. Tidak aktif = batu gelap kusam. Aktif = rune menyala cyan terkendali, kristal melayang dan terserap.
+
+## 8.2 Alur interaksi
+1. Arka mendekat → prompt "[E] Aktifkan".
+2. Kristal < 5 → pesan "Butuh 5 Nyr Crystal".
+3. Kristal ≥ 5 → konfirmasi → 5 kristal dikonsumsi → efek cahaya.
+4. Panel 3 pilihan tampil, game di-pause (`Time.timeScale = 0`).
+5. Pemain memilih satu → langsung berlaku → panel tutup → meja mati permanen.
+
+**Hanya satu meja, sekali pakai**, ditempatkan sebelum boss.
+
+## 8.3 Tiga pilihan upgrade
+
+| Upgrade | Efek | Kategori |
+|---|---|---|
+| **Tebasan Kuat** (Blade Enhancement) | Damage pedang +20% | Offense |
+| **Hayat Tambahan** (Vitality) | Maksimum Heart +1 (3 → 4) dan pulihkan 1 Heart | Defense |
+| **Langkah Ringan** (Swift Step) | Biaya Dodge −20% (30 → 24) | Mobility |
+
+Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlaku sampai demo selesai, tidak ada reroll. Data upgrade memakai `ScriptableObject` (`UpgradeData`), diterapkan oleh `UpgradeManager`.
+
+---
+
+# 9. Level Design dan Progression
+
+## 9.1 Struktur demo (linear, ruangan terkurasi, tanpa procedural)
+
+| Area | Isi & tujuan |
+|---|---|
+| **Prolog** | Cutscene/teks singkat di reruntuhan dan altar |
+| **Awakening** | Ruang awal kastil, pemain belajar bergerak |
+| **Floor 1 — The Awakening** | Belajar tebasan, kenal Slime, belajar menghindari Dash Ram, kumpulkan kristal/Heart |
+| **Floor 2 — The Forgotten Hall** | Goblin Mage + Slime, pemain mengatur Daya, menemukan jalan ke upgrade & tahanan |
+| **Upgrade Chamber** | Satu Meja Tempa Lentera, jeda sebelum boss |
+| **Boss Chamber — The Sealed Chamber** | Arena luas untuk The Forgotten Knight |
+| **Rescue / Ending** | Ruang tahanan, bebaskan Laras, layar To Be Continued |
+
+## 9.2 Prinsip layout
+- 4–6 ruangan utama, bukan dungeon luas. Hindari lorong panjang.
+- Ruang cukup untuk membaca dan menghindari serangan; ruangan Slime cukup lebar agar jalur dash bisa dihindari ke samping.
+- Ruangan Goblin Mage memberi ruang menghindari proyektil dan ada penghalang (pilar) untuk berlindung.
+- Boss arena cukup luas untuk dodge dan membaca pola.
+- Meja Tempa Lentera sebelum boss.
+- Tidak ada objek yang bisa dihancurkan.
+
+---
+
+# 10. HUD dan UI
+
+## 10.1 HUD gameplay (pojok kiri atas)
+1. Ikon Heart (default 3; kosong/gelap jika hilang; bisa 4 dengan Vitality).
+2. Bar Daya horizontal tepat di bawah Heart, warna `#5C8FA8`.
+3. Counter Nyr Crystal (ikon + angka), diberi penekanan saat ≥ 5.
+
+## 10.2 UI tambahan
+Interaction prompt, panel pilihan upgrade, bar HP boss, Game Over, Victory / To Be Continued.
+
+Palet UI: Background `#0B1020` · Panel `#121722` · Panel Light `#1C2430` · Border `#303844` · Primary Text `#E8E2D4` · Secondary Text `#A9A59B` · Disabled `#686A6D`.
+Jangan UI glossy ala mobile game. Panel sederhana bernuansa dark fantasy.
+
+---
+
+# 11. Art Direction dan Technical Art
+
+## 11.1 Visual direction
+2D top-down pixel art, modern indie dark fantasy RPG, 16-bit inspired, strict orthographic top-down, pixel cluster yang disengaja, hard pixel edges, outline gelap 1 px, siluet terbaca, palet terbatas, dungeon gelap, bayangan dingin, cahaya obor hangat secukupnya, gameplay-first readability.
+
+## 11.2 Larangan visual
+No anti-aliasing · no blurry pixels · no smooth vector shapes · no photorealistic texture · no smooth gradients · no painterly rendering · no excessive bloom · no excessive particle · no neon · no 3D render · no isometric.
+
+## 11.3 Grid dan ukuran
+
+Base grid 16×16 px.
+
+| Aset | Ukuran |
+|---|---:|
+| Environment tile | 16×16 |
+| Small item | 16×16 |
+| Item | 32×32 |
+| **Arka, Laras, Bima** | **frame 64×64, tinggi badan ±41 px, kaki di baris ±52 dari atas** |
+| Slime | 32×32 |
+| Goblin Mage | 32×32 |
+| Boss | 64×64 atau 96×96 |
+| Chest | 32×32 |
+| Door | 32×48 atau 32×64 |
+| Small VFX / proyektil | 16×16 atau 32×32 |
+| Slash VFX | 32×32 atau 64×64 |
+
+Catatan: ukuran karakter manusia mengikuti sprite Arka yang sudah ada (64 px), bukan 32×32.
+Gambar concept hasil AI harus di-crop, diperkecil nearest-neighbor, dan dirapikan manual sebelum dipakai.
+
+## 11.4 Unity import settings (wajib)
+Texture Type: Sprite (2D and UI) · Pixels Per Unit: **16** · Filter: **Point** · Compression: **None** · Mip Maps: **off** · Wrap: **Clamp**. Gunakan integer scaling.
+
+## 11.5 Animasi
+Player: Idle 2–4 frame, Walk 4, Attack 4, Hurt 1–2, Death 4–6, Dodge 3–4 (per arah).
+Musuh: lihat bagian 5. Boss: animasi terpisah untuk Slash, Charge, Ground Slam.
+Setiap frame: dimensi identik, proporsi/warna/siluet/pivot/padding konsisten, tidak ada piksel penting terpotong.
+
+## 11.6 Penamaan file
+`spr_<karakter>_<arah>_<aksi>.png`, contoh `spr_goblinmage_left_cast.png`.
+
+## 11.7 Master palette ringkas
+Leather `#3A2925 #654538 #8A6048` · Metal `#30343A #555D64 #858E92 #B9C0BE` · Red `#6E2A2E #9E3B3B #C94B4B` · Slime `#193A2A #28603C #3F8F52 #65B866 #8BD47A` · Goblin `#263022 #3D4A2B #59663A #77834C` · HP `#B9444C` · Stamina `#5C8FA8` · Nyr Crystal `#4FB3B0` (kerja).
+
+---
+
+# 12. Audio dan Feedback
+
+Minimum MVP: ambience dungeon, langkah Arka, tebasan, hit impact, **dash Slime (wind-up + tabrakan)**, cast & proyektil Goblin Mage, pickup Heart, pickup kristal, aktivasi Meja Tempa Lentera, boss intro & serangan, kemenangan & pembebasan Laras.
+Prioritaskan suara yang membantu membaca aksi: hit, dodge, pickup, upgrade, telegraph.
+
+---
+
+# 13. Struktur Implementasi Unity
+
+## 13.1 Struktur folder
+
+```text
+Assets/
+├── Animations/        (Player, Sword, Slime, GoblinMage, ForgottenKnight)
+├── Prefabs/           (Player, Enemies, Pickups, Interactables, VFX)
+├── Scenes/            (saat ini: SampleScene.unity)
+├── Sprites/           (Player, Laras, Bima, Slime, GoblinMage, ForgottenKnight, Items, UI, Environment)
+├── Tilemap/
+└── Scripts/
+    ├── Player/    PlayerController, PlayerHealth, PlayerStamina, Sword, ActiveWeapon, SlashAnim, DamageSource
+    ├── Enemies/   EnemyHealth, EnemyPathfinding, SlimeAI, GoblinMageAI, ForgottenKnightAI
+    ├── Combat/    Projectile, Hitbox
+    ├── Misc/      Knockback, Flash
+    ├── Items/     ResourceManager, EnemyDrop, PickupItem
+    ├── Upgrade/   MejaTempaLentera, UpgradeManager, UpgradeData
+    ├── UI/        HUDController, BossHealthBar, GameOverScreen
+    └── GameFlow/  RoomTransition, DemoEnding
+```
+
+## 13.2 Tanggung jawab sistem
+
+| Script | Tanggung jawab |
+|---|---|
+| PlayerController | Gerak, arah hadap, Dodge |
+| PlayerHealth | Heart, `TakeHit(Transform)`, `Heal`, death |
+| PlayerStamina | Daya, biaya aksi, regenerasi |
+| Sword / DamageSource | Tebasan dan damage pedang |
+| EnemyHealth | HP musuh, `TakeDamage`, kematian, panggil EnemyDrop |
+| SlimeAI | Roam, chase, Dash Ram |
+| GoblinMageAI | Jaga jarak, cast, tembak Nyr Bolt |
+| ForgottenKnightAI | State machine boss, fase, 3 serangan |
+| Projectile | Gerak lurus, collision, damage |
+| ResourceManager | Jumlah Nyr Crystal, event perubahan |
+| EnemyDrop | Roll 80/20 |
+| PickupItem | Ambil kristal/Heart |
+| MejaTempaLentera | Interaksi & biaya |
+| UpgradeManager / UpgradeData | Menerapkan upgrade |
+| HUDController | Heart, Daya, counter kristal |
+| RoomTransition | Pindah ruangan |
+| DemoEnding | Rescue Laras & layar akhir |
+
+---
+
+# 14. Balancing Baseline
+
+| Parameter | Nilai awal |
+|---|---:|
+| Heart awal / maks | 3 / 3 |
+| Maks setelah Vitality | 4 |
+| Damage per serangan musuh/boss | 1 Heart |
+| Daya maks | 100 |
+| Biaya Tebasan / Dodge | 20 / 30 |
+| Regen Daya | 25/dtk setelah jeda 1 dtk |
+| Damage pedang | 1 |
+| Dodge durasi / i-frames | 0,2 / 0,15 dtk |
+| HP Slime / Goblin Mage / Boss | 3 / 2 / 30 |
+| Slime: deteksi / jarak dash / wind-up / recovery | 5 / 3 unit / 0,6 / 1,2 dtk |
+| Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
+| Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
+| Drop Nyr Crystal / Heart | 80% / 20% |
+| Biaya Meja Tempa Lentera | 5 kristal |
+| Blade Enhancement / Vitality / Swift Step | +20% dmg / +1 maks Heart & pulih 1 / Dodge −20% |
+| Boss Phase 2 | HP ≤ 50%, jeda −40% |
+
+Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` agar mudah diubah.
+
+---
+
+# 15. Asset Checklist
+
+**Karakter**
+- [x] Arka sprite samping (idle, walk, attack, hit)
+- [ ] Arka 4 arah + Death + Dodge
+- [x] Laras pose idle 64 px (perlu cleanup manual)
+- [x] Bima pose idle 64 px (perlu cleanup manual, lebarkan badan)
+- [x] Slime sprite dasar
+- [ ] Slime frame Wind-up, Dash, Recovery
+- [ ] Goblin Mage sprite sheet
+- [ ] Forgotten Knight sprite sheet
+
+**Combat & VFX**
+- [x] Slash VFX Arka
+- [x] Death VFX
+- [ ] Hit impact, dodge dust
+- [ ] Telegraph garis dash Slime
+- [ ] Nyr Bolt + impact
+- [ ] Telegraph & efek 3 serangan boss
+
+**Item & interaksi**
+- [ ] Nyr Crystal, Heart Pickup
+- [ ] Meja Tempa Lentera (inactive/active) + animasi serap kristal
+- [ ] Ikon 3 upgrade
+- [ ] Pintu / akses ruang tahanan
+
+**Environment**
+- [x] Floor & wall tiles, torch, statue, carpet, chest
+- [ ] Banner merah lusuh, altar kuno, boss chamber, prison room
+
+**UI**
+- [ ] Heart penuh/kosong, bar Daya, ikon & counter kristal
+- [ ] Interaction prompt, panel upgrade, bar HP boss
+- [ ] Game Over, Victory / To Be Continued
+
+---
+
+# 16. Status Project Saat Ini (per 5 Desember 2026)
+
+| Sistem | File | Status | Yang kurang |
+|---|---|---|---|
+| Gerak Arka | `Scripts/Player/PlayerController.cs` | ✅ | Arah hadap hanya kiri/kanan mengikuti mouse |
+| Dodge | `PlayerController.Dash()` | 🟡 | Belum pakai Daya, belum ada i-frames |
+| Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | 🟡 | Belum pakai Daya |
+| Heart | `PlayerHealth.cs` (max 3, `TakeHit(Transform)`) | 🟡 | Belum ada Heal, Death, Game Over, HUD |
+| Knockback & Flash | `Scripts/Misc/` | ✅ | — |
+| Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | 🟡 | **SlimeAI saat ini berisi Pounce (lingkaran merah di posisi pemain, tanpa lompatan terlihat). Harus diganti ke Dash Ram (5.1).** |
+| Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
+| Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
+| Daya, HUD, drop, kristal, upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
+
+**Aset lama yang melanggar GDD:**
+- `Scripts/Destructible.cs` dan prefab barrel, kotak kayu, gentong, rock, Bush VFX → lepas script Destructible, jadikan dekorasi.
+- `Sprites/Ghost/` → tidak dipakai.
+- File sampah: `Sprites/Player/Side Animations/yakin ni.png`, `Animations/Sword/coba.anim`, `Animations/Slime/New Animation.anim`, `Environtment/Coba.prefab`, folder `_Recovery/` → hapus (lewat Unity).
+
+---
+
+# 17. Roadmap (kerjakan berurutan)
+
+Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity tanpa error console.
+
+| M | Isi | Selesai jika |
+|---|---|---|
+| **M1** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
+| **M2** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
+| **M3** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
+| **M4** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
+| **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
+| **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
+| **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
+| **M8** | The Forgotten Knight + bar HP boss (5.3) | 3 serangan, 2 fase, bisa dikalahkan |
+| **M9** | Prolog, rescue Laras, To Be Continued | Demo bisa dimainkan dari awal sampai akhir |
+| **M10** | Bersih-bersih aset lama (16), audio dasar, playtest 5–10 menit | Acceptance criteria (bagian 18) terpenuhi |
+
+---
+
+# 18. Acceptance Criteria Demo
+
+1. Pemain menyelesaikan prolog dan memahami alasan Arka di dungeon.
+2. Arka bergerak dan menyerang dengan responsif.
+3. HUD menampilkan tiga Heart dan bar Daya di bawahnya.
+4. Tebasan dan Dodge mengonsumsi Daya.
+5. Daya beregenerasi setelah tidak digunakan.
+6. Slime mengejar dan melakukan **Dash Ram** dengan telegraph yang terbaca.
+7. Goblin Mage menjaga jarak dan menembakkan Nyr Bolt.
+8. Semua serangan musuh punya telegraph, attack, dan recovery yang terbaca.
+9. Musuh reguler melakukan satu kali roll reward saat mati.
+10. Reward hanya Nyr Crystal atau Heart Pickup.
+11. Nyr Crystal terkumpul dan terhitung.
+12. Meja Tempa Lentera membutuhkan 5 Nyr Crystal.
+13. Pemain memilih satu dari tiga upgrade.
+14. Upgrade mengubah statistik Arka dengan benar.
+15. The Forgotten Knight punya tiga serangan dan dua fase.
+16. Boss dapat dikalahkan.
+17. Pemain mencapai Laras dan memicu ending.
+18. Sesi selesai dalam ±5–10 menit setelah balancing.
+
+---
+
+# 19. Keputusan dan Log
+
+## 19.1 Keputusan terkunci
+- Arka MC dengan sprite yang sudah ada sebagai anchor visual.
+- Party: Arka, Laras, Bima. Laras diselamatkan; Bima belum ditemukan.
+- Cerita dimulai dari reruntuhan dan altar yang memindahkan party.
+- Demo: Floor 1, Floor 2, upgrade, boss, rescue ending.
+- Musuh reguler: **Slime (Dash Ram, menerjang dan menabrak — tidak melompat)** dan **Goblin Mage (Nyr Bolt)**.
+- Boss: The Forgotten Knight, 3 serangan, 2 fase.
+- HUD Heart berupa ikon di kiri atas; bar Daya tepat di bawahnya.
+- Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
+- Tidak ada koin, toko, atau objek yang bisa dihancurkan.
+- Resource utama: Nyr Crystal; aktivasi upgrade 5 kristal.
+- Drop 80% kristal / 20% Heart, satu jenis per musuh.
+- Heart Pickup saat Heart penuh → jadi Nyr Crystal.
+- Tiga upgrade: Tebasan Kuat, Hayat Tambahan, Langkah Ringan; pilih satu.
+- Meja Tempa Lentera hanya satu dan sekali pakai.
+- Semua serangan musuh dan boss = 1 Heart.
+- Menyentuh badan musuh tidak memberi damage.
+- Karakter manusia memakai frame 64×64 px.
+
+## 19.2 Masih terbuka (putuskan lewat playtest, catat di sini)
+- Nama lore final "Meja Tempa Lentera" dan "Daya".
+- Hex final Nyr Crystal.
+- HP final musuh & boss, jumlah musuh per ruangan, jumlah ruangan final.
+- Detail lore asal-usul altar, kastil, Nyr Crystal, dan The Forgotten Knight.
+
+## 19.3 Riwayat perubahan
+| Versi | Perubahan |
+|---|---|
+| 1.0 | GDD awal Expo MVP |
+| 2.0 | Slime: Pounce → **Dash Ram**. Ukuran karakter 64 px. Heart penuh → kristal. Meja sekali pakai. Semua serangan 1 Heart. Kontak badan tanpa damage. Ghost & Destructible dikeluarkan. Tambah status project, roadmap, dan aturan kerja |
+
+---
+
+# 20. Aturan Kerja (wajib untuk manusia & AI)
+
+1. Kerjakan milestone sesuai urutan di bagian 17, kecuali pemilik project meminta lain.
+2. Satu milestone = satu branch (`m1-slime-dash`, `m2-daya-hud`, …), lalu gabung ke `main`.
+3. **Hanya satu orang yang mengedit `SampleScene.unity` dalam satu waktu.** Utamakan kerja di prefab dan script; masukkan ke scene di akhir.
+4. Semua laptop memakai Unity **6000.6.2f1**. Jangan upgrade package tanpa kesepakatan.
+5. File `.meta` selalu ikut bersama asetnya. Rename/pindah aset lewat Unity, bukan Finder/Explorer.
+6. Input lewat Input System, bukan `Input.GetKey`.
+7. Semua angka balancing memakai `[SerializeField]`.
+8. Damage ke player **hanya** lewat `PlayerHealth.TakeHit(Transform)`. Damage ke musuh **hanya** lewat `EnemyHealth.TakeDamage`.
+9. Jangan tambah fitur dari daftar 2.2. Jika ragu, tanya pemilik project dan catat di 19.
+10. Setelah milestone selesai, perbarui bagian 15 dan 16.
+
+---
+
+# 21. Master Visual Prompt untuk Aset Baru
+
+```text
+Create a game-ready 2D top-down pixel art asset for the game
+"Dungeon Survivor".
+
+VISUAL STYLE
+- Modern indie dark fantasy RPG
+- 16-bit inspired pixel art
+- Clean, deliberate pixel shapes
+- Crisp hard pixel edges
+- Strong readable silhouettes
+- Limited color palette
+- Consistent pixel density
+- 1px dark outline
+- Strict orthographic top-down view
+- No isometric perspective
+- Dark atmospheric dungeon mood
+- Gameplay-first visual readability
+
+PIXEL ART
+- No anti-aliasing, no blurry pixels, no smooth vector shapes
+- No photorealistic texture, no smooth gradients, no painterly rendering
+- No excessive bloom or particle effects
+
+LIGHTING
+- Dark atmospheric lighting, controlled cool shadows
+- Subtle warm highlights, warm torchlight where appropriate
+
+CONSISTENCY
+Match the existing Arka character sprite in pixel density, outline
+thickness, shading, palette, contrast, proportions and silhouette language.
+Human characters: 64x64 frame, body about 41px tall.
+
+TECHNICAL
+- PNG, transparent background
+- Follow 16x16 base grid
+- 16 Pixels Per Unit in Unity, point filtering, no compression, no mipmaps
+- No watermark, no text unless requested
+```
+
+---
+
+**Dokumen ini adalah GDD final untuk MVP expo.** Angka berlabel playtest dan istilah berlabel nama kerja boleh diubah setelah pengujian, dan setiap perubahan wajib dicatat di bagian 19.

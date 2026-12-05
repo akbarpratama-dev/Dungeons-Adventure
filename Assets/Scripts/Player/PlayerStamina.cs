@@ -1,0 +1,53 @@
+using System;
+using UnityEngine;
+
+// Daya / Stamina (GDD 6.3). Dipakai untuk Tebasan dan Dodge.
+public class PlayerStamina : MonoBehaviour
+{
+    public static PlayerStamina Instance { get; private set; }
+
+    [SerializeField] private float maxStamina = 100f;
+    [SerializeField] private float attackCost = 20f;
+    [SerializeField] private float dodgeCost = 30f;
+    [SerializeField] private float regenPerSecond = 25f;
+    [SerializeField] private float regenDelay = 1f;
+
+    public float Current { get; private set; }
+    public float Max => maxStamina;
+    public float AttackCost => attackCost;
+    public float DodgeCost => dodgeCost;
+
+    // (current, max)
+    public event Action<float, float> OnStaminaChanged;
+
+    private float lastUseTime = -999f;
+
+    private void Awake() {
+        Instance = this;
+        Current = maxStamina;
+    }
+
+    private void Start() {
+        OnStaminaChanged?.Invoke(Current, maxStamina);
+    }
+
+    private void Update() {
+        if (Current >= maxStamina || Time.time < lastUseTime + regenDelay) { return; }
+        Current = Mathf.Min(maxStamina, Current + regenPerSecond * Time.deltaTime);
+        OnStaminaChanged?.Invoke(Current, maxStamina);
+    }
+
+    // Mengurangi Daya jika cukup. Jika tidak cukup, aksi tidak boleh terjadi.
+    public bool TryUse(float cost) {
+        if (Current < cost) { return false; }
+        Current -= cost;
+        lastUseTime = Time.time;
+        OnStaminaChanged?.Invoke(Current, maxStamina);
+        return true;
+    }
+
+    // Untuk upgrade Langkah Ringan (GDD 8.3): multiplier 0.8 = biaya Dodge -20%.
+    public void MultiplyDodgeCost(float multiplier) {
+        dodgeCost *= multiplier;
+    }
+}
