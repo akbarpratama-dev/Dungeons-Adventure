@@ -46,16 +46,27 @@ public class PlayerController : MonoBehaviour
         playerControls.Enable();
     }
 
+    private void OnDisable() {
+        playerControls.Disable();
+    }
+
     private void Update() {
         PlayerInput();
     }
 
     private void FixedUpdate() {
+        if (GameplayState.InputLocked) { return; }
         AdjustPlayerFacingDirection();
         Move();
     }
 
     private void PlayerInput() {
+        if (GameplayState.InputLocked) {
+            movement = Vector2.zero;
+            myAnimator.SetFloat("MoveX", 0f);
+            myAnimator.SetFloat("MoveY", 0f);
+            return;
+        }
         movement = playerControls.Movement.Move.ReadValue<Vector2>();
 
         myAnimator.SetFloat("MoveX", movement.x);
@@ -81,7 +92,7 @@ public class PlayerController : MonoBehaviour
     }
     // Dodge (GDD 6.5): butuh Daya, kebal sesaat di awal dodge.
     private void Dash() {
-        if (isDashing) { return; }
+        if (isDashing || GameplayState.InputLocked) { return; }
         PlayerStamina stamina = PlayerStamina.Instance;
         if (stamina != null && !stamina.TryUse(stamina.DodgeCost)) { return; }
 

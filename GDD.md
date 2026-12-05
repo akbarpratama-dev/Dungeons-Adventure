@@ -632,7 +632,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Heart penuh/kosong, bar Daya
 - [ ] Ikon & counter kristal
 - [ ] Interaction prompt, panel upgrade, bar HP boss
-- [ ] Game Over, Victory / To Be Continued
+- [x] Game Over, menu Jeda, vignette luka merah
+- [ ] Victory / To Be Continued
 
 ---
 
@@ -645,7 +646,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
 | Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
 | HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | Counter kristal & HP boss menyusul (M4, M8) |
-| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`) | 🟡 | Belum ada Death & Game Over (M3) |
+| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death Arka belum ada (sementara slow-motion lalu Game Over) |
+| Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Scene Menu Utama belum ada: tombol Menu Utama sementara memuat ulang level (M3) |
 | Knockback & Flash | `Scripts/Misc/` | ✅ | — |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
 | Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
@@ -667,7 +669,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 |---|---|---|
 | **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
-| **M3** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
+| **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
 | **M4** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
@@ -721,6 +723,11 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Semua serangan musuh dan boss = 1 Heart.
 - Menyentuh badan musuh tidak memberi damage.
 - Karakter manusia memakai frame 64×64 px.
+
+- Menu Jeda (ESC) dan efek vignette merah saat kehilangan Heart ditambahkan atas permintaan pemilik project (6 Des 2026). Keduanya feedback UI, bukan fitur gameplay baru.
+- Vignette luka: merah tipis halus hanya di tepi layar, muncul sebentar (±0,5 dtk) saat kena hit lalu hilang; tidak ada efek terus-menerus saat Heart rendah. Pengecualian dari larangan smooth gradient (11.2) karena ini efek layar, bukan aset dunia.
+- Teks UI menu: judul memakai **Alagard**, label tombol & teks petunjuk memakai **Romulus** (setengah ukuran, supaya jelas beda dari judul). Keduanya oleh Pix3M (`Assets/Fonts/`, lisensi CC BY → wajib kredit "Alagard & Romulus fonts by Pix3M" di credits). Teks dipanggang jadi sprite pixel 16 px lewat `Tools/gen_ui_sprites.py`; ubah teks = ubah skrip lalu jalankan ulang.
+- Layar Game Over dan Jeda memakai ilustrasi latar penuh (`Sprites/UI/Backgrounds/`: Arka tumbang untuk Game Over, kastil kosong untuk Jeda). Tidak ada badge tombol keyboard; tombol rata tengah. Hotkey (ESC/R/M, Enter/M/Q) tetap aktif.
 
 ## 19.2 Masih terbuka (putuskan lewat playtest, catat di sini)
 - Nama lore final "Meja Tempa Lentera" dan "Daya".

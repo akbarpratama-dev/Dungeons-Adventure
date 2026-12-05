@@ -16,6 +16,10 @@ public class PlayerHealth : MonoBehaviour
 
     // (current, max)
     public event Action<int, int> OnHealthChanged;
+    // Dipanggil sekali saat Heart mencapai 0 (GDD 6.2 -> Game Over).
+    public event Action OnDied;
+
+    public bool IsDead => currentHealth <= 0;
 
     private int currentHealth;
     private bool canTakeDamage = true;
@@ -42,6 +46,7 @@ public class PlayerHealth : MonoBehaviour
     }
 
     public void Heal(int amount) {
+        if (IsDead) { return; }
         currentHealth = Mathf.Min(maxHealth, currentHealth + amount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
@@ -63,6 +68,10 @@ public class PlayerHealth : MonoBehaviour
         canTakeDamage = false;
         currentHealth = Mathf.Max(0, currentHealth - damageAmount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
+        if (currentHealth <= 0) {
+            OnDied?.Invoke();
+            return;
+        }
         StartCoroutine(DamageRecoveryRoutine());
     }
 

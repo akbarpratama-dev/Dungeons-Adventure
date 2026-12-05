@@ -5795,6 +5795,87 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageSource
   damageAmount: 1
+--- !u!1001 &1207261320
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1315266052968492680, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1315266052968492680, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1315266052968492680, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1330192789231745763, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1330192789231745763, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1330192789231745763, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4082346070715318551, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4162735833440958559, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
+      propertyPath: m_Name
+      value: GameUI
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: de64ff9835c184b8e850153bf3dc4e87, type: 3}
 --- !u!1 &1210351779
 GameObject:
   m_ObjectHideFlags: 0
@@ -19092,12 +19173,12 @@ MonoBehaviour:
   loseRange: 7
   attackRange: 2.5
   windUpTime: 0.6
-  pounceDuration: 0.35
-  maxPounceDistance: 3
-  landHitRadius: 0.6
+  dashDistance: 3
+  dashDuration: 0.3
   recoveryTime: 1.2
-  markerColor: {r: 0.79, g: 0.29, b: 0.29, a: 0.55}
-  markerSortingOrder: -1
+  telegraphColor: {r: 0.79, g: 0.29, b: 0.29, a: 0.6}
+  telegraphWidth: 0.6
+  shakeAmount: 0.08
 --- !u!1001 &8945884994758701384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19229,3 +19310,4 @@ SceneRoots:
   - {fileID: 1799837104}
   - {fileID: 3808119071460621329}
   - {fileID: 5909502422107060766}
+  - {fileID: 1207261320}
