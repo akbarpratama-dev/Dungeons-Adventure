@@ -37,6 +37,10 @@ public class Sword : MonoBehaviour
     }
 
     private void Attack() {
+        // Tebasan butuh Daya (GDD 6.4). Tidak cukup = tidak menyerang.
+        PlayerStamina stamina = PlayerStamina.Instance;
+        if (stamina != null && !stamina.TryUse(stamina.AttackCost)) { return; }
+
         myAnimator.SetTrigger("Attack");
         weaponCollider.gameObject.SetActive(true);
 

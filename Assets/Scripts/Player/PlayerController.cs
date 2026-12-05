@@ -12,6 +12,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 1f;
     [SerializeField] private float dashSpeed = 4f;
     [SerializeField] private TrailRenderer myTrailRenderer;
+    [SerializeField] private float dashTime = 0.2f;
+    [SerializeField] private float iFrameTime = 0.15f;
+    [SerializeField] private float dashCooldown = 0.25f;
 
     private PlayerControls playerControls;
     private Vector2 movement;
@@ -76,22 +79,28 @@ public class PlayerController : MonoBehaviour
             facingLeft = false;
         }
     }
+    // Dodge (GDD 6.5): butuh Daya, kebal sesaat di awal dodge.
     private void Dash() {
-        if (!isDashing) {
-            isDashing = true;
-            moveSpeed *= dashSpeed;
-            myTrailRenderer.emitting = true;
-            StartCoroutine(EndDashRoutine());
-        }
+        if (isDashing) { return; }
+        PlayerStamina stamina = PlayerStamina.Instance;
+        if (stamina != null && !stamina.TryUse(stamina.DodgeCost)) { return; }
+
+        isDashing = true;
+        moveSpeed *= dashSpeed;
+        myTrailRenderer.emitting = true;
+        StartCoroutine(EndDashRoutine());
     }
 
     private IEnumerator EndDashRoutine() {
-        float dashTime = .2f;
-        float dashCD = .25f;
-        yield return new WaitForSeconds(dashTime);
+        PlayerHealth health = PlayerHealth.Instance;
+        if (health != null) { health.SetDodgeInvulnerable(true); }
+        yield return new WaitForSeconds(iFrameTime);
+        if (health != null) { health.SetDodgeInvulnerable(false); }
+
+        yield return new WaitForSeconds(Mathf.Max(0f, dashTime - iFrameTime));
         moveSpeed = startingMoveSpeed;
         myTrailRenderer.emitting = false;
-        yield return new WaitForSeconds(dashCD);
+        yield return new WaitForSeconds(dashCooldown);
         isDashing = false;
     }
 }
