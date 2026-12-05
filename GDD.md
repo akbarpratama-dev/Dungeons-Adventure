@@ -614,7 +614,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Slash VFX Arka
 - [x] Death VFX
 - [ ] Hit impact, dodge dust
-- [ ] Telegraph garis dash Slime
+- [x] Telegraph garis dash Slime (sementara, dibuat lewat kode)
 - [ ] Nyr Bolt + impact
 - [ ] Telegraph & efek 3 serangan boss
 
@@ -629,7 +629,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [ ] Banner merah lusuh, altar kuno, boss chamber, prison room
 
 **UI**
-- [ ] Heart penuh/kosong, bar Daya, ikon & counter kristal
+- [x] Heart penuh/kosong, bar Daya
+- [ ] Ikon & counter kristal
 - [ ] Interaction prompt, panel upgrade, bar HP boss
 - [ ] Game Over, Victory / To Be Continued
 
@@ -640,18 +641,20 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Sistem | File | Status | Yang kurang |
 |---|---|---|---|
 | Gerak Arka | `Scripts/Player/PlayerController.cs` | ✅ | Arah hadap hanya kiri/kanan mengikuti mouse |
-| Dodge | `PlayerController.Dash()` | 🟡 | Belum pakai Daya, belum ada i-frames |
-| Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | 🟡 | Belum pakai Daya |
-| Heart | `PlayerHealth.cs` (max 3, `TakeHit(Transform)`) | 🟡 | Belum ada Heal, Death, Game Over, HUD |
+| Dodge | `PlayerController.Dash()` | ✅ | Pakai Daya 30, i-frames 0,15 dtk (M2) |
+| Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
+| Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
+| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | Counter kristal & HP boss menyusul (M4, M8) |
+| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`) | 🟡 | Belum ada Death & Game Over (M3) |
 | Knockback & Flash | `Scripts/Misc/` | ✅ | — |
-| Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | 🟡 | **SlimeAI saat ini berisi Pounce (lingkaran merah di posisi pemain, tanpa lompatan terlihat). Harus diganti ke Dash Ram (5.1).** |
+| Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
 | Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
-| Daya, HUD, drop, kristal, upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
+| Drop, kristal, upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
 **Aset lama yang melanggar GDD:**
 - `Scripts/Destructible.cs` dan prefab barrel, kotak kayu, gentong, rock, Bush VFX → lepas script Destructible, jadikan dekorasi.
-- `Sprites/Ghost/` → tidak dipakai.
+- `Sprites/Ghost/` dan objek **Ghost** di scene → tidak dipakai. Catatan: Ghost di scene ikut memakai `SlimeAI`, hapus dari scene.
 - File sampah: `Sprites/Player/Side Animations/yakin ni.png`, `Animations/Sword/coba.anim`, `Animations/Slime/New Animation.anim`, `Environtment/Coba.prefab`, folder `_Recovery/` → hapus (lewat Unity).
 
 ---
@@ -662,8 +665,8 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 | M | Isi | Selesai jika |
 |---|---|---|
-| **M1** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
-| **M2** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
+| **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
+| **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
 | **M4** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
