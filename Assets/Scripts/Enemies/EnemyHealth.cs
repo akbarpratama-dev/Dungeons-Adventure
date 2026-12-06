@@ -9,6 +9,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private float knockBackThrust = 15f;
 
     private int currentHealth;
+    private bool isDead;
     private Knockback knockback;
     private Flash flash;
 
@@ -34,8 +35,11 @@ public class EnemyHealth : MonoBehaviour
     }
 
     public void DetectDeath() {
-        if (currentHealth <= 0) {
+        if (currentHealth <= 0 && !isDead) {
+            isDead = true;
             Instantiate(deathVFXPrefab, transform.position, Quaternion.identity);
+            // Drop Nyr Crystal / Heart Pickup (GDD 7.3).
+            if (TryGetComponent(out EnemyDrop drop)) { drop.Drop(); }
             Destroy(gameObject);
         }
     }

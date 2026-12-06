@@ -314,7 +314,7 @@ def key_badge(name, label):
 # ---------------------------------------------------------------- vignette
 BAYER4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 
-def vignette(name, w=480, h=270):
+def vignette(name, w=480, h=270, color="b3121b", max_a=200):
     """Vignette luka: merah tipis yang hanya menempel di tepi layar, gradien halus.
 
     Pengecualian sengaja dari larangan smooth gradient (GDD 11.2): ini efek layar,
@@ -323,10 +323,9 @@ def vignette(name, w=480, h=270):
     tengah layar benar-benar bersih.
     """
     img = Image.new("RGBA", (w, h), CLEAR)
-    col = hx("b3121b")
+    col = hx(color)
     edge_x = w * 0.16   # lebar pudar kiri/kanan
     edge_y = h * 0.20   # lebar pudar atas/bawah
-    max_a = 200
     for y in range(h):
         for x in range(w):
             dx = min(x, w - 1 - x)
@@ -380,7 +379,13 @@ def main():
     label("ui_txt_keluar", "KELUAR", white, font="romulus")
     label("ui_txt_hint_esc", "Tekan ESC untuk kembali", TEXT_SEC, outline=None, shadow=None, font="romulus")
 
+    # Angka counter Nyr Crystal di HUD (Romulus, ukuran asli)
+    for d in "0123456789":
+        label("ui_digit_" + d, d, hx("ffffff"), font="romulus")  # putih: diwarnai lewat Image.color
+
     vignette("ui_damage_vignette")
+    # Kebalikan efek kena pukul: hijau terang saat Heart pulih.
+    vignette("ui_heal_vignette", color="5fdc7a", max_a=190)
 
 if __name__ == "__main__":
     main()

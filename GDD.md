@@ -398,11 +398,12 @@ Setiap musuh reguler yang mati melakukan **satu kali roll**:
 
 | Hasil | Peluang | Reward |
 |---|---:|---|
-| Nyr Crystal | 80% | +1 Nyr Crystal |
-| Heart Pickup | 20% | +1 Heart saat diambil |
+| Nyr Crystal | 70% | +1 Nyr Crystal |
+| Heart Pickup | 30% | +1 Heart saat diambil |
 
 - Tidak pernah menjatuhkan keduanya sekaligus. Slime dan Goblin Mage memakai tabel yang sama.
-- Pickup diambil dengan disentuh; ada tarikan "magnet" ke Arka dalam radius 1 unit.
+- Pickup melayang di atas bayangannya dan bersinar (Heart merah, Nyr Crystal cyan): halo lembut + cahaya 2D kecil yang berdenyut, lebih terang sesaat saat baru jatuh. Tidak ada tombol interaksi: saat Arka masuk radius 2 unit, pickup tersedot cepat lalu otomatis terambil (±0,3 dtk).
+- Efek collect: percikan pixel sewarna pickup. Heart → tepi layar berkedip hijau (kebalikan efek kena pukul). Nyr Crystal → ikon kecil terbang dari posisi kristal ke counter HUD, angka bertambah saat ikon tiba.
 
 ## 7.4 Boss reward
 Tidak memakai tabel random. Reward = pintu ruang tahanan Laras terbuka.
@@ -465,7 +466,7 @@ Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlak
 ## 10.1 HUD gameplay (pojok kiri atas)
 1. Ikon Heart (default 3; kosong/gelap jika hilang; bisa 4 dengan Vitality).
 2. Bar Daya horizontal tepat di bawah Heart, warna `#5C8FA8`.
-3. Counter Nyr Crystal (ikon + angka), diberi penekanan saat ≥ 5.
+3. Counter Nyr Crystal di **pojok kanan atas**: angka di kiri, ikon kristal di kanan. Saat ≥ 5 angka berubah cyan dan ikon berdenyut.
 
 ## 10.2 UI tambahan
 Interaction prompt, panel pilihan upgrade, bar HP boss, Game Over, Victory / To Be Continued.
@@ -563,7 +564,7 @@ Assets/
 | ForgottenKnightAI | State machine boss, fase, 3 serangan |
 | Projectile | Gerak lurus, collision, damage |
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
-| EnemyDrop | Roll 80/20 |
+| EnemyDrop | Roll 70/30 |
 | PickupItem | Ambil kristal/Heart |
 | MejaTempaLentera | Interaksi & biaya |
 | UpgradeManager / UpgradeData | Menerapkan upgrade |
@@ -589,7 +590,7 @@ Assets/
 | Slime: deteksi / jarak dash / wind-up / recovery | 5 / 3 unit / 0,6 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
-| Drop Nyr Crystal / Heart | 80% / 20% |
+| Drop Nyr Crystal / Heart | 70% / 30% |
 | Biaya Meja Tempa Lentera | 5 kristal |
 | Blade Enhancement / Vitality / Swift Step | +20% dmg / +1 maks Heart & pulih 1 / Dodge −20% |
 | Boss Phase 2 | HP ≤ 50%, jeda −40% |
@@ -619,7 +620,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [ ] Telegraph & efek 3 serangan boss
 
 **Item & interaksi**
-- [ ] Nyr Crystal, Heart Pickup
+- [x] Nyr Crystal, Heart Pickup
 - [ ] Meja Tempa Lentera (inactive/active) + animasi serap kristal
 - [ ] Ikon 3 upgrade
 - [ ] Pintu / akses ruang tahanan
@@ -630,7 +631,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 
 **UI**
 - [x] Heart penuh/kosong, bar Daya
-- [ ] Ikon & counter kristal
+- [x] Ikon & counter kristal
 - [ ] Interaction prompt, panel upgrade, bar HP boss
 - [x] Game Over, menu Jeda, vignette luka merah
 - [ ] Victory / To Be Continued
@@ -645,14 +646,15 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Dodge | `PlayerController.Dash()` | ✅ | Pakai Daya 30, i-frames 0,15 dtk (M2) |
 | Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
 | Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
-| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | Counter kristal & HP boss menyusul (M4, M8) |
+| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss menyusul (M8) |
+| Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10). Ghost di scene tidak punya EnemyDrop (memang akan dihapus) |
 | Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death Arka belum ada (sementara slow-motion lalu Game Over) |
 | Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Scene Menu Utama belum ada: tombol Menu Utama sementara memuat ulang level (M3) |
 | Knockback & Flash | `Scripts/Misc/` | ✅ | — |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
 | Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
-| Drop, kristal, upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
+| Upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
 **Aset lama yang melanggar GDD:**
 - `Scripts/Destructible.cs` dan prefab barrel, kotak kayu, gentong, rock, Bush VFX → lepas script Destructible, jadikan dekorasi.
@@ -670,7 +672,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
-| **M4** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
+| **M4 ✅** | Drop, pickup, counter kristal | Roll 70/30, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
@@ -716,7 +718,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
 - Resource utama: Nyr Crystal; aktivasi upgrade 5 kristal.
-- Drop 80% kristal / 20% Heart, satu jenis per musuh.
+- Drop 70% kristal / 30% Heart, satu jenis per musuh (diubah dari 80/20 oleh pemilik project, 6 Des 2026).
 - Heart Pickup saat Heart penuh → jadi Nyr Crystal.
 - Tiga upgrade: Tebasan Kuat, Hayat Tambahan, Langkah Ringan; pilih satu.
 - Meja Tempa Lentera hanya satu dan sekali pakai.
@@ -728,6 +730,9 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Vignette luka: merah tipis halus hanya di tepi layar, muncul sebentar (±0,5 dtk) saat kena hit lalu hilang; tidak ada efek terus-menerus saat Heart rendah. Pengecualian dari larangan smooth gradient (11.2) karena ini efek layar, bukan aset dunia.
 - Teks UI menu: judul memakai **Alagard**, label tombol & teks petunjuk memakai **Romulus** (setengah ukuran, supaya jelas beda dari judul). Keduanya oleh Pix3M (`Assets/Fonts/`, lisensi CC BY → wajib kredit "Alagard & Romulus fonts by Pix3M" di credits). Teks dipanggang jadi sprite pixel 16 px lewat `Tools/gen_ui_sprites.py`; ubah teks = ubah skrip lalu jalankan ulang.
 - Layar Game Over dan Jeda memakai ilustrasi latar penuh (`Sprites/UI/Backgrounds/`: Arka tumbang untuk Game Over, kastil kosong untuk Jeda). Tidak ada badge tombol keyboard; tombol rata tengah. Hotkey (ESC/R/M, Enter/M/Q) tetap aktif.
+
+- Counter Nyr Crystal dipindah ke pojok kanan atas (angka kiri, ikon kanan) atas permintaan pemilik project; Heart & Daya tetap kiri atas.
+- Sprite Nyr Crystal 16×16 diturunkan dari ilustrasi kristal pemilik project lewat `Tools/gen_item_sprites.py`.
 
 ## 19.2 Masih terbuka (putuskan lewat playtest, catat di sini)
 - Nama lore final "Meja Tempa Lentera" dan "Daya".

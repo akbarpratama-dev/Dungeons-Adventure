@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 1422639195608188343}
   - component: {fileID: 485042770324973702}
   - component: {fileID: 3842168821848967348}
+  - component: {fileID: 8004100783940738283}
   m_Layer: 0
   m_Name: Slime
   m_TagString: Untagged
@@ -176,6 +177,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52cea8ad3ec4c4e038486dd2139f3f02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  roamChangeDirTime: 2
+  detectionRange: 5
+  loseRange: 7
+  attackRange: 3
+  windUpTime: 0.6
+  dashDistance: 3
+  dashDuration: 0.3
+  recoveryTime: 1.2
+  telegraphColor: {r: 0.79, g: 0.29, b: 0.29, a: 0.6}
+  telegraphWidth: 0.6
+  shakeAmount: 0.08
 --- !u!114 &532248399753963615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225,6 +237,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   startingHealth: 3
   deathVFXPrefab: {fileID: 2361881267267312199, guid: f282c71a934984f78babbb8047dda68d, type: 3}
+  knockBackThrust: 15
 --- !u!114 &485042770324973702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -252,3 +265,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Flash
   whiteFlashMat: {fileID: 2100000, guid: 8fb4ae3def159440d977d4431bfeebfb, type: 2}
   restoreDefaultMatTime: 0.2
+--- !u!114 &8004100783940738283
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624918777516036996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85e0c2cf25fe04d8a91ed06578be52d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
+  crystalPrefab: {fileID: 2136938883491642866, guid: 6bc9aef2c7c834694935b16550665bec, type: 3}
+  heartPrefab: {fileID: 7684299612016702231, guid: 0adc6566e8d5b4539bb5fc6217261b34, type: 3}
+  crystalChance: 0.7
