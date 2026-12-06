@@ -1,0 +1,155 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Counter Nyr Crystal di pojok kanan atas: [angka] [ikon].
+// Angka digambar dari sprite digit pixel. Saat jumlah >= biaya Meja Tempa Lentera, angka berwarna cyan dan ikon berdenyut.
+// Saat kristal diambil, ikon kecil terbang dari posisi kristal di dunia ke counter; angka bertambah saat ikon tiba.
+public class CrystalCounterUI : MonoBehaviour
+{
+    public static CrystalCounterUI Instance { get; private set; }
+
+    [SerializeField] private RectTransform digitContainer;
+    [SerializeField] private RectTransform icon;
+    [SerializeField] private Sprite[] digitSprites = new Sprite[10];
+    [SerializeField] private float digitSpacing = -1f;
+
+    [Header("Penekanan")]
+    [SerializeField] private int highlightThreshold = 5;
+    [SerializeField] private Color normalColor = new Color(0.91f, 0.886f, 0.831f);
+    [SerializeField] private Color highlightColor = new Color(0.31f, 0.70f, 0.69f);
+    [SerializeField] private float pulseScale = 1.12f;
+    [SerializeField] private float pulseSpeed = 4f;
+
+    [Header("Pop saat bertambah")]
+    [SerializeField] private float gainPopScale = 1.35f;
+    [SerializeField] private float gainPopDuration = 0.2f;
+
+    [Header("Kristal terbang ke counter")]
+    [SerializeField] private Sprite flySprite;
+    [SerializeField] private float flyDuration = 0.45f;
+    [SerializeField] private float flyArcHeight = 30f;
+    [SerializeField] private float flyStartScale = 1.4f;
+
+    private class Flyer { public RectTransform rt; public Vector2 from; public float t; public int amount; }
+    private readonly List<Flyer> flyers = new List<Flyer>();
+    private int pending;
+
+    private readonly List<Image> digits = new List<Image>();
+    private ResourceManager resources;
+    private int lastValue = -1;
+    private bool highlighted;
+    private float popTimer;
+
+    private void Awake() {
+        Instance = this;
+    }
+
+    private void Start() {
+        resources = ResourceManager.Instance;
+        if (resources == null) { return; }
+        resources.OnCrystalsChanged += HandleChanged;
+        Refresh(resources.Crystals);
+    }
+
+    private void OnDestroy() {
+        if (resources != null) { resources.OnCrystalsChanged -= HandleChanged; }
+    }
+
+    // Dipanggil PickupItem tepat sebelum kristal ditambahkan ke ResourceManager.
+    public void FlyFromWorld(Vector3 worldPos, int amount) {
+        Camera cam = Camera.main;
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (cam == null || canvas == null || flySprite == null) { return; }
+
+        RectTransform space = (RectTransform)transform;
+        Vector2 screen = cam.WorldToScreenPoint(worldPos);
+        Camera uiCam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(space, screen, uiCam, out Vector2 local)) { return; }
+
+        var go = new GameObject("Flying Crystal", typeof(RectTransform), typeof(Image));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(space, false);
+        rt.sizeDelta = flySprite.rect.size;
+        var img = go.GetComponent<Image>();
+        img.sprite = flySprite;
+        img.raycastTarget = false;
+        rt.localPosition = local; // relatif ke pivot counter, sama ruang dengan icon.localPosition
+
+        pending += amount;
+        flyers.Add(new Flyer { rt = rt, from = local, t = 0f, amount = amount });
+    }
+
+    private void HandleChanged(int value) {
+        Refresh(value - pending);
+    }
+
+    private void Update() {
+        UpdateFlyers();
+        float scale = 1f;
+        if (highlighted) {
+            float w = (Mathf.Sin(Time.unscaledTime * pulseSpeed) + 1f) * 0.5f;
+            scale = Mathf.Lerp(1f, pulseScale, w);
+        }
+        if (popTimer > 0f) {
+            popTimer -= Time.unscaledDeltaTime;
+            scale = Mathf.Max(scale, Mathf.Lerp(1f, gainPopScale, popTimer / gainPopDuration));
+        }
+        icon.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    private void UpdateFlyers() {
+        Vector2 to = icon.localPosition;
+        for (int i = flyers.Count - 1; i >= 0; i--) {
+            Flyer f = flyers[i];
+            if (f.rt == null) { flyers.RemoveAt(i); continue; }
+            f.t += Time.unscaledDeltaTime / flyDuration;
+            float k = Mathf.Clamp01(f.t);
+            float e = k * k * (3f - 2f * k);
+            Vector2 p = Vector2.Lerp(f.from, to, e);
+            p.y += Mathf.Sin(k * Mathf.PI) * flyArcHeight;
+            f.rt.localPosition = p;
+            float s = Mathf.Lerp(flyStartScale, 1f, e);
+            f.rt.localScale = new Vector3(s, s, 1f);
+            if (k >= 1f) {
+                Destroy(f.rt.gameObject);
+                flyers.RemoveAt(i);
+                pending = Mathf.Max(0, pending - f.amount);
+                if (resources != null) { Refresh(resources.Crystals - pending); }
+            }
+        }
+    }
+
+    private void Refresh(int value) {
+        if (lastValue >= 0 && value > lastValue) { popTimer = gainPopDuration; }
+        lastValue = value;
+        highlighted = value >= highlightThreshold;
+
+        string text = Mathf.Max(0, value).ToString();
+        while (digits.Count < text.Length) {
+            var go = new GameObject("Digit " + digits.Count, typeof(RectTransform), typeof(Image));
+            var rt = (RectTransform)go.transform;
+            rt.SetParent(digitContainer, false);
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0.5f);
+            var img = go.GetComponent<Image>();
+            img.raycastTarget = false;
+            digits.Add(img);
+        }
+
+        // Disusun dari kanan ke kiri, rapat ke ikon.
+        float x = 0f;
+        for (int i = 0; i < digits.Count; i++) {
+            bool used = i < text.Length;
+            digits[i].gameObject.SetActive(used);
+            if (!used) { continue; }
+            char c = text[text.Length - 1 - i];
+            Sprite s = digitSprites[c - '0'];
+            digits[i].sprite = s;
+            digits[i].color = highlighted ? highlightColor : normalColor;
+            var rt = (RectTransform)digits[i].transform;
+            rt.sizeDelta = s.rect.size;
+            rt.anchoredPosition = new Vector2(-x, 0f);
+            x += s.rect.width + digitSpacing;
+        }
+    }
+}
