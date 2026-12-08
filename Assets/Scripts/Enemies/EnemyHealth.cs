@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
@@ -8,39 +8,78 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private GameObject deathVFXPrefab;
     [SerializeField] private float knockBackThrust = 15f;
 
+    [Header("Mati beranimasi (opsional)")]
+    [Tooltip("Nama state Animator untuk animasi mati. Kosong = musuh langsung hilang (perilaku Slime).")]
+    [SerializeField] private string deathAnimState = "";
+    [Tooltip("Berapa lama tubuh tetap terlihat setelah animasi mati dimulai.")]
+    [SerializeField] private float corpseDuration = 1f;
+    [SerializeField] private float corpseFadeDuration = 0.4f;
+
+    // Heart sudah habis (termasuk jeda singkat sebelum DetectDeath). AI wajib berhenti.
+    public bool IsDead => isDead || currentHealth <= 0;
+    public event Action OnDied;
+
     private int currentHealth;
     private bool isDead;
     private Knockback knockback;
     private Flash flash;
 
-     private void Awake() {
+    private void Awake() {
         flash = GetComponent<Flash>();
         knockback = GetComponent<Knockback>();
-    }
-
-    private void Start() {
         currentHealth = startingHealth;
     }
 
     public void TakeDamage(int damage) {
+        if (IsDead) { return; }
         currentHealth -= damage;
+        // Ditebas dari luar pandangan = langsung mengincar Arka.
+        if (TryGetComponent(out EnemyAwareness awareness)) { awareness.ForceAggro(); }
         knockback.GetKnockedBack(PlayerController.Instance.transform, knockBackThrust);
         StartCoroutine(flash.FlashRoutine());
         StartCoroutine(CheckDetectDeathRoutine());
     }
 
-     private IEnumerator CheckDetectDeathRoutine() {
+    private IEnumerator CheckDetectDeathRoutine() {
         yield return new WaitForSeconds(flash.GetRestoreMatTime());
         DetectDeath();
     }
 
     public void DetectDeath() {
-        if (currentHealth <= 0 && !isDead) {
-            isDead = true;
-            Instantiate(deathVFXPrefab, transform.position, Quaternion.identity);
-            // Drop Nyr Crystal / Heart Pickup (GDD 7.3).
-            if (TryGetComponent(out EnemyDrop drop)) { drop.Drop(); }
+        if (currentHealth > 0 || isDead) { return; }
+        isDead = true;
+        if (deathVFXPrefab != null) { Instantiate(deathVFXPrefab, transform.position, Quaternion.identity); }
+        // Drop Nyr Crystal / Heart Pickup (GDD 7.3).
+        if (TryGetComponent(out EnemyDrop drop)) { drop.Drop(); }
+        OnDied?.Invoke();
+
+        if (string.IsNullOrEmpty(deathAnimState)) {
             Destroy(gameObject);
+        } else {
+            StartCoroutine(CorpseRoutine());
         }
+    }
+
+    private IEnumerator CorpseRoutine() {
+        // Tubuh tidak lagi menghalangi, menerima hit, atau bergerak.
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>()) { c.enabled = false; }
+        if (TryGetComponent(out Rigidbody2D rb)) {
+            rb.linearVelocity = Vector2.zero;
+            rb.simulated = false;
+        }
+        if (TryGetComponent(out Animator animator)) { animator.Play(deathAnimState, 0, 0f); }
+
+        yield return new WaitForSeconds(corpseDuration);
+
+        SpriteRenderer sr = GetComponent<SpriteRenderer>();
+        float t = 0f;
+        while (sr != null && t < corpseFadeDuration) {
+            t += Time.deltaTime;
+            Color c = sr.color;
+            c.a = 1f - Mathf.Clamp01(t / corpseFadeDuration);
+            sr.color = c;
+            yield return null;
+        }
+        Destroy(gameObject);
     }
 }

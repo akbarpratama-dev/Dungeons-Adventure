@@ -13,16 +13,19 @@ public class Flash : MonoBehaviour
 
     private void Awake() {
         spriteRenderer = GetComponent<SpriteRenderer>();
-        defaultMat = spriteRenderer.material;
+        // sharedMaterial: tidak membuat salinan material per objek.
+        defaultMat = spriteRenderer.sharedMaterial;
     }
     
     public float GetRestoreMatTime()
     {
         return restoreDefaultMatTime;
     }
+    // Realtime: kilat tetap singkat walau Game Over sedang slow-motion,
+    // supaya animasi tumbang Arka terlihat jelas.
     public IEnumerator FlashRoutine() {
-        spriteRenderer.material = whiteFlashMat;
-        yield return new WaitForSeconds(restoreDefaultMatTime);
-        spriteRenderer.material = defaultMat;
+        spriteRenderer.sharedMaterial = whiteFlashMat;
+        yield return new WaitForSecondsRealtime(restoreDefaultMatTime);
+        spriteRenderer.sharedMaterial = defaultMat;
     }
 }

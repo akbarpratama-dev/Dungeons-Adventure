@@ -49,7 +49,7 @@ Pemain diharapkan:
 - Arka sebagai karakter yang dimainkan.
 - Laras dan Bima sebagai dua side character.
 - Dungeon dengan alur area singkat yang mewakili Floor 1 dan Floor 2.
-- Dua musuh reguler: **Slime** (Dash Ram) dan **Goblin Mage** (Nyr Bolt).
+- Musuh reguler: **Slime** (Dash Ram), **Goblin Swordsman** (tebasan pedang jarak dekat), dan **Goblin Mage** (Nyr Bolt).
 - Satu boss: **The Forgotten Knight**.
 - Sistem combat: tebasan, dodge, Heart, dan Daya.
 - Sistem drop: Nyr Crystal atau Heart Pickup.
@@ -246,18 +246,18 @@ Alur AI:
 1. **Roam:** bergerak acak saat Arka belum terdeteksi.
 2. **Chase:** Arka ≤ 5 unit → kejar. Arka > 7 unit → kembali roam.
 3. **Wind-up (0,6 dtk):** jarak ≤ 3 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
-   - badan memipih ke belakang (squash) dan bergetar;
-   - **garis/panah merah transparan di lantai** sepanjang jalur dash (dari Slime ke arah terkunci, panjang = jarak dash).
+   - badan memipih ke belakang (squash);
+   - **bergetar hebat** (posisi bergeser 1–2 pixel acak, makin lama makin kuat). Tidak ada tanda di lantai.
 4. **Dash (0,3 dtk):** meluncur lurus ke arah terkunci, kecepatan ±10 unit/dtk (jarak ±3 unit), badan memanjang searah gerak (stretch). Arah **tidak** mengikuti Arka. Berhenti lebih awal bila menabrak dinding.
 5. **Hit:** jika menyentuh Arka selama fase Dash → Arka kehilangan 1 Heart + knockback. Satu dash maksimal memberi damage satu kali.
 6. **Recovery (1,2 dtk):** Slime terpental kecil/diam, terlihat "pusing" (badan rata). Ini jendela pemain membalas.
 
-Cara menghindar: bergerak ke samping keluar dari garis telegraph, atau Dodge.
+Cara menghindar: saat Slime bergetar, bergerak ke samping keluar dari arah Slime menghadap Arka, atau Dodge.
 
 Catatan teknis:
 - Gunakan collider yang sama; deteksi hit dengan `OnCollisionEnter2D`/`OnTriggerEnter2D` hanya saat state `Dashing`, lalu panggil `PlayerHealth.TakeHit(transform)`.
 - Saat Dash, nonaktifkan `EnemyPathfinding` dan gerakkan lewat `Rigidbody2D.linearVelocity` atau `MovePosition`.
-- Garis telegraph di lantai: `SpriteRenderer` atau `LineRenderer` dengan sorting di bawah karakter.
+- Getaran wind-up digeser per pixel penuh (1/16 unit) lewat `Rigidbody2D.position` supaya tetap tajam; dihentikan bila Slime sedang terkena knockback.
 
 ### Animasi minimum
 Idle, Move, Wind-up (squash), Dash (stretch), Recovery, Hurt, Death. Jika frame sprite belum ada, squash/stretch boleh lewat skala transform sementara.
@@ -295,6 +295,34 @@ Palet: Shadow `#263022` · Dark `#3D4A2B` · Base `#59663A` · Light `#77834C` �
 
 ### Animasi minimum
 Idle, Move, Cast/Wind-up, Shoot, Hurt, Death.
+
+## 5.2b Goblin Swordsman (ditambahkan 7 Des 2026)
+
+Musuh jarak dekat berjalan kaki. Berbeda dari Slime: tidak menerjang, tetapi mendekat lalu menebas.
+
+Alur AI (`Scripts/Enemies/GoblinSwordsmanAI.cs`):
+1. **Idle:** diam. Arka ≤ 5 unit → Chase.
+2. **Chase:** berjalan ke Arka (3,2 unit/dtk, lewat `EnemyPathfinding`). Arka > 7 unit → Idle.
+3. **Telegraph (0,1 + 0,5 dtk):** jarak dada goblin ke Arka ≤ 1,6 unit → berhenti, **arah dikunci** (kiri/kanan), ancang-ancang lalu **pedang diangkat tinggi dan ditahan**. Tertebas saat fase ini → serangan batal, goblin terhuyung 0,35 dtk.
+4. **Attack (0,15 dtk):** satu tebasan ke arah terkunci + efek tebas (Slash Prefab Arka, diwarnai merah muda). Hitbox = bentuk & jangkauan tebasan Arka, aktif hanya di jendela ini, maksimal 1 Heart per serangan.
+5. **Recovery (0,7 dtk + jeda 0,5 dtk):** diam, jendela membalas.
+6. **Mati:** 3 tebasan. Animasi jatuh 4 frame, tubuh tetap 1 dtk lalu memudar; drop memakai `EnemyDrop` (satu roll, sama dengan Slime).
+
+Aset: `Sprites/Goblin/spr_goblin_swordsman.png` (frame 48×48 karena pedang terangkat melewati 32 px; badan ±29 px, pivot di kaki), dibuat dari ilustrasi pemilik project lewat `Tools/gen_goblin_sprites.py`. Animator `Animations/Goblin/GoblinSwordsman.controller` (Idle, Walk, WindUp, Raised, Slash, Recover, Death; state diputar langsung oleh AI). Prefab `Prefabs/GoblinSwordsman.prefab`.
+
+## 5.2c Skeleton Mage (ditambahkan 7 Des 2026)
+
+Musuh jarak jauh tambahan (`Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`).
+- Deteksi 11 unit, menjaga jarak 3,5–7 unit (mendekat bila terlalu jauh, **mundur** bila Arka terlalu dekat; histeresis 0,4 unit). Bila tertahan saat bergerak, berhenti dan menembak dari tempatnya.
+- Telegraph 0,55 dtk: berhenti, target dikunci, tongkat diangkat, kristal tongkat menyala makin terang (halo + cahaya 2D). Tertebas saat merapal → batal.
+- Tembak: satu peluru cyan bercahaya, lurus (tidak mengejar), 7,5 unit/dtk, umur 3 dtk. Kena Arka = 1 Heart lalu pecah; menembus saat Arka kebal (dodge / jeda setelah kena); pecah di dinding.
+- Recovery 0,45 dtk + cooldown 0,8 dtk. Jalan 2,8 unit/dtk. HP 2. Mati beranimasi; drop kristal biru / Heart.
+- Sprite: `Sprites/SkeletonMage/` dari ilustrasi pemilik project lewat `Tools/gen_skeleton_mage_sprites.py` (idle & jalan ditegakkan, frame idle/jalan/recovery/mati tambahan di-generate).
+
+Agro & gerak semua musuh (8 Des 2026, permintaan pemilik project):
+- **Agro 1 ruangan** (`EnemyAwareness`): musuh mengincar Arka bila Arka dalam 18 unit **dan** terlihat tanpa terhalang dinding tilemap. Peti/patung tidak menutup pandangan. Akibatnya semua musuh di ruangan yang sama ikut mengejar, musuh di ruangan lain tidak. Agro hilang bila Arka tidak terlihat 2,5 dtk (keluar ruangan). Ditebas dari luar pandangan = langsung agro. Jarak deteksi lama per musuh dihapus.
+- **Cari jalan** (`EnemyPathfinding` + `EnemyNavGrid`): peta grid 0,5 unit dibangun otomatis dari collider statis level. Bila jalur lurus ke Arka tertutup, musuh memakai A* untuk memutari benda/dinding (termasuk lewat lorong ke ruangan lain selama masih agro). Gerak mundur Mage menyusuri tepi benda.
+- Musuh hanya menyerang bila jalurnya bebas: Slime menerjang, Goblin menebas, Mage menembak hanya jika garis ke Arka tidak tertutup benda; bila tertutup, mereka bergerak mencari posisi lain.
 
 ## 5.3 Boss — The Forgotten Knight
 
@@ -343,7 +371,7 @@ Semua input lewat Input System (`Assets/Scripts/Player/Player Controls.inputacti
 ## 6.2 Heart / Health
 
 HUD menampilkan **ikon Heart di pojok kiri atas**, bukan health bar.
-- Mulai dengan 3 Heart, maksimum 3.
+- Mulai dengan 5 Heart, maksimum 5 (diubah dari 3 oleh pemilik project, 7 Des 2026).
 - **Setiap serangan musuh dan boss mengurangi 1 Heart.**
 - Heart Pickup memulihkan 1 Heart, tidak melebihi maksimum.
 - Upgrade Vitality: maksimum menjadi 4.
@@ -398,11 +426,11 @@ Setiap musuh reguler yang mati melakukan **satu kali roll**:
 
 | Hasil | Peluang | Reward |
 |---|---:|---|
-| Nyr Crystal | 70% | +1 Nyr Crystal |
-| Heart Pickup | 30% | +1 Heart saat diambil |
+| Nyr Crystal | 80% | Slime: kristal **hijau** (+1). Goblin Swordsman & Skeleton Mage: kristal **biru/cyan** (+3, warna Nyr Crystal awal `#4FB3B0`) |
+| Heart Pickup | 20% | +1 Heart saat diambil |
 
 - Tidak pernah menjatuhkan keduanya sekaligus. Slime dan Goblin Mage memakai tabel yang sama.
-- Pickup melayang di atas bayangannya dan bersinar (Heart merah, Nyr Crystal cyan): halo lembut + cahaya 2D kecil yang berdenyut, lebih terang sesaat saat baru jatuh. Tidak ada tombol interaksi: saat Arka masuk radius 2 unit, pickup tersedot cepat lalu otomatis terambil (±0,3 dtk).
+- Pickup melayang di atas bayangannya dan bersinar (Heart merah, kristal hijau/biru sesuai warnanya): halo lembut + cahaya 2D kecil yang berdenyut, lebih terang sesaat saat baru jatuh. Tidak ada tombol interaksi: saat Arka masuk radius 2 unit, pickup tersedot cepat lalu otomatis terambil (±0,3 dtk).
 - Efek collect: percikan pixel sewarna pickup. Heart → tepi layar berkedip hijau (kebalikan efek kena pukul). Nyr Crystal → ikon kecil terbang dari posisi kristal ke counter HUD, angka bertambah saat ikon tiba.
 
 ## 7.4 Boss reward
@@ -430,7 +458,7 @@ Visual: pedestal/meja batu kuno dengan rongga kristal di tengah, ukiran rune. Ti
 | Upgrade | Efek | Kategori |
 |---|---|---|
 | **Tebasan Kuat** (Blade Enhancement) | Damage pedang +20% | Offense |
-| **Hayat Tambahan** (Vitality) | Maksimum Heart +1 (3 → 4) dan pulihkan 1 Heart | Defense |
+| **Hayat Tambahan** (Vitality) | Maksimum Heart +1 (5 → 6) dan pulihkan 1 Heart | Defense |
 | **Langkah Ringan** (Swift Step) | Biaya Dodge −20% (30 → 24) | Mobility |
 
 Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlaku sampai demo selesai, tidak ada reroll. Data upgrade memakai `ScriptableObject` (`UpgradeData`), diterapkan oleh `UpgradeManager`.
@@ -464,7 +492,7 @@ Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlak
 # 10. HUD dan UI
 
 ## 10.1 HUD gameplay (pojok kiri atas)
-1. Ikon Heart (default 3; kosong/gelap jika hilang; bisa 4 dengan Vitality).
+1. Ikon Heart (default 5; kosong/gelap jika hilang; bisa 6 dengan Vitality).
 2. Bar Daya horizontal tepat di bawah Heart, warna `#5C8FA8`.
 3. Counter Nyr Crystal di **pojok kanan atas**: angka di kiri, ikon kristal di kanan. Saat ≥ 5 angka berubah cyan dan ikon berdenyut.
 
@@ -496,6 +524,7 @@ Base grid 16×16 px.
 | **Arka, Laras, Bima** | **frame 64×64, tinggi badan ±41 px, kaki di baris ±52 dari atas** |
 | Slime | 32×32 |
 | Goblin Mage | 32×32 |
+| Goblin Swordsman | frame 48×48 (badan ±29 px) |
 | Boss | 64×64 atau 96×96 |
 | Chest | 32×32 |
 | Door | 32×48 atau 32×64 |
@@ -564,7 +593,7 @@ Assets/
 | ForgottenKnightAI | State machine boss, fase, 3 serangan |
 | Projectile | Gerak lurus, collision, damage |
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
-| EnemyDrop | Roll 70/30 |
+| EnemyDrop | Roll 80/20 (jenis kristal per musuh) |
 | PickupItem | Ambil kristal/Heart |
 | MejaTempaLentera | Interaksi & biaya |
 | UpgradeManager / UpgradeData | Menerapkan upgrade |
@@ -586,11 +615,11 @@ Assets/
 | Regen Daya | 25/dtk setelah jeda 1 dtk |
 | Damage pedang | 1 |
 | Dodge durasi / i-frames | 0,2 / 0,15 dtk |
-| HP Slime / Goblin Mage / Boss | 3 / 2 / 30 |
+| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 1 / 3 / 2 / 2 / 30 |
 | Slime: deteksi / jarak dash / wind-up / recovery | 5 / 3 unit / 0,6 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
-| Drop Nyr Crystal / Heart | 70% / 30% |
+| Drop Nyr Crystal / Heart | 80% / 20% (hijau = 1, biru = 3 poin) |
 | Biaya Meja Tempa Lentera | 5 kristal |
 | Blade Enhancement / Vitality / Swift Step | +20% dmg / +1 maks Heart & pulih 1 / Dodge −20% |
 | Boss Phase 2 | HP ≤ 50%, jeda −40% |
@@ -603,7 +632,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 
 **Karakter**
 - [x] Arka sprite samping (idle, walk, attack, hit)
-- [ ] Arka 4 arah + Death + Dodge
+- [x] Arka Death (samping, 5 frame: kena pukul → lutut lemas → jatuh → terbaring)
+- [ ] Arka 4 arah + Dodge
 - [x] Laras pose idle 64 px (perlu cleanup manual)
 - [x] Bima pose idle 64 px (perlu cleanup manual, lebarkan badan)
 - [x] Slime sprite dasar
@@ -615,7 +645,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Slash VFX Arka
 - [x] Death VFX
 - [ ] Hit impact, dodge dust
-- [x] Telegraph garis dash Slime (sementara, dibuat lewat kode)
+- [x] Telegraph Slime: getaran hebat saat wind-up (garis di lantai dihapus)
 - [ ] Nyr Bolt + impact
 - [ ] Telegraph & efek 3 serangan boss
 
@@ -648,19 +678,21 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
 | HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss menyusul (M8) |
 | Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10). Ghost di scene tidak punya EnemyDrop (memang akan dihapus) |
-| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death Arka belum ada (sementara slow-motion lalu Game Over) |
+| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death: `Animations/Player/Death.anim` (trigger `Die`, unscaled time), sprite `spr_arka_death.png` dari `Tools/gen_player_death.py`. Pedang disembunyikan saat tumbang; panel Game Over muncul 1,6 dtk kemudian |
 | Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Scene Menu Utama belum ada: tombol Menu Utama sementara memuat ulang level (M3) |
 | Knockback & Flash | `Scripts/Misc/` | ✅ | — |
+| Skeleton Mage | `Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`, `Animations/SkeletonMage/` | ✅ | Belum ditaruh di scene. Animasi hanya samping |
+| Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | Satu goblin ditaruh di SampleScene untuk tes. Animasi hanya samping (kiri/kanan) |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
 | Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
 | Upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
-**Aset lama yang melanggar GDD:**
-- `Scripts/Destructible.cs` dan prefab barrel, kotak kayu, gentong, rock, Bush VFX → lepas script Destructible, jadikan dekorasi.
-- `Sprites/Ghost/` dan objek **Ghost** di scene → tidak dipakai. Catatan: Ghost di scene ikut memakai `SlimeAI`, hapus dari scene.
-- File sampah: `Sprites/Player/Side Animations/yakin ni.png`, `Animations/Sword/coba.anim`, `Animations/Slime/New Animation.anim`, `Environtment/Coba.prefab`, folder `_Recovery/` → hapus (lewat Unity).
-
+**Bersih-bersih aset (6 Des 2026, selesai):**
+- Dihapus: `Destructible.cs`, `RandomIdleAnimation.cs`, objek & sprite **Ghost**, prefab Rock1–3 / barrel / Bush VFX / Death VFX (lama), sprite obstacle & player/slime lama yang tidak dipakai, `coba.anim`, `New Animation.anim`, `Slime1.controller`, palet `Coba` + tile miliknya, folder `_Recovery/`, sisa template Unity (scene template, `InputSystem_Actions`).
+- Dipertahankan: semua palet tile & tile-nya (untuk menyusun level M7), Chest, sprite Laras & Bima, font UI.
+- Catatan: `Sprites/Player/Side Animations/yakin ni.png` **masih dipakai** oleh animasi `Running.anim`, jadi tidak dihapus (sebaiknya di-rename lewat Unity agar tidak membingungkan).
+- Optimasi: bayangan Light2D dimatikan (tidak ada ShadowCaster2D di project; sebelumnya 16 obor + tiap pickup membuat pass bayangan), HDR dimatikan (Volume hanya memakai Vignette).
 ---
 
 # 17. Roadmap (kerjakan berurutan)
@@ -669,10 +701,10 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 | M | Isi | Selesai jika |
 |---|---|---|
-| **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Garis telegraph di lantai terlihat, Slime meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
+| **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Slime bergetar saat wind-up, meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
-| **M4 ✅** | Drop, pickup, counter kristal | Roll 70/30, Heart penuh → kristal, counter menyala saat ≥ 5 |
+| **M4 ✅** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
@@ -718,7 +750,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
 - Resource utama: Nyr Crystal; aktivasi upgrade 5 kristal.
-- Drop 70% kristal / 30% Heart, satu jenis per musuh (diubah dari 80/20 oleh pemilik project, 6 Des 2026).
+- Drop 80% kristal / 20% Heart, satu jenis per musuh (kembali ke 80/20 oleh pemilik project, 7 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 3 poin. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
 - Heart Pickup saat Heart penuh → jadi Nyr Crystal.
 - Tiga upgrade: Tebasan Kuat, Hayat Tambahan, Langkah Ringan; pilih satu.
 - Meja Tempa Lentera hanya satu dan sekali pakai.
@@ -734,9 +766,14 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Counter Nyr Crystal dipindah ke pojok kanan atas (angka kiri, ikon kanan) atas permintaan pemilik project; Heart & Daya tetap kiri atas.
 - Sprite Nyr Crystal 16×16 diturunkan dari ilustrasi kristal pemilik project lewat `Tools/gen_item_sprites.py`.
 
+- Slime (7 Des 2026, permintaan pemilik project): garis telegraph merah di lantai dihapus, diganti getaran hebat saat wind-up. HP Slime 3 → 2 (mati dalam 2 tebasan).
+
+- Goblin Swordsman ditambahkan sebagai musuh reguler ketiga atas permintaan pemilik project (7 Des 2026). `EnemyHealth` kini mendukung animasi mati opsional (`deathAnimState`); Slime tidak berubah (langsung hilang).
+
 ## 19.2 Masih terbuka (putuskan lewat playtest, catat di sini)
 - Nama lore final "Meja Tempa Lentera" dan "Daya".
 - Hex final Nyr Crystal.
+- Apakah Goblin Mage tetap dibuat (M5) di samping Goblin Swordsman.
 - HP final musuh & boss, jumlah musuh per ruangan, jumlah ruangan final.
 - Detail lore asal-usul altar, kastil, Nyr Crystal, dan The Forgotten Knight.
 

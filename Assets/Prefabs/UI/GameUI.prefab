@@ -2390,7 +2390,7 @@ MonoBehaviour:
   quitButton: {fileID: 624224651254596170}
   mainMenuScene: MainMenu
   slowMotionScale: 0.3
-  delayBeforePanel: 1.2
+  delayBeforePanel: 1.6
   retryAction:
     m_Name: Retry
     m_Type: 1

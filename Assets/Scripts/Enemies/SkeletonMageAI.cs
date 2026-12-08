@@ -1,0 +1,302 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+// Skeleton Mage — musuh jarak jauh.
+// Idle -> Reposition (menjaga jarak: mendekat bila terlalu jauh, mundur bila terlalu dekat)
+// -> Telegraph (berhenti, arah dikunci, tongkat diangkat, kristal menyala makin terang)
+// -> Shoot (satu peluru lurus) -> Recovery (jendela serangan balik) -> Reposition/Idle.
+[RequireComponent(typeof(Rigidbody2D), typeof(EnemyPathfinding), typeof(EnemyHealth))]
+public class SkeletonMageAI : MonoBehaviour
+{
+    private enum State { Idle, Reposition, Telegraph, Shoot, Recovery, Dead }
+    private enum Move { None, Approach, Retreat }
+
+    [Header("Deteksi & jarak")]
+    [SerializeField] private float preferredMinDistance = 3.5f;
+    [SerializeField] private float preferredMaxDistance = 7f;
+    [Tooltip("Histeresis: mage baru berhenti bergerak setelah masuk sejauh ini ke dalam rentang jarak, supaya tidak maju-mundur.")]
+    [SerializeField] private float distanceTolerance = 0.4f;
+    [Tooltip("Titik dada relatif ke kaki (pivot sprite ada di kaki).")]
+    [SerializeField] private Vector2 chestOffset = new Vector2(0f, 0.8f);
+    [Tooltip("Bila bergerak (maju/mundur) tapi tertahan dinding/objek selama ini, mage berhenti dan menyerang dari tempatnya.")]
+    [SerializeField] private float stuckTime = 0.5f;
+
+    [Header("Serangan")]
+    [SerializeField] private MagicProjectile projectilePrefab;
+    [SerializeField] private float telegraphDuration = 0.55f;
+    [SerializeField] private float shootPoseDuration = 0.2f;
+    [SerializeField] private float recoveryDuration = 0.45f;
+    [SerializeField] private float attackCooldown = 0.8f;
+    [Tooltip("Jeda sebelum serangan pertama setelah melihat Arka.")]
+    [SerializeField] private float firstAttackDelay = 0.15f;
+    [Tooltip("Tertebas saat merapal = serangan batal, mage terhuyung sebentar.")]
+    [SerializeField] private float interruptStagger = 0.35f;
+
+    [Header("Tongkat")]
+    [Tooltip("Anak yang dibalik (scale X -1) saat menghadap kiri; berisi titik tembak & glow.")]
+    [SerializeField] private Transform facingPivot;
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private Transform staffGlow;
+    [SerializeField] private Vector2 telegraphCrystalOffset = new Vector2(0.53f, 1.81f);
+    [SerializeField] private Vector2 shootCrystalOffset = new Vector2(0.70f, 1.05f);
+    [SerializeField] private SpriteRenderer staffHalo;
+    [SerializeField] private Light2D staffLight;
+    [SerializeField] private Color glowColor = new Color(0.31f, 0.86f, 0.9f);
+    [SerializeField] private float glowMaxAlpha = 0.85f;
+    [SerializeField] private float glowMaxIntensity = 2.2f;
+    [SerializeField] private float glowFlickerSpeed = 22f;
+
+    [Header("Animator state")]
+    [SerializeField] private string idleState = "Idle";
+    [SerializeField] private string walkState = "Walk";
+    [SerializeField] private string telegraphState = "Telegraph";
+    [SerializeField] private string shootState = "Shoot";
+    [SerializeField] private string recoveryState = "Recovery";
+
+    private State state = State.Idle;
+    private Move move = Move.None;
+    private EnemyPathfinding pathfinding;
+    private EnemyHealth health;
+    private Knockback knockback;
+    private Animator animator;
+    private SpriteRenderer spriteRenderer;
+    private Rigidbody2D rb;
+    private Transform player;
+    private int currentAnim;
+    private bool facingRight = true;
+    private float nextAttackTime;
+    private float stuckTimer;
+    private Vector2 lastPos;
+    private bool interrupted;
+    private float glowLevel;
+    private EnemyAwareness awareness;
+
+    private void Awake() {
+        pathfinding = GetComponent<EnemyPathfinding>();
+        health = GetComponent<EnemyHealth>();
+        knockback = GetComponent<Knockback>();
+        animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+        awareness = GetComponent<EnemyAwareness>();
+        if (awareness == null) { awareness = gameObject.AddComponent<EnemyAwareness>(); }
+        SetGlow(0f);
+    }
+
+    private void OnEnable() { health.OnDied += HandleDied; }
+    private void OnDisable() { health.OnDied -= HandleDied; }
+
+    private void Start() {
+        if (PlayerController.Instance) { player = PlayerController.Instance.transform; }
+        PlayAnim(idleState);
+        lastPos = rb.position;
+    }
+
+    private Vector2 Chest => (Vector2)transform.position + chestOffset;
+
+    private void Update() {
+        if (state == State.Dead) { return; }
+        if (health.IsDead) { EnterDead(); return; }
+        if (player == null || PlayerHealth.Instance == null || PlayerHealth.Instance.IsDead) {
+            StopMoving();
+            if (state == State.Reposition) { state = State.Idle; }
+            if (state == State.Idle) { PlayAnim(idleState); }
+            return;
+        }
+
+        Vector2 toPlayer = (Vector2)player.position - Chest;
+        float dist = toPlayer.magnitude;
+
+        switch (state) {
+            case State.Idle:
+                StopMoving();
+                PlayAnim(idleState);
+                if (awareness.Tick(player)) {
+                    state = State.Reposition;
+                    nextAttackTime = Mathf.Max(nextAttackTime, Time.time + firstAttackDelay);
+                }
+                break;
+
+            case State.Reposition:
+                if (!awareness.Tick(player)) { state = State.Idle; break; }
+                UpdateReposition(toPlayer, dist);
+                break;
+        }
+    }
+
+    private void UpdateReposition(Vector2 toPlayer, float dist) {
+        Face(toPlayer.x);
+
+        // Histeresis: mulai bergerak saat keluar rentang, berhenti setelah masuk cukup dalam.
+        switch (move) {
+            case Move.None:
+                if (dist > preferredMaxDistance) { move = Move.Approach; }
+                else if (dist < preferredMinDistance) { move = Move.Retreat; }
+                stuckTimer = 0f;
+                break;
+            case Move.Approach:
+                if (dist <= preferredMaxDistance - distanceTolerance) { move = Move.None; }
+                break;
+            case Move.Retreat:
+                if (dist >= preferredMinDistance + distanceTolerance) { move = Move.None; }
+                break;
+        }
+
+        // Bila tertahan saat bergerak (mis. terpojok saat mundur), berhenti dan tembak dari tempatnya.
+        bool stuck = false;
+        if (move != Move.None) {
+            float moved = (rb.position - lastPos).magnitude;
+            stuckTimer = moved < 0.01f ? stuckTimer + Time.deltaTime : 0f;
+            if (stuckTimer >= stuckTime) { stuck = true; }
+        }
+        lastPos = rb.position;
+
+        // Tembak hanya bila lintasan peluru dari tongkat ke Arka bebas (tidak ke patung/peti/dinding).
+        Vector2 shotFrom = firePoint != null ? (Vector2)firePoint.position : Chest;
+        bool canSee = awareness.HasClearLine(shotFrom, player, 0.25f);
+        if ((move == Move.None || stuck) && canSee) {
+            StopMoving();
+            PlayAnim(idleState);
+            if (Time.time >= nextAttackTime) { StartCoroutine(AttackRoutine()); }
+            return;
+        }
+
+        if (move == Move.Retreat) {
+            // Mundur menjauhi Arka sambil menyusuri tepi benda bila tertutup.
+            Vector2 dir = toPlayer / Mathf.Max(dist, 0.001f);
+            pathfinding.MoveTo(-dir);
+        } else {
+            // Mendekat, atau mencari posisi yang bisa melihat Arka (terhalang dinding): cari jalur.
+            pathfinding.MoveToward(player.position);
+        }
+        PlayAnim(walkState);
+    }
+
+    private IEnumerator AttackRoutine() {
+        // 1. TELEGRAPH — berhenti, hadap & kunci target, angkat tongkat, kristal menyala makin terang.
+        state = State.Telegraph;
+        StopMoving();
+        Face(player.position.x - transform.position.x);
+        bool lockedRight = facingRight;
+        Vector2 lockedTarget = player.position;
+
+        PlayAnim(telegraphState);
+        SetGlowAnchor(telegraphCrystalOffset);
+        float t = 0f;
+        while (t < telegraphDuration) {
+            if (health.IsDead || knockback.GettingKnockedBack) { interrupted = true; break; }
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / telegraphDuration);
+            SetGlow(k * k);
+            yield return null;
+        }
+        if (interrupted) {
+            interrupted = false;
+            SetGlow(0f);
+            if (health.IsDead) { EnterDead(); yield break; }
+            yield return Recover(interruptStagger);
+            yield break;
+        }
+
+        // 2. SHOOT — satu peluru lurus ke target yang dikunci.
+        state = State.Shoot;
+        facingRight = lockedRight;
+        ApplyFacing();
+        PlayAnim(shootState);
+        SetGlowAnchor(shootCrystalOffset);
+        SetGlow(1f);
+        Fire(lockedTarget);
+
+        t = 0f;
+        while (t < shootPoseDuration) {
+            t += Time.deltaTime;
+            SetGlow(1f - t / shootPoseDuration);
+            yield return null;
+        }
+        SetGlow(0f);
+
+        // 3. RECOVERY — tongkat turun, diam, bisa dibalas.
+        yield return Recover(recoveryDuration);
+    }
+
+    private IEnumerator Recover(float duration) {
+        state = State.Recovery;
+        StopMoving();
+        PlayAnim(recoveryState);
+        yield return new WaitForSeconds(duration);
+        nextAttackTime = Time.time + attackCooldown;
+        move = Move.None;
+        stuckTimer = 0f;
+        state = State.Reposition;
+    }
+
+    private void Fire(Vector2 target) {
+        if (projectilePrefab == null || firePoint == null || health.IsDead) { return; }
+        Vector2 origin = firePoint.position;
+        Vector2 dir = target - origin;
+        if (dir.sqrMagnitude < 0.0001f) { dir = facingRight ? Vector2.right : Vector2.left; }
+        MagicProjectile p = Instantiate(projectilePrefab, origin, Quaternion.identity);
+        p.Launch(dir, gameObject);
+    }
+
+    private void HandleDied() { EnterDead(); }
+
+    private void EnterDead() {
+        if (state == State.Dead) { return; }
+        state = State.Dead;
+        StopAllCoroutines();
+        SetGlow(0f);
+        StopMoving();
+        pathfinding.enabled = false;
+        // Pose terhuyung sampai EnemyHealth memainkan animasi mati (deathAnimState).
+        PlayAnim(recoveryState);
+    }
+
+    private void StopMoving() {
+        pathfinding.MoveTo(Vector2.zero);
+    }
+
+    private void Face(float dx) {
+        if (Mathf.Abs(dx) < 0.05f) { return; }
+        facingRight = dx > 0f;
+        ApplyFacing();
+    }
+
+    private void ApplyFacing() {
+        spriteRenderer.flipX = !facingRight;
+        if (facingPivot != null) { facingPivot.localScale = new Vector3(facingRight ? 1f : -1f, 1f, 1f); }
+    }
+
+    private void SetGlowAnchor(Vector2 offset) {
+        if (staffGlow != null) { staffGlow.localPosition = offset; }
+    }
+
+    private void SetGlow(float level) {
+        glowLevel = Mathf.Clamp01(level);
+        float flicker = glowLevel > 0f ? 0.85f + 0.15f * Mathf.Sin(Time.time * glowFlickerSpeed) : 0f;
+        if (staffHalo != null) {
+            Color c = glowColor;
+            c.a = glowMaxAlpha * glowLevel * flicker;
+            staffHalo.color = c;
+        }
+        if (staffLight != null) {
+            staffLight.color = glowColor;
+            staffLight.intensity = glowMaxIntensity * glowLevel * flicker;
+            staffLight.enabled = glowLevel > 0f;
+        }
+    }
+
+    private void PlayAnim(string stateName) {
+        int hash = Animator.StringToHash(stateName);
+        if (hash == currentAnim) { return; }
+        currentAnim = hash;
+        animator.Play(hash, 0, 0f);
+    }
+
+    private void OnDrawGizmosSelected() {
+        Vector3 chest = transform.position + (Vector3)chestOffset;
+        Gizmos.color = Color.cyan; Gizmos.DrawWireSphere(chest, preferredMaxDistance);
+        Gizmos.color = Color.red; Gizmos.DrawWireSphere(chest, preferredMinDistance);
+    }
+}

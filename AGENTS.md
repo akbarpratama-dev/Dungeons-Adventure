@@ -7,7 +7,7 @@ This is a Unity 6000.6.2f1 (URP 2D) project for the game **Dungeon Survivor**.
 Hard rules:
 - Work on the next unfinished milestone in `GDD.md` section 17 unless the user asks for something else.
 - Never add features listed as out of scope in `GDD.md` section 2.2.
-- Regular enemies are **Slime** (Dash Ram: wind-up with a floor telegraph line, then a straight locked-direction dash; it does NOT jump) and **Goblin Mage** (ranged Nyr Bolt projectile).
+- Regular enemies are **Slime** (Dash Ram: wind-up where the Slime shakes hard (no floor line), then a straight locked-direction dash; it does NOT jump) **Goblin Swordsman** (melee: raise sword telegraph, then one locked-direction slash), and **Goblin Mage** (ranged Nyr Bolt projectile).
 - Every enemy attack follows Telegraph -> Attack -> Recovery and costs the player 1 Heart. Touching an enemy body deals no damage.
 - Player damage goes only through `PlayerHealth.TakeHit(Transform)`; enemy damage only through `EnemyHealth.TakeDamage`.
 - Use the Input System (`Assets/Scripts/Player/Player Controls.inputactions`), not the legacy `Input` class.

@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 485042770324973702}
   - component: {fileID: 3842168821848967348}
   - component: {fileID: 8004100783940738283}
+  - component: {fileID: 2192196949458657004}
   m_Layer: 0
   m_Name: Slime
   m_TagString: Untagged
@@ -178,16 +179,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   roamChangeDirTime: 2
-  detectionRange: 5
-  loseRange: 7
   attackRange: 3
   windUpTime: 0.6
   dashDistance: 3
   dashDuration: 0.3
   recoveryTime: 1.2
-  telegraphColor: {r: 0.79, g: 0.29, b: 0.29, a: 0.6}
-  telegraphWidth: 0.6
-  shakeAmount: 0.08
+  shakeMaxOffset: 0.125
+  shakeStartFactor: 0.35
+  shakeRate: 40
+  windUpSquash: 0.2
+  pixelsPerUnit: 16
 --- !u!114 &532248399753963615
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -201,6 +202,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPathfinding
   moveSpeed: 2
+  repathInterval: 0.3
+  repathTargetMove: 0.75
+  waypointReach: 0.25
+  bodyRadius: 0.35
+  lookAhead: 0.6
+  angleStep: 30
+  maxAvoidAngle: 120
+  sideMemory: 0.8
 --- !u!95 &8466325711570834401
 Animator:
   serializedVersion: 7
@@ -235,9 +244,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f77ba4abffa45ae8b93f8e1cdf1262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  startingHealth: 3
+  startingHealth: 1
   deathVFXPrefab: {fileID: 2361881267267312199, guid: f282c71a934984f78babbb8047dda68d, type: 3}
   knockBackThrust: 15
+  deathAnimState: 
+  corpseDuration: 1
+  corpseFadeDuration: 0.4
 --- !u!114 &485042770324973702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +289,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 85e0c2cf25fe04d8a91ed06578be52d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
-  crystalPrefab: {fileID: 2136938883491642866, guid: 6bc9aef2c7c834694935b16550665bec, type: 3}
+  crystalPrefab: {fileID: 2136938883491642866, guid: 14fe0c7f8ac5b40caa3cc4e7bb0e8d25, type: 3}
   heartPrefab: {fileID: 7684299612016702231, guid: 0adc6566e8d5b4539bb5fc6217261b34, type: 3}
-  crystalChance: 0.7
+  crystalChance: 0.8
+--- !u!114 &2192196949458657004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1624918777516036996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58569ebc180244c80814b1fc4615801e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAwareness
+  aggroRange: 18
+  loseSightTime: 0.4
+  eyeOffset: {x: 0, y: 0}

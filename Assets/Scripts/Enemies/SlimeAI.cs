@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 // Slime (GDD 5.1) — Dash Ram:
-// Roam -> Chase -> Wind-up (kunci arah + garis telegraph di lantai) -> Dash lurus -> Recovery.
+// Roam -> Chase -> Wind-up (kunci arah, Slime bergetar hebat) -> Dash lurus -> Recovery.
 // Damage hanya saat fase Dash menyentuh Arka. Menyentuh badan di luar Dash tidak memberi damage.
 [RequireComponent(typeof(Rigidbody2D))]
 public class SlimeAI : MonoBehaviour
@@ -13,8 +13,6 @@ public class SlimeAI : MonoBehaviour
     [SerializeField] private float roamChangeDirTime = 2f;
 
     [Header("Detection")]
-    [SerializeField] private float detectionRange = 5f;
-    [SerializeField] private float loseRange = 7f;
     [SerializeField] private float attackRange = 3f;
 
     [Header("Dash Ram")]
@@ -23,10 +21,15 @@ public class SlimeAI : MonoBehaviour
     [SerializeField] private float dashDuration = 0.3f;
     [SerializeField] private float recoveryTime = 1.2f;
 
-    [Header("Telegraph")]
-    [SerializeField] private Color telegraphColor = new Color(0.79f, 0.29f, 0.29f, 0.6f); // #C94B4B
-    [SerializeField] private float telegraphWidth = 0.6f;
-    [SerializeField] private float shakeAmount = 0.08f;
+    [Header("Telegraph (ancang-ancang bergetar)")]
+    [Tooltip("Getaran posisi maksimum di akhir wind-up, dalam unit (1/16 = 1 pixel).")]
+    [SerializeField] private float shakeMaxOffset = 0.125f;
+    [Tooltip("Getaran di awal wind-up, relatif terhadap maksimum.")]
+    [SerializeField, Range(0f, 1f)] private float shakeStartFactor = 0.35f;
+    [Tooltip("Berapa kali per detik posisi getar berganti.")]
+    [SerializeField] private float shakeRate = 40f;
+    [SerializeField] private float windUpSquash = 0.2f;
+    [SerializeField] private float pixelsPerUnit = 16f;
 
     private State state = State.Roaming;
     private EnemyPathfinding pathfinding;
@@ -35,9 +38,8 @@ public class SlimeAI : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Transform player;
     private Vector3 baseScale;
-    private Transform telegraph;
-    private SpriteRenderer telegraphRenderer;
     private float nextRoamTime;
+    private EnemyAwareness awareness;
     private bool hitThisDash;
     private bool dashBlocked;
 
@@ -47,11 +49,12 @@ public class SlimeAI : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         baseScale = transform.localScale;
+        awareness = GetComponent<EnemyAwareness>();
+        if (awareness == null) { awareness = gameObject.AddComponent<EnemyAwareness>(); }
     }
 
     private void Start() {
         if (PlayerController.Instance) { player = PlayerController.Instance.transform; }
-        CreateTelegraph();
     }
 
     private void Update() {
@@ -60,7 +63,8 @@ public class SlimeAI : MonoBehaviour
 
         switch (state) {
             case State.Roaming:
-                if (dist <= detectionRange) { state = State.Chasing; break; }
+                // Mengincar bila Arka terlihat di ruangan yang sama (EnemyAwareness).
+                if (awareness.Tick(player)) { state = State.Chasing; break; }
                 if (Time.time >= nextRoamTime) {
                     pathfinding.MoveTo(Random.insideUnitCircle.normalized);
                     nextRoamTime = Time.time + roamChangeDirTime;
@@ -68,31 +72,42 @@ public class SlimeAI : MonoBehaviour
                 break;
 
             case State.Chasing:
-                if (dist > loseRange) { state = State.Roaming; nextRoamTime = 0f; break; }
-                if (dist <= attackRange) { StartCoroutine(DashRamRoutine()); break; }
-                pathfinding.MoveTo((player.position - transform.position).normalized);
+                if (!awareness.Tick(player)) { state = State.Roaming; nextRoamTime = 0f; break; }
+                // Dash hanya bila jalur ke Arka tidak terhalang dinding.
+                if (dist <= attackRange && awareness.HasClearLine(awareness.Eye, player, 0.3f)) { StartCoroutine(DashRamRoutine()); break; }
+                pathfinding.MoveToward(player.position);
                 break;
         }
     }
 
     private IEnumerator DashRamRoutine() {
-        // 1. TELEGRAPH — berhenti, kunci arah, tampilkan garis jalur dash.
+        // 1. TELEGRAPH — berhenti, kunci arah, lalu bergetar hebat (makin lama makin kuat)
+        // sambil memipih. Tidak ada tanda di lantai: pemain membaca getaran Slime.
         state = State.WindUp;
         pathfinding.MoveTo(Vector2.zero);
+        rb.linearVelocity = Vector2.zero;
 
         Vector2 dir = ((Vector2)player.position - rb.position).normalized;
         if (dir == Vector2.zero) { dir = Vector2.right; }
-        ShowTelegraph(rb.position, dir);
 
+        Vector2 anchor = rb.position;
         float t = 0f;
+        float nextShake = 0f;
         while (t < windUpTime) {
             t += Time.deltaTime;
-            float k = t / windUpTime;
-            // memipih + bergetar (getar lewat skala agar posisi physics tidak bergeser)
-            float jitter = Random.Range(-shakeAmount, shakeAmount) * k;
-            transform.localScale = Vector3.Scale(baseScale, new Vector3(1f + 0.2f * k + jitter, 1f - 0.2f * k - jitter, 1f));
+            float k = Mathf.Clamp01(t / windUpTime);
+            if (knockback.GettingKnockedBack) {
+                // Kena tebas saat ancang-ancang: ikuti dorongan, jangan tarik balik ke posisi awal.
+                anchor = rb.position;
+            } else if (t >= nextShake) {
+                nextShake = t + 1f / shakeRate;
+                float amp = shakeMaxOffset * Mathf.Lerp(shakeStartFactor, 1f, k);
+                rb.position = anchor + SnapToPixel(Random.insideUnitCircle.normalized * amp);
+            }
+            transform.localScale = Vector3.Scale(baseScale, new Vector3(1f + windUpSquash * k, 1f - windUpSquash * k, 1f));
             yield return null;
         }
+        if (!knockback.GettingKnockedBack) { rb.position = anchor; }
 
         // 2. ATTACK — meluncur lurus ke arah terkunci.
         state = State.Dashing;
@@ -113,7 +128,6 @@ public class SlimeAI : MonoBehaviour
             yield return new WaitForFixedUpdate();
         }
 
-        HideTelegraph();
         rb.linearVelocity = Vector2.zero;
         pathfinding.enabled = true;
         pathfinding.MoveTo(Vector2.zero);
@@ -156,49 +170,18 @@ public class SlimeAI : MonoBehaviour
         if (!other.isTrigger) { dashBlocked = true; }
     }
 
-    // ---------- Telegraph (garis di lantai) ----------
-
-    private void CreateTelegraph() {
-        Texture2D tex = new Texture2D(1, 1) { filterMode = FilterMode.Point };
-        tex.SetPixel(0, 0, Color.white);
-        tex.Apply();
-
-        GameObject go = new GameObject("Slime Dash Telegraph");
-        telegraph = go.transform;
-        telegraphRenderer = go.AddComponent<SpriteRenderer>();
-        // pivot di kiri-tengah agar garis memanjang dari posisi Slime
-        telegraphRenderer.sprite = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(0f, 0.5f), 1f);
-        telegraphRenderer.color = telegraphColor;
-        if (spriteRenderer) {
-            telegraphRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
-            telegraphRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
-        }
-        go.SetActive(false);
-    }
-
-    private void ShowTelegraph(Vector2 origin, Vector2 dir) {
-        telegraph.position = origin;
-        telegraph.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-        telegraph.localScale = new Vector3(dashDistance, telegraphWidth, 1f);
-        telegraph.gameObject.SetActive(true);
-    }
-
-    private void HideTelegraph() {
-        if (telegraph) { telegraph.gameObject.SetActive(false); }
+    private Vector2 SnapToPixel(Vector2 offset) {
+        // Getar per pixel penuh supaya tetap tajam (pixel art).
+        float step = 1f / pixelsPerUnit;
+        return new Vector2(Mathf.Round(offset.x / step) * step, Mathf.Round(offset.y / step) * step);
     }
 
     private void OnDisable() {
         // Pastikan Slime tidak tertinggal dalam bentuk gepeng/memanjang.
         transform.localScale = baseScale;
-        HideTelegraph();
-    }
-
-    private void OnDestroy() {
-        if (telegraph) { Destroy(telegraph.gameObject); }
     }
 
     private void OnDrawGizmosSelected() {
-        Gizmos.color = Color.yellow; Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = Color.red; Gizmos.DrawWireSphere(transform.position, attackRange);
     }
 }

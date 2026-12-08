@@ -7,9 +7,14 @@ public class PlayerHealth : MonoBehaviour
 {
     public static PlayerHealth Instance { get; private set; }
 
-    [SerializeField] private int maxHealth = 3;
+    [SerializeField] private int maxHealth = 5;
     [SerializeField] private float knockBackThrustAmount = 10f;
     [SerializeField] private float damageRecoveryTime = 1f;
+
+    [Header("Mati")]
+    [SerializeField] private string deathTrigger = "Die";
+    [Tooltip("Disembunyikan saat Arka tumbang, misalnya pedang yang mengikuti mouse.")]
+    [SerializeField] private GameObject[] hideOnDeath;
 
     public int Current => currentHealth;
     public int Max => maxHealth;
@@ -26,11 +31,13 @@ public class PlayerHealth : MonoBehaviour
     private bool dodgeInvulnerable;
     private Knockback knockback;
     private Flash flash;
+    private Animator animator;
 
     private void Awake() {
         Instance = this;
         flash = GetComponent<Flash>();
         knockback = GetComponent<Knockback>();
+        animator = GetComponent<Animator>();
         currentHealth = maxHealth;
     }
 
@@ -69,10 +76,25 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Max(0, currentHealth - damageAmount);
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
         if (currentHealth <= 0) {
+            PlayDeath();
             OnDied?.Invoke();
             return;
         }
         StartCoroutine(DamageRecoveryRoutine());
+    }
+
+    // Animasi tumbang (GDD 6.2). Berjalan di unscaled time karena Game Over memakai slow-motion
+    // lalu menghentikan waktu; frame terakhir (terbaring) tetap ditahan.
+    private void PlayDeath() {
+        if (hideOnDeath != null) {
+            foreach (GameObject go in hideOnDeath) {
+                if (go != null) { go.SetActive(false); }
+            }
+        }
+        if (animator != null) {
+            animator.updateMode = AnimatorUpdateMode.UnscaledTime;
+            animator.SetTrigger(deathTrigger);
+        }
     }
 
     private IEnumerator DamageRecoveryRoutine() {
