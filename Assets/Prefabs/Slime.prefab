@@ -179,10 +179,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   roamChangeDirTime: 2
-  attackRange: 3
-  windUpTime: 0.6
-  dashDistance: 3
-  dashDuration: 0.3
+  attackRange: 4
+  windUpTime: 0.42
+  dashDistance: 4.2
+  dashDuration: 0.28
   recoveryTime: 1.2
   shakeMaxOffset: 0.125
   shakeStartFactor: 0.35
@@ -291,7 +291,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
   crystalPrefab: {fileID: 2136938883491642866, guid: 14fe0c7f8ac5b40caa3cc4e7bb0e8d25, type: 3}
   heartPrefab: {fileID: 7684299612016702231, guid: 0adc6566e8d5b4539bb5fc6217261b34, type: 3}
-  crystalChance: 0.8
+  crystalChance: 0.9
 --- !u!114 &2192196949458657004
 MonoBehaviour:
   m_ObjectHideFlags: 0

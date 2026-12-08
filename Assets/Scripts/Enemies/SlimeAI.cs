@@ -13,12 +13,12 @@ public class SlimeAI : MonoBehaviour
     [SerializeField] private float roamChangeDirTime = 2f;
 
     [Header("Detection")]
-    [SerializeField] private float attackRange = 3f;
+    [SerializeField] private float attackRange = 4f;
 
     [Header("Dash Ram")]
-    [SerializeField] private float windUpTime = 0.6f;
-    [SerializeField] private float dashDistance = 3f;
-    [SerializeField] private float dashDuration = 0.3f;
+    [SerializeField] private float windUpTime = 0.42f;
+    [SerializeField] private float dashDistance = 4.2f;
+    [SerializeField] private float dashDuration = 0.28f;
     [SerializeField] private float recoveryTime = 1.2f;
 
     [Header("Telegraph (ancang-ancang bergetar)")]

@@ -126,7 +126,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
   crystalPrefab: {fileID: 2136938883491642866, guid: 6bc9aef2c7c834694935b16550665bec, type: 3}
   heartPrefab: {fileID: 7684299612016702231, guid: 0adc6566e8d5b4539bb5fc6217261b34, type: 3}
-  crystalChance: 0.8
+  crystalChance: 0.9
 --- !u!114 &6872608530028447409
 MonoBehaviour:
   m_ObjectHideFlags: 0

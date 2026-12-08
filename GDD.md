@@ -245,10 +245,10 @@ Slime **tidak melompat**. Slime meluncur cepat di lantai dan menabrakkan dirinya
 Alur AI:
 1. **Roam:** bergerak acak saat Arka belum terdeteksi.
 2. **Chase:** Arka ≤ 5 unit → kejar. Arka > 7 unit → kembali roam.
-3. **Wind-up (0,6 dtk):** jarak ≤ 3 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
+3. **Wind-up (0,42 dtk):** jarak ≤ 4 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
    - badan memipih ke belakang (squash);
    - **bergetar hebat** (posisi bergeser 1–2 pixel acak, makin lama makin kuat). Tidak ada tanda di lantai.
-4. **Dash (0,3 dtk):** meluncur lurus ke arah terkunci, kecepatan ±10 unit/dtk (jarak ±3 unit), badan memanjang searah gerak (stretch). Arah **tidak** mengikuti Arka. Berhenti lebih awal bila menabrak dinding.
+4. **Dash (0,28 dtk):** meluncur lurus ke arah terkunci, kecepatan ±15 unit/dtk (jarak ±4,2 unit), badan memanjang searah gerak (stretch). Arah **tidak** mengikuti Arka. Berhenti lebih awal bila menabrak dinding.
 5. **Hit:** jika menyentuh Arka selama fase Dash → Arka kehilangan 1 Heart + knockback. Satu dash maksimal memberi damage satu kali.
 6. **Recovery (1,2 dtk):** Slime terpental kecil/diam, terlihat "pusing" (badan rata). Ini jendela pemain membalas.
 
@@ -426,8 +426,8 @@ Setiap musuh reguler yang mati melakukan **satu kali roll**:
 
 | Hasil | Peluang | Reward |
 |---|---:|---|
-| Nyr Crystal | 80% | Slime: kristal **hijau** (+1). Goblin Swordsman & Skeleton Mage: kristal **biru/cyan** (+3, warna Nyr Crystal awal `#4FB3B0`) |
-| Heart Pickup | 20% | +1 Heart saat diambil |
+| Nyr Crystal | 90% | Slime: kristal **hijau** (+1). Goblin Swordsman & Skeleton Mage: kristal **biru/cyan** (+3, warna Nyr Crystal awal `#4FB3B0`) |
+| Heart Pickup | 10% | +1 Heart saat diambil |
 
 - Tidak pernah menjatuhkan keduanya sekaligus. Slime dan Goblin Mage memakai tabel yang sama.
 - Pickup melayang di atas bayangannya dan bersinar (Heart merah, kristal hijau/biru sesuai warnanya): halo lembut + cahaya 2D kecil yang berdenyut, lebih terang sesaat saat baru jatuh. Tidak ada tombol interaksi: saat Arka masuk radius 2 unit, pickup tersedot cepat lalu otomatis terambil (±0,3 dtk).
@@ -478,6 +478,12 @@ Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlak
 | **Upgrade Chamber** | Satu Meja Tempa Lentera, jeda sebelum boss |
 | **Boss Chamber — The Sealed Chamber** | Arena luas untuk The Forgotten Knight |
 | **Rescue / Ending** | Ruang tahanan, bebaskan Laras, layar To Be Continued |
+
+### Layout Dungeon Kastel (8 Desember 2026)
+
+Tahap geometri tersimpan di `Assets/Scenes/DungeonKastel.unity`. Dari ruang awal di kiri atas, jalur atas menuju ruang upgrade lewat ruang combat berlabel 1, 4, 5, dan 2. Jalur bawah melewati ruang netral dan ruang combat, dengan cabang ruang reward merah serta ruang reward peta, sebelum menyatu di ruang upgrade. Arena boss berada di kanan, dengan cabang penjara Laras dan ambang finis. Penanda ruangan dan gerbang menyimpan posisi untuk tahap pengisian.
+
+Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Semua lorong diterangi obor dinding dengan Light2D asli dari `SampleScene`, dipasang berjeda sekitar 5 unit. Lantai memakai pola batu besar `blok_0` dari prototipe, dipotong menjadi ubin yang bisa diedit. Dinding memakai batu berbingkai dan balok sudut dari `dinding.png` milik prototipe. Interior memakai potongan sheet Obstacle untuk patung, panji, perabot, dan peti dekoratif. Ruang awal, arena boss, ruang tempa, penjara, dan kedua ruang reward memiliki dekorasi dan pencahayaan tersendiri. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe dengan Orthographic Size 7,2. Ruang combat dan reward diisi 26 musuh sesuai angka layout. Boss, interaksi peti, NPC, gerbang aktif, dan fungsi reward masih bagian pengerjaan M7.
 
 ## 9.2 Prinsip layout
 - 4–6 ruangan utama, bukan dungeon luas. Hindari lorong panjang.
@@ -593,7 +599,7 @@ Assets/
 | ForgottenKnightAI | State machine boss, fase, 3 serangan |
 | Projectile | Gerak lurus, collision, damage |
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
-| EnemyDrop | Roll 80/20 (jenis kristal per musuh) |
+| EnemyDrop | Roll 90/10 (jenis kristal per musuh) |
 | PickupItem | Ambil kristal/Heart |
 | MejaTempaLentera | Interaksi & biaya |
 | UpgradeManager / UpgradeData | Menerapkan upgrade |
@@ -616,10 +622,10 @@ Assets/
 | Damage pedang | 1 |
 | Dodge durasi / i-frames | 0,2 / 0,15 dtk |
 | HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 1 / 3 / 2 / 2 / 30 |
-| Slime: deteksi / jarak dash / wind-up / recovery | 5 / 3 unit / 0,6 / 1,2 dtk |
+| Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,42 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
-| Drop Nyr Crystal / Heart | 80% / 20% (hijau = 1, biru = 3 poin) |
+| Drop Nyr Crystal / Heart | 90% / 10% (hijau = 1, biru = 3 poin) |
 | Biaya Meja Tempa Lentera | 5 kristal |
 | Blade Enhancement / Vitality / Swift Step | +20% dmg / +1 maks Heart & pulih 1 / Dodge −20% |
 | Boss Phase 2 | HP ≤ 50%, jeda −40% |
@@ -684,7 +690,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Skeleton Mage | `Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`, `Animations/SkeletonMage/` | ✅ | Belum ditaruh di scene. Animasi hanya samping |
 | Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | Satu goblin ditaruh di SampleScene untuk tes. Animasi hanya samping (kiri/kanan) |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
-| Environment | `Tilemap/`, prefab Torch, Statue, Carpet, Chest | ✅ | Ruangan Floor 1–2 & boss belum disusun |
+| Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/` | 🟡 | Layout, dinding, dan dekorasi ruang sudah terpasang. Gerbang aktif serta interaksi ruangan masih tahap M7 |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
 | Upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
@@ -704,7 +710,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Slime bergetar saat wind-up, meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
-| **M4 ✅** | Drop, pickup, counter kristal | Roll 80/20, Heart penuh → kristal, counter menyala saat ≥ 5 |
+| **M4 ✅** | Drop, pickup, counter kristal | Roll 90/10, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
@@ -750,7 +756,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
 - Resource utama: Nyr Crystal; aktivasi upgrade 5 kristal.
-- Drop 80% kristal / 20% Heart, satu jenis per musuh (kembali ke 80/20 oleh pemilik project, 7 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 3 poin. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
+- Drop 90% kristal / 10% Heart, satu jenis per musuh (diubah oleh pemilik project, 8 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 3 poin. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
 - Heart Pickup saat Heart penuh → jadi Nyr Crystal.
 - Tiga upgrade: Tebasan Kuat, Hayat Tambahan, Langkah Ringan; pilih satu.
 - Meja Tempa Lentera hanya satu dan sekali pakai.

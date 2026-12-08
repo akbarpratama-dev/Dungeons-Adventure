@@ -52,11 +52,14 @@ public class PlayerController : MonoBehaviour
 
     private void Update() {
         PlayerInput();
+        if (!GameplayState.InputLocked) { AdjustPlayerFacingDirection(); }
     }
 
     private void FixedUpdate() {
-        if (GameplayState.InputLocked) { return; }
-        AdjustPlayerFacingDirection();
+        if (GameplayState.InputLocked) {
+            if (!knockback.GettingKnockedBack) { rb.linearVelocity = Vector2.zero; }
+            return;
+        }
         Move();
     }
 
@@ -75,7 +78,7 @@ public class PlayerController : MonoBehaviour
 
     private void Move() {
         if (knockback.GettingKnockedBack) {return; }
-        rb.MovePosition(rb.position + movement * (moveSpeed * Time.fixedDeltaTime));
+        rb.linearVelocity = movement * moveSpeed;
     }
 
     private void AdjustPlayerFacingDirection() {
