@@ -6,7 +6,7 @@ public class EnemyDrop : MonoBehaviour
 {
     [SerializeField] private PickupItem crystalPrefab;
     [SerializeField] private PickupItem heartPrefab;
-    [SerializeField, Range(0f, 1f)] private float crystalChance = 0.8f;
+    [SerializeField, Range(0f, 1f)] private float crystalChance = 0.9f;
 
     public void Drop() {
         bool crystal = Random.value < crystalChance;
