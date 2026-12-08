@@ -134,7 +134,8 @@ public class PickupItem : MonoBehaviour
 
         if (type == PickupType.NyrCrystal) {
             // Ikon kristal terbang ke counter HUD; angka bertambah saat ikon tiba.
-            if (CrystalCounterUI.Instance != null) { CrystalCounterUI.Instance.FlyFromWorld(fxPos, amount); }
+            Sprite icon = visual != null && visual.TryGetComponent(out SpriteRenderer vsr) ? vsr.sprite : null;
+            if (CrystalCounterUI.Instance != null) { CrystalCounterUI.Instance.FlyFromWorld(fxPos, amount, icon); }
             if (ResourceManager.Instance != null) { ResourceManager.Instance.AddCrystals(amount); }
         } else {
             if (PlayerHealth.Instance != null) { PlayerHealth.Instance.Heal(amount); }

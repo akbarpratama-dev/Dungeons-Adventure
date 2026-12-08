@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 // Counter Nyr Crystal di pojok kanan atas: [angka] [ikon].
 // Angka digambar dari sprite digit pixel. Saat jumlah >= biaya Meja Tempa Lentera, angka berwarna cyan dan ikon berdenyut.
-// Saat kristal diambil, ikon kecil terbang dari posisi kristal di dunia ke counter; angka bertambah saat ikon tiba.
+// Saat kristal diambil, ikon kecil terbang dari posisi kristal di dunia ke counter; angka bertambah saat ikon tiba,
+// dan ikon counter berganti ke jenis kristal yang terakhir diambil (hijau/biru).
 public class CrystalCounterUI : MonoBehaviour
 {
     public static CrystalCounterUI Instance { get; private set; }
@@ -31,7 +32,7 @@ public class CrystalCounterUI : MonoBehaviour
     [SerializeField] private float flyArcHeight = 30f;
     [SerializeField] private float flyStartScale = 1.4f;
 
-    private class Flyer { public RectTransform rt; public Vector2 from; public float t; public int amount; }
+    private class Flyer { public RectTransform rt; public Vector2 from; public float t; public int amount; public Sprite sprite; }
     private readonly List<Flyer> flyers = new List<Flyer>();
     private int pending;
 
@@ -57,10 +58,11 @@ public class CrystalCounterUI : MonoBehaviour
     }
 
     // Dipanggil PickupItem tepat sebelum kristal ditambahkan ke ResourceManager.
-    public void FlyFromWorld(Vector3 worldPos, int amount) {
+    public void FlyFromWorld(Vector3 worldPos, int amount, Sprite sprite = null) {
         Camera cam = Camera.main;
         Canvas canvas = GetComponentInParent<Canvas>();
-        if (cam == null || canvas == null || flySprite == null) { return; }
+        Sprite use = sprite != null ? sprite : flySprite;
+        if (cam == null || canvas == null || use == null) { return; }
 
         RectTransform space = (RectTransform)transform;
         Vector2 screen = cam.WorldToScreenPoint(worldPos);
@@ -70,14 +72,14 @@ public class CrystalCounterUI : MonoBehaviour
         var go = new GameObject("Flying Crystal", typeof(RectTransform), typeof(Image));
         var rt = (RectTransform)go.transform;
         rt.SetParent(space, false);
-        rt.sizeDelta = flySprite.rect.size;
+        rt.sizeDelta = use.rect.size;
         var img = go.GetComponent<Image>();
-        img.sprite = flySprite;
+        img.sprite = use;
         img.raycastTarget = false;
         rt.localPosition = local; // relatif ke pivot counter, sama ruang dengan icon.localPosition
 
         pending += amount;
-        flyers.Add(new Flyer { rt = rt, from = local, t = 0f, amount = amount });
+        flyers.Add(new Flyer { rt = rt, from = local, t = 0f, amount = amount, sprite = use });
     }
 
     private void HandleChanged(int value) {
@@ -115,6 +117,7 @@ public class CrystalCounterUI : MonoBehaviour
                 Destroy(f.rt.gameObject);
                 flyers.RemoveAt(i);
                 pending = Mathf.Max(0, pending - f.amount);
+                if (f.sprite != null && icon.TryGetComponent(out Image iconImage)) { iconImage.sprite = f.sprite; }
                 if (resources != null) { Refresh(resources.Crystals - pending); }
             }
         }
