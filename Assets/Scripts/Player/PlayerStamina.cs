@@ -46,8 +46,12 @@ public class PlayerStamina : MonoBehaviour
         return true;
     }
 
-    // Untuk upgrade Langkah Ringan (GDD 8.3): multiplier 0.8 = biaya Dodge -20%.
-    public void MultiplyDodgeCost(float multiplier) {
-        dodgeCost *= multiplier;
+    // Cadangan Stamina (Meja Tempa Lentera v2): hanya kapasitas yang naik. Daya saat ini tetap,
+    // lalu dibatasi ke maksimum baru; regenerasi biasa yang mengisi sisanya.
+    public void SetMaxStamina(float newMax) {
+        if (newMax <= 0f) { return; }
+        maxStamina = newMax;
+        Current = Mathf.Min(Current, maxStamina);
+        OnStaminaChanged?.Invoke(Current, maxStamina);
     }
 }

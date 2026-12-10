@@ -58,10 +58,18 @@ public class PlayerHealth : MonoBehaviour
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
-    // Untuk upgrade Hayat Tambahan (GDD 8.3).
+    // Vitalitas (Meja Tempa Lentera v2): Max Heart +amount dan isi healAmount Heart.
     public void IncreaseMaxHealth(int amount, int healAmount) {
         maxHealth += amount;
-        Heal(healAmount);
+        currentHealth = Mathf.Min(currentHealth, maxHealth);
+        if (healAmount > 0) { Heal(healAmount); } else { OnHealthChanged?.Invoke(currentHealth, maxHealth); }
+    }
+
+    // Pemulihan Vitalitas (Meja Tempa Lentera v2): isi Heart sampai Max Heart saat ini. Bukan revive.
+    public void HealToFull() {
+        if (IsDead) { return; }
+        currentHealth = maxHealth;
+        OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
     public bool IsFull => currentHealth >= maxHealth;

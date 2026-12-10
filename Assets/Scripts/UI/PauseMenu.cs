@@ -41,7 +41,8 @@ public class PauseMenu : MonoBehaviour
     }
 
     private void Update() {
-        if (leaving || GameplayState.IsGameOver) { return; }
+        // ESC milik dialog/menu Ki Lintang selama terbuka.
+        if (leaving || GameplayState.IsGameOver || GameplayState.IsInDialog) { return; }
 
         if (pauseAction.WasPressedThisFrame()) {
             if (GameplayState.IsPaused) { Resume(); } else { Pause(); }

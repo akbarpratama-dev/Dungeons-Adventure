@@ -16,11 +16,13 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private float corpseFadeDuration = 0.4f;
 
     // Heart sudah habis (termasuk jeda singkat sebelum DetectDeath). AI wajib berhenti.
-    public bool IsDead => isDead || currentHealth <= 0;
+    public bool IsDead => isDead || currentHealth <= DeadEpsilon;
+    private const float DeadEpsilon = 0.0001f;
     public event Action OnDied;
-    public event Action<int, int> OnHealthChanged;
+    // (sekarang, maksimum). Desimal karena Tebasan Kuat memberi damage 1,2x / 1,4x.
+    public event Action<float, float> OnHealthChanged;
 
-    private int currentHealth;
+    private float currentHealth;
     private bool isDead;
     private Knockback knockback;
     private Flash flash;
@@ -31,9 +33,12 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = startingHealth;
     }
 
-    public void TakeDamage(int damage) {
-        if (IsDead || damage <= 0) { return; }
-        currentHealth = Mathf.Max(0, currentHealth - damage);
+    public void TakeDamage(int damage) => TakeDamage((float)damage);
+
+    public void TakeDamage(float damage) {
+        if (IsDead || damage <= 0f) { return; }
+        currentHealth = Mathf.Max(0f, currentHealth - damage);
+        if (currentHealth <= DeadEpsilon) { currentHealth = 0f; }
         OnHealthChanged?.Invoke(currentHealth, startingHealth);
         // Ditebas dari luar pandangan = langsung mengincar Arka.
         if (TryGetComponent(out EnemyAwareness awareness)) { awareness.ForceAggro(); }
@@ -48,7 +53,7 @@ public class EnemyHealth : MonoBehaviour
     }
 
     public void DetectDeath() {
-        if (currentHealth > 0 || isDead) { return; }
+        if (currentHealth > DeadEpsilon || isDead) { return; }
         isDead = true;
         if (deathVFXPrefab != null) { Instantiate(deathVFXPrefab, transform.position, Quaternion.identity); }
         // Drop Nyr Crystal / Heart Pickup (GDD 7.3).

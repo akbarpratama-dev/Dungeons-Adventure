@@ -1,7 +1,7 @@
 # DUNGEON SURVIVOR
 ## Game Design Document (GDD) — Expo Demo MVP (Final)
 
-**Versi dokumen:** 2.2 (status per 10 Desember 2026)
+**Versi dokumen:** 2.3 (status per 11 Desember 2026)
 **Tanggal:** 5 Desember 2026
 **Engine:** Unity 6000.6.2f1, URP 2D
 **Genre:** Top-down action dungeon crawler / action RPG
@@ -34,7 +34,7 @@ Pemain diharapkan:
 - memahami kontrol dalam waktu singkat;
 - merasakan perbedaan pola serangan Slime (menerjang) dan Goblin Mage (menembak dari jauh);
 - mengatur Heart dan Daya selama pertarungan;
-- terdorong mengumpulkan minimal 5 Nyr Crystal;
+- terdorong mengumpulkan Nyr Crystal untuk biaya tempa pertama (mulai 15);
 - memilih upgrade yang sesuai gaya bermain;
 - merasakan klimaks saat melawan boss;
 - memahami tujuan cerita, yaitu menemukan dan membebaskan Laras.
@@ -53,7 +53,7 @@ Pemain diharapkan:
 - Satu boss: **The Forgotten Knight**.
 - Sistem combat: tebasan, dodge, Heart, dan Daya.
 - Sistem drop: Nyr Crystal atau Heart Pickup.
-- Satu Meja Tempa Lentera untuk upgrade, tiga pilihan, pemain mengambil satu.
+- Satu Meja Tempa Lentera untuk upgrade, tiga statistik yang dapat dinaikkan secara terpisah.
 - HUD: Heart, Daya, counter Nyr Crystal, HP boss. Layar Game Over.
 - Boss encounter, adegan pembebasan Laras, layar Victory / To Be Continued.
 
@@ -371,10 +371,10 @@ Semua input lewat Input System (`Assets/Scripts/Player/Player Controls.inputacti
 ## 6.2 Heart / Health
 
 HUD menampilkan **ikon Heart di pojok kiri atas**, bukan health bar.
-- Mulai dengan 5 Heart, maksimum 5 (diubah dari 3 oleh pemilik project, 7 Des 2026).
+- Mulai dengan 5 Heart, kapasitas awal 5 (diubah dari 3 oleh pemilik project, 7 Des 2026).
 - **Setiap serangan musuh dan boss mengurangi 1 Heart.**
 - Heart Pickup memulihkan 1 Heart, tidak melebihi maksimum.
-- Upgrade Vitality: maksimum menjadi 4.
+- Vitalitas dapat menaikkan kapasitas hingga 7 Heart.
 - Setelah terkena: invulnerable 1 dtk + flash + knockback.
 - Heart = 0 → animasi Death → layar **Game Over** → tombol Ulangi memuat ulang scene. Checkpoint tidak wajib.
 
@@ -395,7 +395,7 @@ Aturan: Daya tidak cukup → aksi **tidak terjadi**. Daya tidak melebihi maksimu
 ## 6.4 Tebasan / Sword Attack
 
 - Hitbox di arah pedang (mengikuti kursor).
-- Biaya 20 Daya. Damage dasar **1** (simpan sebagai `float` agar upgrade +20% bekerja; bulatkan di `EnemyHealth`).
+- Biaya 20 Daya. Damage dasar **1** (damage pecahan dipertahankan oleh `EnemyHealth` agar peningkatan 20% dan 40% berlaku).
 - Damage hanya selama active frames; ada recovery singkat setelahnya.
 - Satu serangan dasar yang responsif. Tidak ada combo.
 
@@ -411,7 +411,7 @@ Aturan: Daya tidak cukup → aksi **tidak terjadi**. Daya tidak melebihi maksimu
 # 7. Sistem Resource dan Reward
 
 ## 7.1 Nyr Crystal
-- Resource utama untuk mengaktifkan Meja Tempa Lentera (5 kristal per aktivasi).
+- Saldo bersama untuk tempa dan pemulihan di ruang aman.
 - Didapat dari musuh reguler, ditampilkan sebagai counter di HUD.
 - Tidak ada koin, tidak ada toko.
 - Visual: pecahan kristal kecil, cyan/turquoise terkendali, tidak neon. Warna kerja `#4FB3B0` (belum final).
@@ -438,35 +438,26 @@ Tidak memakai tabel random. Reward = pintu ruang tahanan Laras terbuka.
 
 ## 7.5 Chest kristal merah (ruang reward cyan)
 - Dua ruang reward di jalur bawah masing-masing punya satu **chest kristal merah** (`TreasureChest`). Chest terkunci (cahaya merah redup) selama masih ada musuh hidup di batas ruangannya. Target layout awal untuk ruang reward adalah 3 penjaga per ruang.
-- Setelah ruangan bersih, chest terbuka sendiri saat Arka mendekat: getar singkat, sprite terbuka, percikan merah, lalu keluar **Nyr Crystal merah** (`Prefabs/Pickups/NyrCrystalRed.prefab`, **+5** = satu aktivasi Meja Tempa Lentera). Hanya sekali.
+- Setelah ruangan bersih, chest terbuka sendiri saat Arka mendekat: getar singkat, sprite terbuka, percikan merah, lalu keluar **Nyr Crystal merah** (`Prefabs/Pickups/NyrCrystalRed.prefab`, **+5 Nyr**). Hanya sekali.
 - Ini hadiah jalur bawah yang lebih panjang; jalur atas lebih pendek tapi musuhnya lebih banyak.
 
 ---
 
 # 8. Sistem Upgrade — Meja Tempa Lentera
 
-## 8.1 Konsep
-Peninggalan kuno yang menyerap Nyr Crystal dan mengubahnya menjadi peningkatan kemampuan Arka. Bukan toko.
-Visual: pedestal/meja batu kuno dengan rongga kristal di tengah, ukiran rune. Tidak aktif = batu gelap kusam. Aktif = rune menyala cyan terkendali, kristal melayang dan terserap.
+Ki Lintang menjaga satu ruang aman di pertemuan kedua jalur. Dekati Ki atau bagian depan altar dan tekan **E** untuk bicara. Pada kunjungan pertama ia memperkenalkan diri. Pada kunjungan berikutnya ia menyapa singkat dan memperhatikan luka Arka. Pemain dapat menempa, meminta pemulihan, mengobrol, atau pergi.
 
-## 8.2 Alur interaksi
-1. Arka mendekat → prompt "[E] Aktifkan".
-2. Kristal < 5 → pesan "Butuh 5 Nyr Crystal".
-3. Kristal ≥ 5 → konfirmasi → 5 kristal dikonsumsi → efek cahaya.
-4. Panel 3 pilihan tampil, game di-pause (`Time.timeScale = 0`).
-5. Pemain memilih satu → langsung berlaku → panel tutup → meja mati permanen.
+Dialog muncul huruf demi huruf. Tekan E untuk menampilkan sisa kalimat, lalu tekan lagi untuk lanjut. Waktu permainan berhenti selama percakapan dan menu terbuka. Menu memakai panel perkamen, potret Ki Lintang, dan latar dungeon yang diburamkan.
 
-**Hanya satu meja, sekali pakai**, ditempatkan sebelum boss.
-
-## 8.3 Tiga pilihan upgrade
-
-| Upgrade | Efek | Kategori |
+| Peningkatan | Lv. 1 → 2 → 3 | Harga Lv. 2 / Lv. 3 |
 |---|---|---|
-| **Tebasan Kuat** (Blade Enhancement) | Damage pedang +20% | Offense |
-| **Hayat Tambahan** (Vitality) | Maksimum Heart +1 (5 → 6) dan pulihkan 1 Heart | Defense |
-| **Langkah Ringan** (Swift Step) | Biaya Dodge −20% (30 → 24) | Mobility |
+| Vitalitas | 5 → 6 → 7 Heart maksimum, isi satu Heart setiap naik level | 15 / 20 Nyr |
+| Tebasan Kuat | 100% → 120% → 140% damage pedang dasar | 20 / 25 Nyr |
+| Cadangan Stamina | 100 → 120 → 140 Daya maksimum, pertahankan Daya saat ini | 15 / 25 Nyr |
 
-Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlaku sampai demo selesai, tidak ada reroll. Data upgrade memakai `ScriptableObject` (`UpgradeData`), diterapkan oleh `UpgradeManager`.
+Setiap peningkatan dimulai di Lv. 1. Pemain mengonfirmasi harga sebelum membayar dari saldo Nyr di HUD. Peningkatan berlaku langsung hingga run berakhir. Mengunjungi kembali Ki mempertahankan level dan saldo. Pemulihan Vitalitas berharga 25 Nyr dan mengisi seluruh Heart. Layanan dapat digunakan kembali saat terluka. Jika Heart penuh, saldo kurang, atau Arka tumbang, saldo tetap utuh.
+
+**Ekonomi untuk playtest.** Target usulan jalur atas/bawah adalah 34/26 Nyr. Audit musuh aktif DungeonKastel memberi maksimum 1 Nyr di atas (satu Slime), serta 40 di bawah (enam Slime, empat Goblin Swordsman, empat Skeleton Mage dan dua peti masing-masing +5). Drop Heart saat terluka dapat mengurangi hasil. Penempatan dan nilai loot perlu playtest sebelum target dikunci.
 
 ---
 
@@ -492,7 +483,7 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lant
 
 **Interior manual (10 Des 2026).** Tata dekorasi langsung di `DungeonKastel` dengan drag and drop dari panel Project, lalu kelompokkan lewat `Interior Manual` jika perlu. `Interior Props` masih menampung sebagian objek builder, termasuk dua peti reward. Menu editor `Dungeon/Build Interior` membangun ulang `Interior Props`, `Dungeon Rooms`, dan `Dungeon Gates`. Pakai menu itu bila memang ingin mengganti isi ketiga root tersebut. Saat memindahkan prop yang sudah punya collider, pindahkan parent bersama sprite dan collider. QA membersihkan 75 collider tanpa sprite atau yang tertinggal di posisi lama. Lintasan bekas Meja Tempa di ruang obor hijau sudah diuji di Play Mode, termasuk tabrakan dengan dinding.
 
-**Ruang Aman Ki Lintang.** Dekorasi awal dan sprite Ki Lintang ditempatkan di area bertanda `Upgrade`. Ki Lintang masih objek visual dengan collider. Dialog, interaksi, dan fungsi ruang aman masih tahap desain.
+**Ruang Aman Ki Lintang.** Dekorasi awal dan sprite Ki Lintang ditempatkan di area bertanda `Upgrade`. Ki Lintang berdiri di belakang altar. Tekan E di dekat Ki atau di depan meja untuk mengakses layanan bagian 8.
 
 **Koleksi sprite siap pakai.** Di bawah `Assets/Sprites/Obstacle and Other/` ada `Dungeon_Prop_Sprites` (681 sprite dungeon), `Safe_Room_Ki_Lintang` (161 sprite), dan `Enchanted_Green_Flame` (84 sprite). Ketiganya berisi PNG transparan yang dipotong sesuai siluet dengan skala ⅓ dari tiap sheet, diimpor sebagai Single Sprite dengan 16 PPU, Point, Clamp, tanpa kompresi, mipmap, atau shape fisika bawaan. Kelompok dekorasi seperti tumpukan peti dan susunan lilin tetap satu sprite jika bentuknya menyatu pada sheet.
 
@@ -511,7 +502,7 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lant
 # 10. HUD dan UI
 
 ## 10.1 HUD gameplay (pojok kiri atas)
-1. Ikon Heart (default 5; kosong/gelap jika hilang; bisa 6 dengan Vitality).
+1. Ikon Heart (default 5; kosong/gelap jika hilang; hingga 7 dengan Vitalitas).
 2. Bar Daya horizontal tepat di bawah Heart, warna `#5C8FA8`.
 3. Counter Nyr Crystal di **pojok kanan atas**: angka di kiri, ikon kristal di kanan. Saat ≥ 5 angka berubah cyan dan ikon berdenyut.
 
@@ -616,8 +607,8 @@ Assets/
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
 | EnemyDrop | Roll 90/10 (jenis kristal per musuh) |
 | PickupItem | Ambil kristal/Heart |
-| MejaTempaLentera | Interaksi & biaya |
-| UpgradeManager / UpgradeData | Menerapkan upgrade |
+| KiLintangNPC | Interaksi & biaya |
+| ForgeUpgradeManager / ForgeUpgradeData | Menerapkan upgrade |
 | HUDController | Heart, Daya, counter kristal |
 | RoomTransition | Pindah ruangan |
 | DemoEnding | Rescue Laras & layar akhir |
@@ -628,8 +619,8 @@ Assets/
 
 | Parameter | Nilai awal |
 |---|---:|
-| Heart awal / maks | 3 / 3 |
-| Maks setelah Vitality | 4 |
+| Heart awal / maks | 5 / 5 |
+| Maks setelah Vitalitas | 7 |
 | Damage per serangan musuh/boss | 1 Heart |
 | Daya maks | 100 |
 | Biaya Tebasan / Dodge | 20 / 30 |
@@ -641,8 +632,8 @@ Assets/
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
 | Drop Nyr Crystal / Heart | 90% / 10% (hijau = 1, biru = 3 poin) |
-| Biaya Meja Tempa Lentera | 5 kristal |
-| Blade Enhancement / Vitality / Swift Step | +20% dmg / +1 maks Heart & pulih 1 / Dodge −20% |
+| Pemulihan Vitalitas | 25 kristal |
+| Harga tempa per level | Lihat bagian 8 |
 | Boss Phase 2 | HP ≤ 50%, jeda −40% |
 
 Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` agar mudah diubah.
@@ -672,8 +663,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 
 **Item & interaksi**
 - [x] Nyr Crystal, Heart Pickup
-- [ ] Meja Tempa Lentera (inactive/active) + animasi serap kristal
-- [ ] Ikon 3 upgrade
+- [x] Ki Lintang dan Meja Tempa Lentera
+- [x] Ikon 3 upgrade
 - [x] Pintu / akses ruang tahanan (jeruji terbuka setelah arena boss bersih)
 - [x] Chest kristal merah + Nyr Crystal merah (+5)
 - [x] Gerbang jeruji & gerbang finis
@@ -688,7 +679,8 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 **UI**
 - [x] Heart penuh/kosong, bar Daya
 - [x] Ikon & counter kristal
-- [ ] Interaction prompt, panel upgrade, bar HP boss
+- [x] Prompt bicara dan panel upgrade
+- [ ] Bar HP boss
 - [x] Game Over, menu Jeda, vignette luka merah
 - [x] Bar HP Slime, Goblin Swordsman, dan Skeleton Mage
 - [ ] Victory / To Be Continued
@@ -712,11 +704,11 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | 4 aktif di Dungeon Kastel. Animasi hanya samping (kiri/kanan) |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
 | Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/`, `Sprites/Props/`, `Sprites/Obstacle and Other/` | 🟡 | Interior dalam penataan manual. Collider tanpa sprite dan collider yang tertinggal sudah dibersihkan |
-| Ruang Aman Ki Lintang | `Sprites/Obstacle and Other/Safe_Room_Ki_Lintang/`, `Scenes/DungeonKastel.unity` | 🟡 | Dekorasi awal dan sprite Ki Lintang terpasang, interaksi masih menyusul |
+| Ruang Aman Ki Lintang | `Sprites/Obstacle and Other/Safe_Room_Ki_Lintang/`, `Scenes/DungeonKastel.unity` | 🟡 | Dialog, tempa dan pemulihan terpasang. Distribusi Nyr kedua jalur menunggu balancing |
 | Bar HP musuh | `Scripts/UI/EnemyHealthBar.cs`, tiga prefab musuh reguler | ✅ | Slime 2, Goblin Swordsman 4, Skeleton Mage 3 tebasan dasar |
 | Fungsi ruangan | `Scripts/Dungeon/` (`DungeonRoom`, `DungeonGate`, `FinishGate`, `TreasureChest`), `Prefabs/Pickups/NyrCrystalRed.prefab` | ✅ | Arena boss belum berisi boss, jadi gerbang boss/finis/penjara langsung bisa dibuka sampai M8 |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
-| Upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
+| Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
 **Bersih-bersih aset (6 Des 2026, selesai):**
 - Dihapus: `Destructible.cs`, `RandomIdleAnimation.cs`, objek & sprite **Ghost**, prefab Rock1–3 / barrel / Bush VFX / Death VFX (lama), sprite obstacle & player/slime lama yang tidak dipakai, `coba.anim`, `New Animation.anim`, `Slime1.controller`, palet `Coba` + tile miliknya, folder `_Recovery/`, sisa template Unity (scene template, `InputSystem_Actions`).
@@ -736,7 +728,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
 | **M4 ✅** | Drop, pickup, counter kristal | Roll 90/10, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
-| **M6** | Meja Tempa Lentera + 3 upgrade (8) | Efek stat benar, meja sekali pakai |
+| **M6** | Meja Tempa Lentera + 3 upgrade (8) | Stat, pemulihan, saldo dan kunjungan ulang benar selama satu run |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
 | **M8** | The Forgotten Knight + bar HP boss (5.3) | 3 serangan, 2 fase, bisa dikalahkan |
 | **M9** | Prolog, rescue Laras, To Be Continued | Demo bisa dimainkan dari awal sampai akhir |
@@ -748,7 +740,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 1. Pemain menyelesaikan prolog dan memahami alasan Arka di dungeon.
 2. Arka bergerak dan menyerang dengan responsif.
-3. HUD menampilkan tiga Heart dan bar Daya di bawahnya.
+3. HUD menampilkan lima Heart awal dan bar Daya di bawahnya.
 4. Tebasan dan Dodge mengonsumsi Daya.
 5. Daya beregenerasi setelah tidak digunakan.
 6. Slime mengejar dan melakukan **Dash Ram** dengan telegraph yang terbaca.
@@ -757,8 +749,8 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 9. Musuh reguler melakukan satu kali roll reward saat mati.
 10. Reward hanya Nyr Crystal atau Heart Pickup.
 11. Nyr Crystal terkumpul dan terhitung.
-12. Meja Tempa Lentera membutuhkan 5 Nyr Crystal.
-13. Pemain memilih satu dari tiga upgrade.
+12. Menu Ki Lintang dapat dibuka meski saldo kosong.
+13. Pemain memilih peningkatan yang terjangkau dan mengonfirmasi biayanya.
 14. Upgrade mengubah statistik Arka dengan benar.
 15. The Forgotten Knight punya tiga serangan dan dua fase.
 16. Boss dapat dikalahkan.
@@ -779,11 +771,11 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - HUD Heart berupa ikon di kiri atas; bar Daya tepat di bawahnya.
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
-- Resource utama: Nyr Crystal; aktivasi upgrade 5 kristal.
+- Resource utama: Nyr Crystal; biaya sesuai level di bagian 8.
 - Drop 90% kristal / 10% Heart, satu jenis per musuh (diubah oleh pemilik project, 8 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 3 poin. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
 - Heart Pickup saat Heart penuh → jadi Nyr Crystal.
-- Tiga upgrade: Tebasan Kuat, Hayat Tambahan, Langkah Ringan; pilih satu.
-- Meja Tempa Lentera hanya satu dan sekali pakai.
+- Tiga upgrade: Vitalitas, Tebasan Kuat, Cadangan Stamina.
+- Satu Meja Tempa Lentera dapat dikunjungi kembali selama run.
 - Semua serangan musuh dan boss = 1 Heart.
 - Menyentuh badan musuh tidak memberi damage.
 - Karakter manusia memakai frame 64×64 px.
@@ -812,6 +804,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 |---|---|
 | 1.0 | GDD awal Expo MVP |
 | 2.1 | Interior Dungeon Kastel (builder editor), gerbang jeruji, chest kristal merah (+5), penjara Laras, gerbang finis |
+| 2.3 | Ki Lintang, tempa tiga statistik hingga Lv. 3, dan pemulihan 25 Nyr. Menggantikan desain meja sekali pakai. |
 | 2.2 | Interior manual, QA collider, tiga koleksi sprite, dekorasi awal Ruang Aman Ki Lintang, serta bar HP dan revisi HP musuh |
 | 2.0 | Slime: Pounce → **Dash Ram**. Ukuran karakter 64 px. Heart penuh → kristal. Meja sekali pakai. Semua serangan 1 Heart. Kontak badan tanpa damage. Ghost & Destructible dikeluarkan. Tambah status project, roadmap, dan aturan kerja |
 
