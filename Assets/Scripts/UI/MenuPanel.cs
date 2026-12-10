@@ -20,7 +20,7 @@ public class MenuPanel : MonoBehaviour
 
     private void Awake() {
         group = GetComponent<CanvasGroup>();
-        HideImmediate();
+        if (!IsOpen) { HideImmediate(); }
     }
 
     public void Show() {
@@ -36,9 +36,9 @@ public class MenuPanel : MonoBehaviour
 
     public void Hide() {
         IsOpen = false;
+        if (!gameObject.activeInHierarchy) { return; }
         group.interactable = false;
         group.blocksRaycasts = false;
-        if (!gameObject.activeInHierarchy) { return; }
         Restart(Fade(0f));
     }
 

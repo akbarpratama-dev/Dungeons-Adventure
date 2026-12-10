@@ -146,6 +146,7 @@ GameObject:
   - component: {fileID: 3004048701525359506}
   - component: {fileID: 6238273796141750749}
   - component: {fileID: 4872574095078855336}
+  - component: {fileID: 7645351700817897581}
   m_Layer: 0
   m_Name: GoblinSwordsman
   m_TagString: Untagged
@@ -375,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f77ba4abffa45ae8b93f8e1cdf1262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  startingHealth: 3
+  startingHealth: 4
   deathVFXPrefab: {fileID: 0}
   knockBackThrust: 15
   deathAnimState: Death
@@ -443,3 +444,15 @@ MonoBehaviour:
   aggroRange: 18
   loseSightTime: 0.4
   eyeOffset: {x: 0, y: 0.7}
+--- !u!114 &7645351700817897581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5820504019516681583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2666cdd5bff45bca53edddd615e9985, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  headClearance: 0.72

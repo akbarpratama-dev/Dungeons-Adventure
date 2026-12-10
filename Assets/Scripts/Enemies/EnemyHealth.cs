@@ -18,6 +18,7 @@ public class EnemyHealth : MonoBehaviour
     // Heart sudah habis (termasuk jeda singkat sebelum DetectDeath). AI wajib berhenti.
     public bool IsDead => isDead || currentHealth <= 0;
     public event Action OnDied;
+    public event Action<int, int> OnHealthChanged;
 
     private int currentHealth;
     private bool isDead;
@@ -31,8 +32,9 @@ public class EnemyHealth : MonoBehaviour
     }
 
     public void TakeDamage(int damage) {
-        if (IsDead) { return; }
-        currentHealth -= damage;
+        if (IsDead || damage <= 0) { return; }
+        currentHealth = Mathf.Max(0, currentHealth - damage);
+        OnHealthChanged?.Invoke(currentHealth, startingHealth);
         // Ditebas dari luar pandangan = langsung mengincar Arka.
         if (TryGetComponent(out EnemyAwareness awareness)) { awareness.ForceAggro(); }
         knockback.GetKnockedBack(PlayerController.Instance.transform, knockBackThrust);
