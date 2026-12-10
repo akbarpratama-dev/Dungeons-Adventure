@@ -42,7 +42,7 @@ public class EnemyHealthBar : MonoBehaviour
         if (bar != null) bar.gameObject.SetActive(false);
     }
 
-    private void UpdateHealth(int current, int maximum)
+    private void UpdateHealth(float current, float maximum)
     {
         if (current <= 0)
         {
@@ -58,7 +58,7 @@ public class EnemyHealthBar : MonoBehaviour
             bar.gameObject.SetActive(true);
         }
 
-        target = Mathf.Clamp01((float)current / maximum);
+        target = Mathf.Clamp01(current / maximum);
         shownUntil = Time.time + showDuration;
         trailUntil = Time.time + damageTrailDelay;
         UpdatePosition();
