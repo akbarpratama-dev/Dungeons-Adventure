@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 6252609768312854406}
   - component: {fileID: 6872608530028447409}
   - component: {fileID: 2761305697366354182}
+  - component: {fileID: 7645351700817897581}
   m_Layer: 0
   m_Name: SkeletonMage
   m_TagString: Untagged
@@ -249,7 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f77ba4abffa45ae8b93f8e1cdf1262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  startingHealth: 2
+  startingHealth: 3
   deathVFXPrefab: {fileID: 0}
   knockBackThrust: 15
   deathAnimState: Death
@@ -614,3 +615,15 @@ MonoBehaviour:
           rid: -2
         m_Provider2DCache:
           rid: -2
+--- !u!114 &7645351700817897581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1666376065802556670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2666cdd5bff45bca53edddd615e9985, type: 3}
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthBar
+  headClearance: 0.72

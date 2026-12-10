@@ -1,7 +1,7 @@
 # DUNGEON SURVIVOR
 ## Game Design Document (GDD) — Expo Demo MVP (Final)
 
-**Versi dokumen:** 2.0 (final, menggabungkan GDD 1.0 + revisi hasil project)
+**Versi dokumen:** 2.2 (status per 10 Desember 2026)
 **Tanggal:** 5 Desember 2026
 **Engine:** Unity 6000.6.2f1, URP 2D
 **Genre:** Top-down action dungeon crawler / action RPG
@@ -233,7 +233,7 @@ Semua musuh reguler memakai komponen bersama: `Rigidbody2D` (gravity 0, rotasi Z
 
 ## 5.1 Slime
 
-**Kategori:** regular enemy — melee / chaser. **Ukuran:** 32×32 px. **HP awal:** 3.
+**Kategori:** regular enemy — melee / chaser. **Ukuran:** 32×32 px. **HP awal:** 2.
 
 ### Desain visual
 Monster lendir hijau sederhana, kompak, mudah dibaca dari top-down. Tubuh membulat dan berubah bentuk (memipih/memanjang) saat ancang-ancang dan menerjang.
@@ -264,7 +264,7 @@ Idle, Move, Wind-up (squash), Dash (stretch), Recovery, Hurt, Death. Jika frame 
 
 ## 5.2 Goblin Mage
 
-**Kategori:** regular enemy — ranged / projectile. **Ukuran:** 32×32 px. **HP awal:** 2. Muncul mulai Floor 2, bersama Slime.
+**Kategori:** regular enemy — ranged / projectile. **Ukuran:** 32×32 px. **HP awal:** 3. Muncul mulai Floor 2, bersama Slime.
 
 ### Desain visual
 Goblin kecil yang menembakkan proyektil energi dari tongkat. Siluet tongkat harus jelas.
@@ -306,7 +306,7 @@ Alur AI (`Scripts/Enemies/GoblinSwordsmanAI.cs`):
 3. **Telegraph (0,1 + 0,5 dtk):** jarak dada goblin ke Arka ≤ 1,6 unit → berhenti, **arah dikunci** (kiri/kanan), ancang-ancang lalu **pedang diangkat tinggi dan ditahan**. Tertebas saat fase ini → serangan batal, goblin terhuyung 0,35 dtk.
 4. **Attack (0,15 dtk):** satu tebasan ke arah terkunci + efek tebas (Slash Prefab Arka, diwarnai merah muda). Hitbox = bentuk & jangkauan tebasan Arka, aktif hanya di jendela ini, maksimal 1 Heart per serangan.
 5. **Recovery (0,7 dtk + jeda 0,5 dtk):** diam, jendela membalas.
-6. **Mati:** 3 tebasan. Animasi jatuh 4 frame, tubuh tetap 1 dtk lalu memudar; drop memakai `EnemyDrop` (satu roll, sama dengan Slime).
+6. **Mati:** 4 tebasan. Animasi jatuh 4 frame, tubuh tetap 1 dtk lalu memudar; drop memakai `EnemyDrop` (satu roll, sama dengan Slime).
 
 Aset: `Sprites/Goblin/spr_goblin_swordsman.png` (frame 48×48 karena pedang terangkat melewati 32 px; badan ±29 px, pivot di kaki), dibuat dari ilustrasi pemilik project lewat `Tools/gen_goblin_sprites.py`. Animator `Animations/Goblin/GoblinSwordsman.controller` (Idle, Walk, WindUp, Raised, Slash, Recover, Death; state diputar langsung oleh AI). Prefab `Prefabs/GoblinSwordsman.prefab`.
 
@@ -316,7 +316,7 @@ Musuh jarak jauh tambahan (`Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile
 - Deteksi 11 unit, menjaga jarak 3,5–7 unit (mendekat bila terlalu jauh, **mundur** bila Arka terlalu dekat; histeresis 0,4 unit). Bila tertahan saat bergerak, berhenti dan menembak dari tempatnya.
 - Telegraph 0,55 dtk: berhenti, target dikunci, tongkat diangkat, kristal tongkat menyala makin terang (halo + cahaya 2D). Tertebas saat merapal → batal.
 - Tembak: satu peluru cyan bercahaya, lurus (tidak mengejar), 7,5 unit/dtk, umur 3 dtk. Kena Arka = 1 Heart lalu pecah; menembus saat Arka kebal (dodge / jeda setelah kena); pecah di dinding.
-- Recovery 0,45 dtk + cooldown 0,8 dtk. Jalan 2,8 unit/dtk. HP 2. Mati beranimasi; drop kristal biru / Heart.
+- Recovery 0,45 dtk + cooldown 0,8 dtk. Jalan 2,8 unit/dtk. HP 3. Mati beranimasi; drop kristal biru / Heart.
 - Sprite: `Sprites/SkeletonMage/` dari ilustrasi pemilik project lewat `Tools/gen_skeleton_mage_sprites.py` (idle & jalan ditegakkan, frame idle/jalan/recovery/mati tambahan di-generate).
 
 Agro & gerak semua musuh (8 Des 2026, permintaan pemilik project):
@@ -436,6 +436,11 @@ Setiap musuh reguler yang mati melakukan **satu kali roll**:
 ## 7.4 Boss reward
 Tidak memakai tabel random. Reward = pintu ruang tahanan Laras terbuka.
 
+## 7.5 Chest kristal merah (ruang reward cyan)
+- Dua ruang reward di jalur bawah masing-masing punya satu **chest kristal merah** (`TreasureChest`). Chest terkunci (cahaya merah redup) selama masih ada musuh hidup di batas ruangannya. Target layout awal untuk ruang reward adalah 3 penjaga per ruang.
+- Setelah ruangan bersih, chest terbuka sendiri saat Arka mendekat: getar singkat, sprite terbuka, percikan merah, lalu keluar **Nyr Crystal merah** (`Prefabs/Pickups/NyrCrystalRed.prefab`, **+5** = satu aktivasi Meja Tempa Lentera). Hanya sekali.
+- Ini hadiah jalur bawah yang lebih panjang; jalur atas lebih pendek tapi musuhnya lebih banyak.
+
 ---
 
 # 8. Sistem Upgrade — Meja Tempa Lentera
@@ -483,7 +488,15 @@ Aturan: tiga opsi, pilih satu, efek langsung, kristal tidak dikembalikan, berlak
 
 Tahap geometri tersimpan di `Assets/Scenes/DungeonKastel.unity`. Dari ruang awal di kiri atas, jalur atas menuju ruang upgrade lewat ruang combat berlabel 1, 4, 5, dan 2. Jalur bawah melewati ruang netral dan ruang combat, dengan cabang ruang reward merah serta ruang reward peta, sebelum menyatu di ruang upgrade. Arena boss berada di kanan, dengan cabang penjara Laras dan ambang finis. Penanda ruangan dan gerbang menyimpan posisi untuk tahap pengisian.
 
-Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Semua lorong diterangi obor dinding dengan Light2D asli dari `SampleScene`, dipasang berjeda sekitar 5 unit. Lantai memakai pola batu besar `blok_0` dari prototipe, dipotong menjadi ubin yang bisa diedit. Dinding memakai batu berbingkai dan balok sudut dari `dinding.png` milik prototipe. Interior memakai potongan sheet Obstacle untuk patung, panji, perabot, dan peti dekoratif. Ruang awal, arena boss, ruang tempa, penjara, dan kedua ruang reward memiliki dekorasi dan pencahayaan tersendiri. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe dengan Orthographic Size 7,2. Ruang combat dan reward diisi 26 musuh sesuai angka layout. Boss, interaksi peti, NPC, gerbang aktif, dan fungsi reward masih bagian pengerjaan M7.
+Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lantai memakai pola batu besar `blok_0` dari prototipe, dan dinding memakai batu berbingkai serta balok sudut dari `dinding.png`. Obor lorong memakai prefab dengan Light2D. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe. Snapshot playtest saat ini berisi 15 musuh aktif (7 Slime, 4 Goblin Swordsman, 4 Skeleton Mage), 16 trigger ruangan, dan 26 obor lorong. Jumlah musuh final mengikuti hasil playtest.
+
+**Interior manual (10 Des 2026).** Tata dekorasi langsung di `DungeonKastel` dengan drag and drop dari panel Project, lalu kelompokkan lewat `Interior Manual` jika perlu. `Interior Props` masih menampung sebagian objek builder, termasuk dua peti reward. Menu editor `Dungeon/Build Interior` membangun ulang `Interior Props`, `Dungeon Rooms`, dan `Dungeon Gates`. Pakai menu itu bila memang ingin mengganti isi ketiga root tersebut. Saat memindahkan prop yang sudah punya collider, pindahkan parent bersama sprite dan collider. QA membersihkan 75 collider tanpa sprite atau yang tertinggal di posisi lama. Lintasan bekas Meja Tempa di ruang obor hijau sudah diuji di Play Mode, termasuk tabrakan dengan dinding.
+
+**Ruang Aman Ki Lintang.** Dekorasi awal dan sprite Ki Lintang ditempatkan di area bertanda `Upgrade`. Ki Lintang masih objek visual dengan collider. Dialog, interaksi, dan fungsi ruang aman masih tahap desain.
+
+**Koleksi sprite siap pakai.** Di bawah `Assets/Sprites/Obstacle and Other/` ada `Dungeon_Prop_Sprites` (681 sprite dungeon), `Safe_Room_Ki_Lintang` (161 sprite), dan `Enchanted_Green_Flame` (84 sprite). Ketiganya berisi PNG transparan yang dipotong sesuai siluet dengan skala ⅓ dari tiap sheet, diimpor sebagai Single Sprite dengan 16 PPU, Point, Clamp, tanpa kompresi, mipmap, atau shape fisika bawaan. Kelompok dekorasi seperti tumpukan peti dan susunan lilin tetap satu sprite jika bentuknya menyatu pada sheet.
+
+**Gerbang.** Biru di layout = `DungeonGate`: jeruji naik dan memudar saat Arka dalam 3,5 unit, turun lagi saat menjauh. Dua di jalan masuk ruang tempa, satu di jalan masuk arena boss. Gerbang boss terkunci selama Arka di arena dan masih ada musuh hidup. Jeruji penjara Laras memakai komponen yang sama dengan `requireClearedRoom` = arena boss, jadi baru terbuka setelah arena bersih. Ungu terang = `FinishGate` di lorong timur arena boss: tirai ungu terkunci sampai arena bersih, lalu memanggil event `onFinish` (layar akhir menyusul di M9). Lorong dan ruangan biasa tidak berpintu.
 
 ## 9.2 Prinsip layout
 - 4–6 ruangan utama, bukan dungeon luas. Hindari lorong panjang.
@@ -503,6 +516,8 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Semu
 3. Counter Nyr Crystal di **pojok kanan atas**: angka di kiri, ikon kristal di kanan. Saat ≥ 5 angka berubah cyan dan ikon berdenyut.
 
 ## 10.2 UI tambahan
+
+Bar HP di atas Slime, Goblin Swordsman, dan Skeleton Mage tampil setelah tebasan pertama. Isi merah mengikuti HP, jejak amber menandai damage terakhir, dan bar hilang saat musuh tumbang atau setelah 2,5 dtk tanpa hit.
 Interaction prompt, panel pilihan upgrade, bar HP boss, Game Over, Victory / To Be Continued.
 
 Palet UI: Background `#0B1020` · Panel `#121722` · Panel Light `#1C2430` · Border `#303844` · Primary Text `#E8E2D4` · Secondary Text `#A9A59B` · Disabled `#686A6D`.
@@ -621,7 +636,7 @@ Assets/
 | Regen Daya | 25/dtk setelah jeda 1 dtk |
 | Damage pedang | 1 |
 | Dodge durasi / i-frames | 0,2 / 0,15 dtk |
-| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 1 / 3 / 2 / 2 / 30 |
+| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 2 / 4 / 3 / 3 / 30 |
 | Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,42 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
@@ -659,22 +674,28 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Nyr Crystal, Heart Pickup
 - [ ] Meja Tempa Lentera (inactive/active) + animasi serap kristal
 - [ ] Ikon 3 upgrade
-- [ ] Pintu / akses ruang tahanan
+- [x] Pintu / akses ruang tahanan (jeruji terbuka setelah arena boss bersih)
+- [x] Chest kristal merah + Nyr Crystal merah (+5)
+- [x] Gerbang jeruji & gerbang finis
 
 **Environment**
 - [x] Floor & wall tiles, torch, statue, carpet, chest
-- [ ] Banner merah lusuh, altar kuno, boss chamber, prison room
+- [x] Aset banner merah lusuh, arena boss, penjara Laras, dan prop interior
+- [x] Sprite drag and drop untuk Dungeon Kastel, Ruang Aman Ki Lintang, dan Enchanted Green Flame
+- [ ] Tata ulang interior manual dan fungsi Ruang Aman Ki Lintang
+- [ ] Altar kuno
 
 **UI**
 - [x] Heart penuh/kosong, bar Daya
 - [x] Ikon & counter kristal
 - [ ] Interaction prompt, panel upgrade, bar HP boss
 - [x] Game Over, menu Jeda, vignette luka merah
+- [x] Bar HP Slime, Goblin Swordsman, dan Skeleton Mage
 - [ ] Victory / To Be Continued
 
 ---
 
-# 16. Status Project Saat Ini (per 5 Desember 2026)
+# 16. Status Project Saat Ini (per 10 Desember 2026)
 
 | Sistem | File | Status | Yang kurang |
 |---|---|---|---|
@@ -683,14 +704,17 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
 | Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
 | HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss menyusul (M8) |
-| Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10). Ghost di scene tidak punya EnemyDrop (memang akan dihapus) |
+| Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10) |
 | Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death: `Animations/Player/Death.anim` (trigger `Die`, unscaled time), sprite `spr_arka_death.png` dari `Tools/gen_player_death.py`. Pedang disembunyikan saat tumbang; panel Game Over muncul 1,6 dtk kemudian |
-| Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Scene Menu Utama belum ada: tombol Menu Utama sementara memuat ulang level (M3) |
+| Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Panel Jeda dan Game Over tersembunyi saat scene dibuka untuk diedit. Tombol Menu Utama sementara memuat ulang level (M3) |
 | Knockback & Flash | `Scripts/Misc/` | ✅ | — |
-| Skeleton Mage | `Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`, `Animations/SkeletonMage/` | ✅ | Belum ditaruh di scene. Animasi hanya samping |
-| Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | Satu goblin ditaruh di SampleScene untuk tes. Animasi hanya samping (kiri/kanan) |
+| Skeleton Mage | `Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`, `Animations/SkeletonMage/` | ✅ | 4 aktif di Dungeon Kastel. Animasi hanya samping |
+| Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | 4 aktif di Dungeon Kastel. Animasi hanya samping (kiri/kanan) |
 | Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
-| Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/` | 🟡 | Layout, dinding, dan dekorasi ruang sudah terpasang. Gerbang aktif serta interaksi ruangan masih tahap M7 |
+| Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/`, `Sprites/Props/`, `Sprites/Obstacle and Other/` | 🟡 | Interior dalam penataan manual. Collider tanpa sprite dan collider yang tertinggal sudah dibersihkan |
+| Ruang Aman Ki Lintang | `Sprites/Obstacle and Other/Safe_Room_Ki_Lintang/`, `Scenes/DungeonKastel.unity` | 🟡 | Dekorasi awal dan sprite Ki Lintang terpasang, interaksi masih menyusul |
+| Bar HP musuh | `Scripts/UI/EnemyHealthBar.cs`, tiga prefab musuh reguler | ✅ | Slime 2, Goblin Swordsman 4, Skeleton Mage 3 tebasan dasar |
+| Fungsi ruangan | `Scripts/Dungeon/` (`DungeonRoom`, `DungeonGate`, `FinishGate`, `TreasureChest`), `Prefabs/Pickups/NyrCrystalRed.prefab` | ✅ | Arena boss belum berisi boss, jadi gerbang boss/finis/penjara langsung bisa dibuka sampai M8 |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
 | Upgrade, Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
 
@@ -787,6 +811,8 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | Versi | Perubahan |
 |---|---|
 | 1.0 | GDD awal Expo MVP |
+| 2.1 | Interior Dungeon Kastel (builder editor), gerbang jeruji, chest kristal merah (+5), penjara Laras, gerbang finis |
+| 2.2 | Interior manual, QA collider, tiga koleksi sprite, dekorasi awal Ruang Aman Ki Lintang, serta bar HP dan revisi HP musuh |
 | 2.0 | Slime: Pounce → **Dash Ram**. Ukuran karakter 64 px. Heart penuh → kristal. Meja sekali pakai. Semua serangan 1 Heart. Kontak badan tanpa damage. Ghost & Destructible dikeluarkan. Tambah status project, roadmap, dan aturan kerja |
 
 ---
