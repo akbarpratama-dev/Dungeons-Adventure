@@ -73,7 +73,7 @@ public class ForgeUpgradeManager : MonoBehaviour
             int cost = u.CostFrom(from);
             if (!ResourceManager.Instance.TrySpendCrystals(cost)) { return ForgeResult.NotEnoughCrystals; }
             levels[id] = from + 1;
-            ApplyStat(u, from, from + 1);
+            ApplyStat(u, from + 1);
             OnPurchased?.Invoke(id);
             return ForgeResult.Success;
         } finally {
@@ -100,12 +100,12 @@ public class ForgeUpgradeManager : MonoBehaviour
         PlayerHealth.Instance != null && !PlayerHealth.Instance.IsDead && ResourceManager.Instance != null;
 
     // Nilai selalu dihitung dari level (mutlak), jadi efek tidak pernah tertumpuk dua kali.
-    private static void ApplyStat(ForgeUpgradeData u, int fromLevel, int toLevel) {
+    private static void ApplyStat(ForgeUpgradeData u, int toLevel) {
         switch (u.stat) {
             case ForgeStat.Vitality: {
                 PlayerHealth hp = PlayerHealth.Instance;
                 int delta = Mathf.RoundToInt(u.ValueAt(toLevel)) - hp.Max;
-                if (delta > 0) { hp.IncreaseMaxHealth(delta, delta); }
+                if (delta > 0) { hp.IncreaseMaxHealth(delta, 1); }
                 break;
             }
             case ForgeStat.PowerSlash: {

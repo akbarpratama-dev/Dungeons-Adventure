@@ -9,6 +9,7 @@ public class PickupItem : MonoBehaviour
 
     [SerializeField] private PickupType type = PickupType.NyrCrystal;
     [SerializeField] private int amount = 1;
+    [SerializeField, Min(0f)] private float staminaRestore;
 
     [Header("Visual")]
     [SerializeField] private Transform visual;
@@ -137,6 +138,7 @@ public class PickupItem : MonoBehaviour
             Sprite icon = visual != null && visual.TryGetComponent(out SpriteRenderer vsr) ? vsr.sprite : null;
             if (CrystalCounterUI.Instance != null) { CrystalCounterUI.Instance.FlyFromWorld(fxPos, amount, icon); }
             if (ResourceManager.Instance != null) { ResourceManager.Instance.AddCrystals(amount); }
+            if (PlayerStamina.Instance != null) { PlayerStamina.Instance.Restore(staminaRestore); }
         } else {
             if (PlayerHealth.Instance != null) { PlayerHealth.Instance.Heal(amount); }
         }

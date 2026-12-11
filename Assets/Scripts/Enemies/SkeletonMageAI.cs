@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 public class SkeletonMageAI : MonoBehaviour
 {
     private enum State { Idle, Reposition, Telegraph, Shoot, Recovery, Dead }
-    private enum Move { None, Approach, Retreat }
+    private enum Move { None, Approach, Retreat, EscapeBlockedRetreat }
 
     [Header("Deteksi & jarak")]
     [SerializeField] private float preferredMinDistance = 3.5f;
@@ -19,8 +19,9 @@ public class SkeletonMageAI : MonoBehaviour
     [SerializeField] private float distanceTolerance = 0.4f;
     [Tooltip("Titik dada relatif ke kaki (pivot sprite ada di kaki).")]
     [SerializeField] private Vector2 chestOffset = new Vector2(0f, 0.8f);
-    [Tooltip("Bila bergerak (maju/mundur) tapi tertahan dinding/objek selama ini, mage berhenti dan menyerang dari tempatnya.")]
+    [Tooltip("Waktu maksimum tanpa kemajuan sebelum Mage mencoba gerakan lain.")]
     [SerializeField] private float stuckTime = 0.5f;
+    [SerializeField, Min(0.1f)] private float blockedRetreatAdvanceTime = 0.35f;
 
     [Header("Serangan")]
     [SerializeField] private MagicProjectile projectilePrefab;
@@ -68,6 +69,7 @@ public class SkeletonMageAI : MonoBehaviour
     private float nextAttackTime;
     private float stuckTimer;
     private Vector2 lastPos;
+    private float advanceUntil;
     private bool interrupted;
     private float glowLevel;
     private EnemyAwareness awareness;
@@ -141,16 +143,34 @@ public class SkeletonMageAI : MonoBehaviour
             case Move.Retreat:
                 if (dist >= preferredMinDistance + distanceTolerance) { move = Move.None; }
                 break;
+            case Move.EscapeBlockedRetreat:
+                if (Time.time < advanceUntil) {
+                    pathfinding.MoveToward(player.position);
+                    return;
+                }
+                move = Move.None;
+                break;
         }
 
-        // Bila tertahan saat bergerak (mis. terpojok saat mundur), berhenti dan tembak dari tempatnya.
-        bool stuck = false;
-        if (move != Move.None) {
-            float moved = (rb.position - lastPos).magnitude;
-            stuckTimer = moved < 0.01f ? stuckTimer + Time.deltaTime : 0f;
-            if (stuckTimer >= stuckTime) { stuck = true; }
+        // Ukur kemajuan kumulatif karena beberapa frame render tidak memiliki langkah fisika.
+        if (move == Move.None || (rb.position - lastPos).sqrMagnitude >= 0.0001f) {
+            stuckTimer = 0f;
+            lastPos = rb.position;
+        } else {
+            stuckTimer += Time.deltaTime;
         }
-        lastPos = rb.position;
+        bool stuck = stuckTimer >= stuckTime;
+        if (move == Move.Retreat &&
+            (stuck || pathfinding.IsBackingAwayFromWall || pathfinding.IsDirectionBlocked(-toPlayer))) {
+            // Ambil langkah ke depan sebelum kembali memilih posisi tembak atau mencoba mundur lagi.
+            move = Move.EscapeBlockedRetreat;
+            advanceUntil = Time.time + blockedRetreatAdvanceTime;
+            stuckTimer = 0f;
+            pathfinding.MoveTo(Vector2.zero);
+            pathfinding.MoveToward(player.position);
+            PlayAnim(walkState);
+            return;
+        }
 
         // Tembak hanya bila lintasan peluru dari tongkat ke Arka bebas (tidak ke patung/peti/dinding).
         Vector2 shotFrom = firePoint != null ? (Vector2)firePoint.position : Chest;

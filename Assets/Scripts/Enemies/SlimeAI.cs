@@ -42,6 +42,7 @@ public class SlimeAI : MonoBehaviour
     private EnemyAwareness awareness;
     private bool hitThisDash;
     private bool dashBlocked;
+    private Vector2 dashWallNormal;
 
     private void Awake() {
         pathfinding = GetComponent<EnemyPathfinding>();
@@ -74,7 +75,8 @@ public class SlimeAI : MonoBehaviour
             case State.Chasing:
                 if (!awareness.Tick(player)) { state = State.Roaming; nextRoamTime = 0f; break; }
                 // Dash hanya bila jalur ke Arka tidak terhalang dinding.
-                if (dist <= attackRange && awareness.HasClearLine(awareness.Eye, player, 0.3f)) { StartCoroutine(DashRamRoutine()); break; }
+                if (!pathfinding.IsBackingAwayFromWall && dist <= attackRange &&
+                    awareness.HasClearLine(awareness.Eye, player, 0.3f)) { StartCoroutine(DashRamRoutine()); break; }
                 pathfinding.MoveToward(player.position);
                 break;
         }
@@ -113,6 +115,7 @@ public class SlimeAI : MonoBehaviour
         state = State.Dashing;
         hitThisDash = false;
         dashBlocked = false;
+        dashWallNormal = Vector2.zero;
         pathfinding.enabled = false;
 
         float speed = dashDistance / dashDuration;
@@ -148,13 +151,18 @@ public class SlimeAI : MonoBehaviour
         yield return new WaitForSeconds(recoveryTime - landSquash);
 
         state = State.Chasing;
+        if (dashWallNormal != Vector2.zero && player != null && awareness.Tick(player)) {
+            pathfinding.MoveToward(player.position);
+            pathfinding.BeginWallRetreat(dashWallNormal, dir);
+        }
     }
 
-    private void OnCollisionEnter2D(Collision2D other) { HandleDashContact(other.collider); }
-    private void OnCollisionStay2D(Collision2D other) { HandleDashContact(other.collider); }
+    private void OnCollisionEnter2D(Collision2D other) { HandleDashContact(other); }
+    private void OnCollisionStay2D(Collision2D other) { HandleDashContact(other); }
 
-    private void HandleDashContact(Collider2D other) {
-        if (state != State.Dashing) { return; }
+    private void HandleDashContact(Collision2D collision) {
+        if (state != State.Dashing || dashBlocked) { return; }
+        Collider2D other = collision.collider;
 
         PlayerHealth ph = other.GetComponentInParent<PlayerHealth>();
         if (ph != null) {
@@ -167,6 +175,9 @@ public class SlimeAI : MonoBehaviour
         }
 
         // Menabrak dinding / objek padat: berhenti lebih awal.
+        if (EnemyNavGrid.IsStaticObstacle(other) && collision.contactCount > 0) {
+            dashWallNormal = collision.GetContact(0).normal;
+        }
         if (!other.isTrigger) { dashBlocked = true; }
     }
 
