@@ -33,7 +33,12 @@ public class PlayerStamina : MonoBehaviour
 
     private void Update() {
         if (Current >= maxStamina || Time.time < lastUseTime + regenDelay) { return; }
-        Current = Mathf.Min(maxStamina, Current + regenPerSecond * Time.deltaTime);
+        Restore(regenPerSecond * Time.deltaTime);
+    }
+
+    public void Restore(float amount) {
+        if (amount <= 0f || Current >= maxStamina) { return; }
+        Current = Mathf.Min(maxStamina, Current + amount);
         OnStaminaChanged?.Invoke(Current, maxStamina);
     }
 

@@ -241,14 +241,15 @@ public class ForgeMenuUI : MonoBehaviour
         int level = forge.LevelOf(id);
         detailName.text = u.displayName;
         detailDesc.text = u.description;
+        string currentValue = u.stat == ForgeStat.Vitality && hp != null ? hp.Max.ToString() : u.FormatValue(level);
         int cost = u.CostFrom(level);
         if (cost < 0) {
             detailLevel.text = "Lv. " + level + " / " + u.MaxLevel + "  (Maksimal)";
-            detailStat.text = u.statLabel + "  " + u.FormatValue(level);
+            detailStat.text = u.statLabel + "  " + currentValue;
             detailCostChip.SetActive(false);
         } else {
             detailLevel.text = "Lv. " + level + "  →  Lv. " + (level + 1);
-            detailStat.text = u.statLabel + "  " + u.FormatValue(level) + "  →  " + u.FormatValue(level + 1);
+            detailStat.text = u.statLabel + "  " + currentValue + "  →  " + u.FormatValue(level + 1);
             detailCostChip.SetActive(true);
             detailCost.text = cost.ToString();
         }

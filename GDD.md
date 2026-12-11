@@ -321,7 +321,7 @@ Musuh jarak jauh tambahan (`Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile
 
 Agro & gerak semua musuh (8 Des 2026, permintaan pemilik project):
 - **Agro 1 ruangan** (`EnemyAwareness`): musuh mengincar Arka bila Arka dalam 18 unit **dan** terlihat tanpa terhalang dinding tilemap. Peti/patung tidak menutup pandangan. Akibatnya semua musuh di ruangan yang sama ikut mengejar, musuh di ruangan lain tidak. Agro hilang bila Arka tidak terlihat 2,5 dtk (keluar ruangan). Ditebas dari luar pandangan = langsung agro. Jarak deteksi lama per musuh dihapus.
-- **Cari jalan** (`EnemyPathfinding` + `EnemyNavGrid`): peta grid 0,5 unit dibangun otomatis dari collider statis level. Bila jalur lurus ke Arka tertutup, musuh memakai A* untuk memutari benda/dinding (termasuk lewat lorong ke ruangan lain selama masih agro). Gerak mundur Mage menyusuri tepi benda.
+- **Cari jalan** (`EnemyPathfinding` + `EnemyNavGrid`): peta grid 0,5 unit dibangun otomatis dari collider statis level. Bila jalur lurus ke Arka tertutup, musuh memakai A* untuk memutari benda/dinding (termasuk lewat lorong ke ruangan lain selama masih agro). Saat tertahan dinding, musuh mundur sejenak lalu mencari jalur lain. Saat arah mundur Mage tertutup, ia maju sejenak sebelum memilih posisi serang lagi. Dash Slime menjalani fase Recovery sebelum mundur.
 - Musuh hanya menyerang bila jalurnya bebas: Slime menerjang, Goblin menebas, Mage menembak hanya jika garis ke Arka tidak tertutup benda; bila tertutup, mereka bergerak mencari posisi lain.
 
 ## 5.3 Boss — The Forgotten Knight
@@ -426,8 +426,8 @@ Setiap musuh reguler yang mati melakukan **satu kali roll**:
 
 | Hasil | Peluang | Reward |
 |---|---:|---|
-| Nyr Crystal | 90% | Slime: kristal **hijau** (+1). Goblin Swordsman & Skeleton Mage: kristal **biru/cyan** (+3, warna Nyr Crystal awal `#4FB3B0`) |
-| Heart Pickup | 10% | +1 Heart saat diambil |
+| Nyr Crystal | 70% | Slime: kristal **hijau** (+1). Goblin Swordsman & Skeleton Mage: kristal **biru/cyan** (+2 Nyr dan +20 Daya, dibatasi kapasitas saat ini. Warna `#4FB3B0`) |
+| Heart Pickup | 30% | +1 Heart saat diambil |
 
 - Tidak pernah menjatuhkan keduanya sekaligus. Slime dan Goblin Mage memakai tabel yang sama.
 - Pickup melayang di atas bayangannya dan bersinar (Heart merah, kristal hijau/biru sesuai warnanya): halo lembut + cahaya 2D kecil yang berdenyut, lebih terang sesaat saat baru jatuh. Tidak ada tombol interaksi: saat Arka masuk radius 2 unit, pickup tersedot cepat lalu otomatis terambil (±0,3 dtk).
@@ -503,7 +503,7 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lant
 
 ## 10.1 HUD gameplay (pojok kiri atas)
 1. Ikon Heart (default 5; kosong/gelap jika hilang; hingga 7 dengan Vitalitas).
-2. Bar Daya horizontal tepat di bawah Heart, warna `#5C8FA8`.
+2. Bar Daya horizontal tepat di bawah Heart, selebar lima ikon Heart awal termasuk jarak antarikon, warna `#5C8FA8`.
 3. Counter Nyr Crystal di **pojok kanan atas**: angka di kiri, ikon kristal di kanan. Saat ≥ 5 angka berubah cyan dan ikon berdenyut.
 
 ## 10.2 UI tambahan
@@ -605,7 +605,7 @@ Assets/
 | ForgottenKnightAI | State machine boss, fase, 3 serangan |
 | Projectile | Gerak lurus, collision, damage |
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
-| EnemyDrop | Roll 90/10 (jenis kristal per musuh) |
+| EnemyDrop | Roll 70/30 (jenis kristal per musuh) |
 | PickupItem | Ambil kristal/Heart |
 | KiLintangNPC | Interaksi & biaya |
 | ForgeUpgradeManager / ForgeUpgradeData | Menerapkan upgrade |
@@ -631,7 +631,7 @@ Assets/
 | Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,42 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
-| Drop Nyr Crystal / Heart | 90% / 10% (hijau = 1, biru = 3 poin) |
+| Drop Nyr Crystal / Heart | 70% / 30% (hijau = 1, biru = 2 poin + 20 Daya) |
 | Pemulihan Vitalitas | 25 kristal |
 | Harga tempa per level | Lihat bagian 8 |
 | Boss Phase 2 | HP ≤ 50%, jeda −40% |
@@ -726,7 +726,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M1 ✅** | Slime Dash Ram (5.1) — ganti logika Pounce di `SlimeAI.cs` | Slime bergetar saat wind-up, meluncur lurus arah terkunci, damage hanya saat dash, recovery terlihat |
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
-| **M4 ✅** | Drop, pickup, counter kristal | Roll 90/10, Heart penuh → kristal, counter menyala saat ≥ 5 |
+| **M4 ✅** | Drop, pickup, counter kristal | Roll 70/30, Heart penuh → kristal, counter menyala saat ≥ 5 |
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Stat, pemulihan, saldo dan kunjungan ulang benar selama satu run |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
@@ -772,7 +772,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
 - Resource utama: Nyr Crystal; biaya sesuai level di bagian 8.
-- Drop 90% kristal / 10% Heart, satu jenis per musuh (diubah oleh pemilik project, 8 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 3 poin. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
+- Drop 70% kristal / 30% Heart, satu jenis per musuh (diubah oleh pemilik project, 8 Des 2026). Kristal hijau (Slime) = 1 poin, kristal biru/cyan (Goblin Swordsman, Skeleton Mage; warna Nyr Crystal awal) = 2 poin dan +20 Daya, maksimal sesuai kapasitas Arka. Ikon counter HUD berganti ke jenis kristal terakhir yang diambil.
 - Heart Pickup saat Heart penuh → jadi Nyr Crystal.
 - Tiga upgrade: Vitalitas, Tebasan Kuat, Cadangan Stamina.
 - Satu Meja Tempa Lentera dapat dikunjungi kembali selama run.

@@ -350,7 +350,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickupItem
   type: 0
-  amount: 3
+  amount: 2
+  staminaRestore: 20
   visual: {fileID: 8787489884306887912}
   shadow: {fileID: 2007674657541905746}
   hoverHeight: 0.35
