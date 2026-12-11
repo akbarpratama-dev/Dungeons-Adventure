@@ -396,7 +396,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDrop
   crystalPrefab: {fileID: 2136938883491642866, guid: 6bc9aef2c7c834694935b16550665bec, type: 3}
   heartPrefab: {fileID: 7684299612016702231, guid: 0adc6566e8d5b4539bb5fc6217261b34, type: 3}
-  crystalChance: 0.7
+  crystalChance: 0.75
 --- !u!114 &6238273796141750749
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -441,8 +441,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 58569ebc180244c80814b1fc4615801e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAwareness
-  aggroRange: 18
-  loseSightTime: 0.4
   eyeOffset: {x: 0, y: 0.7}
 --- !u!114 &7645351700817897581
 MonoBehaviour:

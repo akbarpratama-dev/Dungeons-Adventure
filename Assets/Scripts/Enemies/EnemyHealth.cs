@@ -23,6 +23,16 @@ public class EnemyHealth : MonoBehaviour
     public event Action<float, float> OnHealthChanged;
 
     private float currentHealth;
+
+    // Daftar musuh aktif. Dipakai DungeonRoom supaya tidak memanggil FindObjectsByType tiap frame.
+    private static readonly System.Collections.Generic.List<EnemyHealth> active = new System.Collections.Generic.List<EnemyHealth>();
+    public static System.Collections.Generic.IReadOnlyList<EnemyHealth> Active => active;
+
+    private void OnEnable() { active.Add(this); }
+    private void OnDisable() { active.Remove(this); }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRegistry() { active.Clear(); }
     private bool isDead;
     private Knockback knockback;
     private Flash flash;
@@ -40,8 +50,6 @@ public class EnemyHealth : MonoBehaviour
         currentHealth = Mathf.Max(0f, currentHealth - damage);
         if (currentHealth <= DeadEpsilon) { currentHealth = 0f; }
         OnHealthChanged?.Invoke(currentHealth, startingHealth);
-        // Ditebas dari luar pandangan = langsung mengincar Arka.
-        if (TryGetComponent(out EnemyAwareness awareness)) { awareness.ForceAggro(); }
         knockback.GetKnockedBack(PlayerController.Instance.transform, knockBackThrust);
         StartCoroutine(flash.FlashRoutine());
         StartCoroutine(CheckDetectDeathRoutine());

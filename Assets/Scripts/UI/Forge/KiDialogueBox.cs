@@ -22,6 +22,8 @@ public class KiDialogueBox : MonoBehaviour
     [SerializeField] private Color labelSelectedColor = new Color32(26, 18, 16, 255);
 
     private Vector2 choiceTextSize;
+    private Vector2 panelSize;
+    private Vector2 optionsSize;
     private Action<int> onPick;
     private int visibleChoices;
     private float continueBlink;
@@ -30,6 +32,8 @@ public class KiDialogueBox : MonoBehaviour
     public bool ChoicesOpen => choicesFade != null && choicesFade.Visible;
 
     private void Awake() {
+        panelSize = ((RectTransform)transform).sizeDelta;
+        optionsSize = ((RectTransform)choicesFade.transform).sizeDelta;
         choiceTextSize = ((RectTransform)body.transform).sizeDelta;
         for (int i = 0; i < choiceButtons.Length; i++) {
             int index = i;
@@ -50,6 +54,8 @@ public class KiDialogueBox : MonoBehaviour
     }
 
     public void Say(string line, bool withChoices = false) {
+        ((RectTransform)transform).sizeDelta = panelSize;
+        ((RectTransform)choicesFade.transform).sizeDelta = optionsSize;
         var rect = (RectTransform)body.transform;
         rect.sizeDelta = choiceTextSize + (withChoices ? Vector2.zero : Vector2.right * ((RectTransform)choicesFade.transform).rect.width);
         body.Play(line);
@@ -60,6 +66,10 @@ public class KiDialogueBox : MonoBehaviour
     public void ShowChoices(string[] labels, Action<int> pick) {
         onPick = pick;
         visibleChoices = Mathf.Min(labels.Length, choiceButtons.Length);
+        var lastRow = (RectTransform)choiceButtons[visibleChoices - 1].transform;
+        float height = -lastRow.anchoredPosition.y + lastRow.rect.height + 4;
+        ((RectTransform)choicesFade.transform).sizeDelta = new Vector2(optionsSize.x, height);
+        ((RectTransform)transform).sizeDelta = panelSize + Vector2.up * Mathf.Max(0, height - optionsSize.y);
         for (int i = 0; i < choiceButtons.Length; i++) {
             bool on = i < visibleChoices;
             choiceButtons[i].gameObject.SetActive(on);

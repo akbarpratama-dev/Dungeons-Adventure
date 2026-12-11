@@ -10,7 +10,7 @@ public enum ForgeResult { Success, NotEnoughCrystals, MaxLevel, HeartFull, Playe
 public class ForgeUpgradeManager : MonoBehaviour
 {
     [SerializeField] private ForgeUpgradeData[] upgrades;
-    [SerializeField] private int recoveryCost = 25;
+    [SerializeField] private int recoveryCost = 15;
 
     private readonly Dictionary<string, int> levels = new Dictionary<string, int>();
     private bool busy;

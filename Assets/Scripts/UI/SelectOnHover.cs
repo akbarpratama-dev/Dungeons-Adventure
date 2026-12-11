@@ -8,7 +8,7 @@ public class SelectOnHover : MonoBehaviour, IPointerEnterHandler
 {
     public void OnPointerEnter(PointerEventData eventData) {
         Selectable s = GetComponent<Selectable>();
-        if (s.interactable && EventSystem.current != null) {
+        if (s.IsInteractable() && EventSystem.current != null) {
             EventSystem.current.SetSelectedGameObject(gameObject);
         }
     }

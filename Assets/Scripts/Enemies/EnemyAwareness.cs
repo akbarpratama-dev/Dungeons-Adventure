@@ -1,37 +1,25 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
-// Kapan musuh mengincar Arka: Arka dalam jangkauan DAN terlihat tanpa terhalang dinding ruangan
-// (tilemap). Peti/tong/patung tidak menghalangi pandangan, hanya dinding. Hasilnya: semua musuh
-// dalam satu ruangan ikut mengejar, musuh di ruangan lain tidak.
-// Begitu Arka pindah ke ruangan lain (tertutup dinding), musuh berhenti mengincar setelah jeda
-// sangat singkat (loseSightTime) dan tidak mengejar keluar ruangannya.
+// Memasuki ruang asal membangunkan musuh. Setelah itu target dikunci sepanjang pengejaran.
 public class EnemyAwareness : MonoBehaviour
 {
-    [SerializeField] private float aggroRange = 18f;
-    [Tooltip("Jeda singkat sebelum berhenti mengincar saat Arka tertutup dinding (pindah ruangan).")]
-    [SerializeField] private float loseSightTime = 0.4f;
     [Tooltip("Titik mata relatif ke pivot musuh.")]
     [SerializeField] private Vector2 eyeOffset = new Vector2(0f, 0.6f);
 
-    private float lastSeenTime = -999f;
+    private int spawnRoomId;
+    private DungeonRoom spawnRoom;
     private bool aggro;
     private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
 
-    public bool HasTarget => aggro;
+    private void Start() {
+        DungeonRoomMap.Prepare();
+        spawnRoomId = DungeonRoomMap.SpawnRoomAt(transform.position);
+        if (!DungeonRoomMap.IsAvailable) { spawnRoom = DungeonRoom.At(transform.position); }
+    }
 
-    public bool CanSeePlayer(Transform player) {
-        Vector2 eye = (Vector2)transform.position + eyeOffset;
-        Vector2 to = (Vector2)player.position - eye;
-        if (to.magnitude > aggroRange) { return false; }
-        int n = Physics2D.Linecast(eye, player.position, ContactFilter2D.noFilter, hits);
-        for (int i = 0; i < n; i++) {
-            Collider2D c = hits[i].collider;
-            if (c.isTrigger) { continue; }
-            // Hanya dinding ruangan yang memutus pandangan.
-            if (c is TilemapCollider2D || c is CompositeCollider2D) { return false; }
-        }
-        return true;
+    private bool PlayerEnteredSpawnRoom(Transform player) {
+        if (spawnRoomId != 0) { return DungeonRoomMap.RoomAt(player.position) == spawnRoomId; }
+        return spawnRoom != null && spawnRoom.Contains(player.position);
     }
 
     // Jalur selebar `radius` dari `from` ke Arka bebas dari dinding & objek padat (peti, patung, ...)?
@@ -53,23 +41,11 @@ public class EnemyAwareness : MonoBehaviour
 
     // Dipanggil AI tiap frame. Mengembalikan apakah musuh sedang mengincar Arka.
     public bool Tick(Transform player) {
-        if (player == null) { aggro = false; return false; }
-        if (CanSeePlayer(player)) {
-            lastSeenTime = Time.time;
-            aggro = true;
-        } else if (aggro && Time.time - lastSeenTime > loseSightTime) {
+        if (player == null || (PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead)) {
             aggro = false;
+            return false;
         }
+        if (!aggro) { aggro = PlayerEnteredSpawnRoom(player); }
         return aggro;
-    }
-
-    public void ForceAggro() {
-        aggro = true;
-        lastSeenTime = Time.time;
-    }
-
-    private void OnDrawGizmosSelected() {
-        Gizmos.color = new Color(1f, 0.5f, 0f, 0.6f);
-        Gizmos.DrawWireSphere(transform.position + (Vector3)eyeOffset, aggroRange);
     }
 }
