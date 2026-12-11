@@ -1,0 +1,1208 @@
+fileFormatVersion: 2
+guid: f818607d26e484ccbb9b9b763d05676c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3827221831649613322
+    second: Castle Thrones, Columns & Decor Sprite Sheet_0
+  - first:
+      213: -3338862803089071566
+    second: Castle Thrones, Columns & Decor Sprite Sheet_1
+  - first:
+      213: -412313156101667849
+    second: Castle Thrones, Columns & Decor Sprite Sheet_2
+  - first:
+      213: 3098798234591437871
+    second: Castle Thrones, Columns & Decor Sprite Sheet_3
+  - first:
+      213: -1510994249225467972
+    second: Castle Thrones, Columns & Decor Sprite Sheet_4
+  - first:
+      213: -5799701102884945559
+    second: Castle Thrones, Columns & Decor Sprite Sheet_5
+  - first:
+      213: 7440299870014128202
+    second: Castle Thrones, Columns & Decor Sprite Sheet_6
+  - first:
+      213: 6098023049272051312
+    second: Castle Thrones, Columns & Decor Sprite Sheet_7
+  - first:
+      213: 6612121185126957143
+    second: Castle Thrones, Columns & Decor Sprite Sheet_8
+  - first:
+      213: -1896235369152987415
+    second: Castle Thrones, Columns & Decor Sprite Sheet_9
+  - first:
+      213: -5386414339511969804
+    second: Castle Thrones, Columns & Decor Sprite Sheet_10
+  - first:
+      213: 5581263802205369141
+    second: Castle Thrones, Columns & Decor Sprite Sheet_11
+  - first:
+      213: 746134832155859355
+    second: Castle Thrones, Columns & Decor Sprite Sheet_12
+  - first:
+      213: 7244272720485196052
+    second: Castle Thrones, Columns & Decor Sprite Sheet_13
+  - first:
+      213: -7702088692441993957
+    second: Castle Thrones, Columns & Decor Sprite Sheet_14
+  - first:
+      213: 4775312955086917263
+    second: Castle Thrones, Columns & Decor Sprite Sheet_15
+  - first:
+      213: -5492004407040061454
+    second: Castle Thrones, Columns & Decor Sprite Sheet_16
+  - first:
+      213: -1188464469501315221
+    second: Castle Thrones, Columns & Decor Sprite Sheet_17
+  - first:
+      213: -5075408915127348065
+    second: Castle Thrones, Columns & Decor Sprite Sheet_18
+  - first:
+      213: -6228787393261335991
+    second: Castle Thrones, Columns & Decor Sprite Sheet_19
+  - first:
+      213: 2822633980585065628
+    second: Castle Thrones, Columns & Decor Sprite Sheet_20
+  - first:
+      213: -6569749243870232110
+    second: Castle Thrones, Columns & Decor Sprite Sheet_21
+  - first:
+      213: -3742065071814689597
+    second: Castle Thrones, Columns & Decor Sprite Sheet_22
+  - first:
+      213: 180339855611458513
+    second: Castle Thrones, Columns & Decor Sprite Sheet_23
+  - first:
+      213: -7303988027295487724
+    second: Castle Thrones, Columns & Decor Sprite Sheet_24
+  - first:
+      213: -1182958273033672190
+    second: Castle Thrones, Columns & Decor Sprite Sheet_25
+  - first:
+      213: -4110718774985465384
+    second: Castle Thrones, Columns & Decor Sprite Sheet_26
+  - first:
+      213: 1526521287063574980
+    second: Castle Thrones, Columns & Decor Sprite Sheet_27
+  - first:
+      213: 7169522781865910717
+    second: Castle Thrones, Columns & Decor Sprite Sheet_28
+  - first:
+      213: -7859146962098470256
+    second: Castle Thrones, Columns & Decor Sprite Sheet_29
+  - first:
+      213: 6696780799299452699
+    second: Castle Thrones, Columns & Decor Sprite Sheet_30
+  - first:
+      213: -5534915898862660949
+    second: Castle Thrones, Columns & Decor Sprite Sheet_31
+  - first:
+      213: -7013216889181048409
+    second: Castle Thrones, Columns & Decor Sprite Sheet_32
+  - first:
+      213: -5352401992260174856
+    second: Castle Thrones, Columns & Decor Sprite Sheet_33
+  - first:
+      213: -85884009293686757
+    second: Castle Thrones, Columns & Decor Sprite Sheet_34
+  - first:
+      213: 441086963161453402
+    second: Castle Thrones, Columns & Decor Sprite Sheet_35
+  - first:
+      213: 167639778193182069
+    second: Castle Thrones, Columns & Decor Sprite Sheet_36
+  - first:
+      213: 4886563596163189388
+    second: Castle Thrones, Columns & Decor Sprite Sheet_37
+  - first:
+      213: -3575232424048513751
+    second: Castle Thrones, Columns & Decor Sprite Sheet_38
+  - first:
+      213: 6784699073213062626
+    second: Castle Thrones, Columns & Decor Sprite Sheet_39
+  - first:
+      213: 2086131639818010810
+    second: Castle Thrones, Columns & Decor Sprite Sheet_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 713
+        width: 247
+        height: 272
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9a7e7850af2eac0800000000000000
+      internalID: -3827221831649613322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_1
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 33
+        width: 102
+        height: 203
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2326c1c78f9f9a1d0800000000000000
+      internalID: -3338862803089071566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_2
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 681
+        width: 347
+        height: 343
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f3075a7e5b274af0800000000000000
+      internalID: -412313156101667849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_3
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 563
+        width: 231
+        height: 407
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f242e638394210b20800000000000000
+      internalID: 3098798234591437871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_4
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 967
+        width: 123
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb702456cbed70be0800000000000000
+      internalID: -1510994249225467972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_5
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 703
+        width: 368
+        height: 257
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9610a173392538fa0800000000000000
+      internalID: -5799701102884945559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 945
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a40c396bf41414760800000000000000
+      internalID: 7440299870014128202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 735
+        width: 9
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076410497a780a450800000000000000
+      internalID: 6098023049272051312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 717
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 750c3537f29f2cb50800000000000000
+      internalID: 6612121185126957143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 403
+        width: 138
+        height: 303
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 5, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eeba1b7af73fa5e0800000000000000
+      internalID: -1896235369152987415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 214
+        width: 285
+        height: 479
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7915852bc9f35b0800000000000000
+      internalID: -5386414339511969804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 701
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53372387bd1a47d40800000000000000
+      internalID: 5581263802205369141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 442
+        y: 698
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9912393dadca5a00800000000000000
+      internalID: 746134832155859355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 401
+        width: 135
+        height: 301
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411a29058a3d88460800000000000000
+      internalID: 7244272720485196052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 405
+        width: 123
+        height: 294
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d2172442fac1590800000000000000
+      internalID: -7702088692441993957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 678
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ec64bf4d1554240800000000000000
+      internalID: 4775312955086917263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_16
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 403
+        width: 286
+        height: 279
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ff4f75f61b78c3b0800000000000000
+      internalID: -5492004407040061454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_17
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 656
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67733b9cd9b18fe0800000000000000
+      internalID: -1188464469501315221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_18
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 411
+        width: 127
+        height: 265
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94dbfb7b768099b0800000000000000
+      internalID: -5075408915127348065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_19
+      rect:
+        serializedVersion: 2
+        x: 1432
+        y: 591
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a0a3b0ed6ee89a0800000000000000
+      internalID: -6228787393261335991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_20
+      rect:
+        serializedVersion: 2
+        x: 1438
+        y: 573
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c38bf76a20c2720800000000000000
+      internalID: 2822633980585065628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_21
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 583
+        width: 25
+        height: 43
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d149b7eedf83d4a0800000000000000
+      internalID: -6569749243870232110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_22
+      rect:
+        serializedVersion: 2
+        x: 1366
+        y: 551
+        width: 13
+        height: 33
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ccb61cb4a3811cc0800000000000000
+      internalID: -3742065071814689597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_23
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 561
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d3f098a422b08200800000000000000
+      internalID: 180339855611458513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_24
+      rect:
+        serializedVersion: 2
+        x: 1318
+        y: 412
+        width: 183
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419a85d569503aa90800000000000000
+      internalID: -7303988027295487724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_25
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 23
+        width: 145
+        height: 229
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 3}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ae7bfd7b9459fe0800000000000000
+      internalID: -1182958273033672190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_26
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 391
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d1667dbd0bc3f6c0800000000000000
+      internalID: -4110718774985465384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_27
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 247
+        width: 294
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c91f71d50b4f2510800000000000000
+      internalID: 1526521287063574980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_28
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 43
+        width: 151
+        height: 201
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db1203efbf24f7360800000000000000
+      internalID: 7169522781865910717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_29
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 243
+        width: 119
+        height: 145
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092c78e3a73bee290800000000000000
+      internalID: -7859146962098470256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_30
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 53
+        width: 119
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1f76e8e7aebfec50800000000000000
+      internalID: 6696780799299452699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_31
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 259
+        width: 146
+        height: 125
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba211a2b0570033b0800000000000000
+      internalID: -5534915898862660949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_32
+      rect:
+        serializedVersion: 2
+        x: 1326
+        y: 223
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a1f79b956c0cae90800000000000000
+      internalID: -7013216889181048409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_33
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 241
+        width: 155
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb3d3c0fb278b5b0800000000000000
+      internalID: -5352401992260174856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_34
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 47
+        width: 149
+        height: 179
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18d926d2f0eecef0800000000000000
+      internalID: -85884009293686757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_35
+      rect:
+        serializedVersion: 2
+        x: 1118
+        y: 222
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a535b4a814e0f1600800000000000000
+      internalID: 441086963161453402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_36
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 214
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d0e657d73935200800000000000000
+      internalID: 167639778193182069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1160
+        y: 47
+        width: 167
+        height: 183
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a89a953bf80d340800000000000000
+      internalID: 4886563596163189388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1321
+        y: 28
+        width: 163
+        height: 202
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d212f7d09326ec0800000000000000
+      internalID: -3575232424048513751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_39
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 213
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ed59c63cd7182e50800000000000000
+      internalID: 6784699073213062626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_40
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 7
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab04e027cad63fc10800000000000000
+      internalID: 2086131639818010810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Castle Thrones, Columns & Decor Sprite Sheet_41
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 33
+        width: 105
+        height: 229
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f31e84ea81146908a4c986aaa53290
+      internalID: 978017929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ea27e830265c2450aaedf95c79b4a274
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Castle Thrones, Columns & Decor Sprite Sheet_0: -3827221831649613322
+      Castle Thrones, Columns & Decor Sprite Sheet_1: -3338862803089071566
+      Castle Thrones, Columns & Decor Sprite Sheet_10: -5386414339511969804
+      Castle Thrones, Columns & Decor Sprite Sheet_11: 5581263802205369141
+      Castle Thrones, Columns & Decor Sprite Sheet_12: 746134832155859355
+      Castle Thrones, Columns & Decor Sprite Sheet_13: 7244272720485196052
+      Castle Thrones, Columns & Decor Sprite Sheet_14: -7702088692441993957
+      Castle Thrones, Columns & Decor Sprite Sheet_15: 4775312955086917263
+      Castle Thrones, Columns & Decor Sprite Sheet_16: -5492004407040061454
+      Castle Thrones, Columns & Decor Sprite Sheet_17: -1188464469501315221
+      Castle Thrones, Columns & Decor Sprite Sheet_18: -5075408915127348065
+      Castle Thrones, Columns & Decor Sprite Sheet_19: -6228787393261335991
+      Castle Thrones, Columns & Decor Sprite Sheet_2: -412313156101667849
+      Castle Thrones, Columns & Decor Sprite Sheet_20: 2822633980585065628
+      Castle Thrones, Columns & Decor Sprite Sheet_21: -6569749243870232110
+      Castle Thrones, Columns & Decor Sprite Sheet_22: -3742065071814689597
+      Castle Thrones, Columns & Decor Sprite Sheet_23: 180339855611458513
+      Castle Thrones, Columns & Decor Sprite Sheet_24: -7303988027295487724
+      Castle Thrones, Columns & Decor Sprite Sheet_25: -1182958273033672190
+      Castle Thrones, Columns & Decor Sprite Sheet_26: -4110718774985465384
+      Castle Thrones, Columns & Decor Sprite Sheet_27: 1526521287063574980
+      Castle Thrones, Columns & Decor Sprite Sheet_28: 7169522781865910717
+      Castle Thrones, Columns & Decor Sprite Sheet_29: -7859146962098470256
+      Castle Thrones, Columns & Decor Sprite Sheet_3: 3098798234591437871
+      Castle Thrones, Columns & Decor Sprite Sheet_30: 6696780799299452699
+      Castle Thrones, Columns & Decor Sprite Sheet_31: -5534915898862660949
+      Castle Thrones, Columns & Decor Sprite Sheet_32: -7013216889181048409
+      Castle Thrones, Columns & Decor Sprite Sheet_33: -5352401992260174856
+      Castle Thrones, Columns & Decor Sprite Sheet_34: -85884009293686757
+      Castle Thrones, Columns & Decor Sprite Sheet_35: 441086963161453402
+      Castle Thrones, Columns & Decor Sprite Sheet_36: 167639778193182069
+      Castle Thrones, Columns & Decor Sprite Sheet_37: 4886563596163189388
+      Castle Thrones, Columns & Decor Sprite Sheet_38: -3575232424048513751
+      Castle Thrones, Columns & Decor Sprite Sheet_39: 6784699073213062626
+      Castle Thrones, Columns & Decor Sprite Sheet_4: -1510994249225467972
+      Castle Thrones, Columns & Decor Sprite Sheet_40: 2086131639818010810
+      Castle Thrones, Columns & Decor Sprite Sheet_41: 978017929
+      Castle Thrones, Columns & Decor Sprite Sheet_5: -5799701102884945559
+      Castle Thrones, Columns & Decor Sprite Sheet_6: 7440299870014128202
+      Castle Thrones, Columns & Decor Sprite Sheet_7: 6098023049272051312
+      Castle Thrones, Columns & Decor Sprite Sheet_8: 6612121185126957143
+      Castle Thrones, Columns & Decor Sprite Sheet_9: -1896235369152987415
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

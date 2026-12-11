@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// Peta jalan grid untuk musuh (A*), dibangun sekali saat pertama dipakai dari collider statis level:
+// Peta jalan grid untuk musuh (A*), disiapkan di awal level dari collider statis level:
 // dinding tilemap dan objek padat (peti, tong, patung, dll.). Musuh lain & Arka tidak dihitung
 // sebagai rintangan karena mereka bergerak. Tidak perlu dipasang di scene: dibuat otomatis.
 public class EnemyNavGrid : MonoBehaviour
@@ -62,9 +62,21 @@ public class EnemyNavGrid : MonoBehaviour
         Collider2D[] hits = new Collider2D[16];
         ContactFilter2D filter = new ContactFilter2D { useTriggers = false };
         filter.SetLayerMask(mask);
+        // Tilemap tanpa collider = lantai/lorong. Sel tanpa lantai tidak bisa dilewati, jadi tidak
+        // perlu diuji fisika (sebagian besar peta adalah ruang kosong di luar dinding).
+        var floors = new List<Tilemap>();
+        foreach (Tilemap tm in FindObjectsByType<Tilemap>(FindObjectsInactive.Exclude)) {
+            if (tm.GetComponent<TilemapCollider2D>() == null) { floors.Add(tm); }
+        }
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                int n = Physics2D.OverlapBox(CellCenter(x, y), box, 0f, filter, hits);
+                Vector2 c = CellCenter(x, y);
+                if (floors.Count > 0) {
+                    bool onFloor = false;
+                    foreach (Tilemap tm in floors) { if (tm.HasTile(tm.WorldToCell(c))) { onFloor = true; break; } }
+                    if (!onFloor) { walkable[x, y] = false; continue; }
+                }
+                int n = Physics2D.OverlapBox(c, box, 0f, filter, hits);
                 bool free = true;
                 for (int i = 0; i < n; i++) { if (IsStaticObstacle(hits[i])) { free = false; break; } }
                 walkable[x, y] = free;

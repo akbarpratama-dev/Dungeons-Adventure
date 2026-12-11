@@ -13,7 +13,7 @@ Hard rules:
 - Use the Input System (`Assets/Scripts/Player/Player Controls.inputactions`), not the legacy `Input` class.
 - Expose all tuning values with `[SerializeField]`.
 - Keep `.meta` files with their assets; never delete or regenerate existing `.meta` files.
-- Avoid editing `Assets/Scenes/SampleScene.unity` unless the task requires it; prefer prefabs.
+- `Assets/Scenes/DungeonKastel.unity` is the only gameplay scene (SampleScene was removed). Prefer prefabs; edit the scene only when the task requires it.
 - Sprite import: PPU 16, Point filter, no compression, no mipmaps, Clamp. Human characters use 64x64 frames.
 - Keep code identifiers in English; comments and UI text may be Indonesian.
 - When a milestone is done, update the checklist and status table in `GDD.md` sections 15 and 16.

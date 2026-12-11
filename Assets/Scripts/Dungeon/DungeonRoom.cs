@@ -41,8 +41,10 @@ public class DungeonRoom : MonoBehaviour
 
     // Masih ada musuh hidup di dalam batas ruangan?
     public bool HasLivingEnemies() {
-        foreach (EnemyHealth e in FindObjectsByType<EnemyHealth>(FindObjectsInactive.Exclude)) {
-            if (!e.IsDead && Contains(e.transform.position)) { return true; }
+        var enemies = EnemyHealth.Active;
+        for (int i = 0; i < enemies.Count; i++) {
+            EnemyHealth e = enemies[i];
+            if (e != null && !e.IsDead && Contains(e.transform.position)) { return true; }
         }
         return false;
     }

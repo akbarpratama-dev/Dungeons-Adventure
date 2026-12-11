@@ -1,3 +1,4 @@
+using static KiLintangDialogueV2;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -9,6 +10,8 @@ using UnityEngine.UI;
 // konfirmasi, dan komentar Ki Lintang di panel kiri. Semua angka dibaca dari ForgeUpgradeManager.
 public class ForgeMenuUI : MonoBehaviour
 {
+    [SerializeField, Range(1f, 1.25f)] private float textHeightScale = 1.12f;
+
     [Serializable]
     public class Row
     {
@@ -45,9 +48,6 @@ public class ForgeMenuUI : MonoBehaviour
     [SerializeField] private Text detailName;
     [SerializeField] private Text detailLevel;
     [SerializeField] private Text detailDesc;
-    [SerializeField] private Text detailStat;
-    [SerializeField] private GameObject detailCostChip;
-    [SerializeField] private Text detailCost;
     [SerializeField] private Button actionButton;
     [SerializeField] private Image actionImage;
     [SerializeField] private Text actionLabel;
@@ -65,18 +65,6 @@ public class ForgeMenuUI : MonoBehaviour
     [SerializeField] private Text infoBody;
     [SerializeField] private Button infoOk;
 
-    [Header("Ucapan Ki Lintang di menu")]
-    [SerializeField] [TextArea] private string openLine = "Taruh kristalmu di meja. Mau perkuat yang mana?";
-    [SerializeField] [TextArea] private string upgradedLine = "{0} naik: Lv. {1} → Lv. {2}. {3}";
-    [SerializeField] [TextArea] private string vitalityResult = "Max Heart-mu sekarang {0}, satu Heart sudah kuisi.";
-    [SerializeField] [TextArea] private string powerResult = "Tebasanmu sekarang {0} dari tenaga awal.";
-    [SerializeField] [TextArea] private string energyResult = "Daya maksimalmu sekarang {0}. Napasmu bakal lebih panjang.";
-    [SerializeField] [TextArea] private string recoveredLine = "Nah, Heart-mu penuh lagi: {0}/{1}. Jangan dihabiskan buat hal bodoh.";
-    [SerializeField] [TextArea] private string notEnoughLine = "Kristalmu kurang {0}. Cari lagi di lorong-lorong itu.";
-    [SerializeField] [TextArea] private string maxLevelLine = "{0} sudah di batasnya. Lebih dari itu, tubuhmu yang tidak kuat.";
-    [SerializeField] [TextArea] private string heartFullLine = "Kau masih segar bugar. Simpan kristalmu.";
-    [SerializeField] [TextArea] private string cancelLine = "Pikir-pikir dulu juga boleh.";
-
     [Header("Input")]
     [SerializeField] private InputAction cancelAction = new InputAction("ForgeCancel", InputActionType.Button, "<Keyboard>/escape");
     [SerializeField] private InputAction submitAction = new InputAction("ForgeSubmit", InputActionType.Button, "<Keyboard>/e");
@@ -93,6 +81,7 @@ public class ForgeMenuUI : MonoBehaviour
     public bool IsOpen => open;
 
     private void Awake() {
+        AdjustTextProportions();
         if (cancelAction.bindings.Count < 2) { cancelAction.AddBinding("<Gamepad>/buttonEast"); }
         for (int i = 0; i < rows.Length; i++) {
             int index = i;
@@ -103,6 +92,18 @@ public class ForgeMenuUI : MonoBehaviour
         confirmYes.onClick.AddListener(ConfirmYes);
         confirmNo.onClick.AddListener(ConfirmNo);
         infoOk.onClick.AddListener(CloseInfo);
+    }
+
+    private void AdjustTextProportions() {
+        foreach (Text label in GetComponentsInChildren<Text>(true)) {
+            RectTransform rect = label.rectTransform;
+            Vector3 scale = rect.localScale;
+            scale.y *= textHeightScale;
+            rect.localScale = scale;
+            Vector2 size = rect.sizeDelta;
+            size.y /= textHeightScale;
+            rect.sizeDelta = size;
+        }
     }
 
     private void OnEnable() { cancelAction.Enable(); submitAction.Enable(); }
@@ -125,7 +126,7 @@ public class ForgeMenuUI : MonoBehaviour
         RefreshAll();
         selected = -1;
         root.Show();
-        kiSpeech.Play(openLine);
+        kiSpeech.Play(ForgeWelcome);
         yield return null;
         Select(rows[0].button.gameObject);
 
@@ -205,7 +206,10 @@ public class ForgeMenuUI : MonoBehaviour
     private void SetSelected(int i) {
         int old = selected;
         selected = i;
-        if (old >= 0) { rows[old].background.sprite = rowNormal; }
+        if (old >= 0) {
+            rows[old].background.sprite = rowNormal;
+            kiSpeech.Play(SelectionLine(i));
+        }
         rows[i].background.sprite = rowSelected;
         if (detailRoutine != null) { StopCoroutine(detailRoutine); }
         detailRoutine = StartCoroutine(SwapDetail(i, old < 0));
@@ -222,51 +226,61 @@ public class ForgeMenuUI : MonoBehaviour
         detailRoutine = null;
     }
 
+    private string SelectionLine(int row) {
+        string id = IdOf(row);
+        if (id != RecoveryId) {
+            var upgrade = forge.Get(id);
+            return forge.CanUpgrade(id) == ForgeResult.MaxLevel ? MaxLevel : UpgradeSelection[(int)upgrade.stat];
+        }
+
+        PlayerHealth health = PlayerHealth.Instance;
+        if (health == null || health.IsDead) { return ""; }
+        if (health.IsFull) { return RecoveryFull; }
+        if (health.Current == 1) { return RecoverySelection[0]; }
+        return RecoverySelection[health.Current * 2 <= health.Max ? 1 : 2];
+    }
+
     private void FillDetail(int i) {
         string id = IdOf(i);
         detailIcon.sprite = rowIcons[Mathf.Min(i, rowIcons.Length - 1)];
         PlayerHealth hp = PlayerHealth.Instance;
         if (id == RecoveryId) {
             detailName.text = "Pulihkan Vitalitas";
-            detailLevel.text = "Layanan";
-            detailDesc.text = "Isi semua Heart sampai penuh. Bukan untuk bangkit dari tumbang.";
+            detailLevel.text = $"Biaya: {forge.RecoveryCost} Nyr";
             int cur = hp != null ? hp.Current : 0, max = hp != null ? hp.Max : 0;
-            detailStat.text = "Heart  " + cur + "/" + max + "  →  " + max + "/" + max;
-            detailCostChip.SetActive(true);
-            detailCost.text = forge.RecoveryCost.ToString();
-            SetAction(forge.CanRecover());
+            detailDesc.text = $"Isi semua Heart sampai penuh.\n\nHeart {cur}/{max} → {max}/{max}";
+            SetAction(forge.CanRecover(), forge.MissingCrystalsForRecovery());
             return;
         }
         ForgeUpgradeData u = forge.Get(id);
         int level = forge.LevelOf(id);
         detailName.text = u.displayName;
-        detailDesc.text = u.description;
         string currentValue = u.stat == ForgeStat.Vitality && hp != null ? hp.Max.ToString() : u.FormatValue(level);
+        string stat = $"{u.statLabel} {currentValue}";
         int cost = u.CostFrom(level);
         if (cost < 0) {
             detailLevel.text = "Lv. " + level + " / " + u.MaxLevel + "  (Maksimal)";
-            detailStat.text = u.statLabel + "  " + currentValue;
-            detailCostChip.SetActive(false);
         } else {
-            detailLevel.text = "Lv. " + level + "  →  Lv. " + (level + 1);
-            detailStat.text = u.statLabel + "  " + currentValue + "  →  " + u.FormatValue(level + 1);
-            detailCostChip.SetActive(true);
-            detailCost.text = cost.ToString();
+            detailLevel.text = $"Lv. {level}/{u.MaxLevel} → {level + 1}  |  {cost} Nyr";
+            stat += $" → {u.FormatValue(level + 1)}";
         }
-        SetAction(forge.CanUpgrade(id));
+        detailDesc.text = $"{u.description}\n\n{stat}";
+        SetAction(forge.CanUpgrade(id), forge.MissingCrystalsFor(id));
     }
 
-    private void SetAction(ForgeResult state) {
+    private void SetAction(ForgeResult state, int missing) {
         bool recovery = IdOf(selected < 0 ? 0 : selected) == RecoveryId;
         switch (state) {
             case ForgeResult.Success: actionLabel.text = recovery ? "Pulihkan" : "Tempa"; break;
-            case ForgeResult.NotEnoughCrystals: actionLabel.text = "Nyr Kurang"; break;
-            case ForgeResult.MaxLevel: actionLabel.text = "Telah Maksimal"; break;
+            case ForgeResult.NotEnoughCrystals:
+                actionLabel.text = "Nyr Tidak Cukup";
+                detailDesc.text += $"\nButuh {missing} Nyr lagi.";
+                break;
+            case ForgeResult.MaxLevel: actionLabel.text = "Level Maksimum"; break;
             case ForgeResult.HeartFull: actionLabel.text = "Heart Penuh"; break;
             default: actionLabel.text = "-"; break;
         }
-        // Nyr kurang tetap bisa diklik supaya ada penjelasan; maksimal & Heart penuh tidak.
-        bool clickable = state == ForgeResult.Success || state == ForgeResult.NotEnoughCrystals;
+        bool clickable = state == ForgeResult.Success;
         actionButton.interactable = clickable;
         actionImage.sprite = state == ForgeResult.Success ? buttonNormal : buttonDisabled;
     }
@@ -279,10 +293,10 @@ public class ForgeMenuUI : MonoBehaviour
         if (id == RecoveryId) {
             switch (forge.CanRecover()) {
                 case ForgeResult.Success:
-                    AskConfirm(i, "Pulihkan semua Heart?", "Biaya: " + forge.RecoveryCost + " Nyr Crystal");
+                    AskConfirm(i, string.Format(Confirmation[6], forge.RecoveryCost), RecoveryBefore, "Pulihkan");
                     break;
-                case ForgeResult.HeartFull: kiSpeech.Play(heartFullLine); break;
-                case ForgeResult.NotEnoughCrystals: ShowNotEnough(forge.MissingCrystalsForRecovery()); break;
+                case ForgeResult.HeartFull: kiSpeech.Play(RecoveryFull); break;
+                case ForgeResult.NotEnoughCrystals: kiSpeech.Play(RecoveryPoor); break;
             }
             return;
         }
@@ -290,17 +304,19 @@ public class ForgeMenuUI : MonoBehaviour
         int level = forge.LevelOf(id);
         switch (forge.CanUpgrade(id)) {
             case ForgeResult.Success:
-                AskConfirm(i, "Tempa " + u.displayName + " ke Lv. " + (level + 1) + "?", "Biaya: " + u.CostFrom(level) + " Nyr Crystal");
+                int prompt = (int)u.stat * 2 + (level + 1 == u.MaxLevel ? 1 : 0);
+                AskConfirm(i, string.Format(Confirmation[prompt], u.CostFrom(level)), "", "Tempa");
                 break;
-            case ForgeResult.MaxLevel: kiSpeech.Play(string.Format(maxLevelLine, u.displayName)); break;
-            case ForgeResult.NotEnoughCrystals: ShowNotEnough(forge.MissingCrystalsFor(id)); break;
+            case ForgeResult.MaxLevel: kiSpeech.Play(MaxLevel); break;
+            case ForgeResult.NotEnoughCrystals: kiSpeech.Play(NyrPoor); break;
         }
     }
 
-    private void AskConfirm(int row, string title, string body) {
+    private void AskConfirm(int row, string title, string body, string action) {
         pendingRow = row;
         confirmTitle.text = title;
         confirmBody.text = body;
+        confirmYes.GetComponentInChildren<Text>().text = action;
         windowGroup.interactable = false;
         confirmYes.interactable = true;
         confirmFade.Show();
@@ -314,26 +330,26 @@ public class ForgeMenuUI : MonoBehaviour
         confirmYes.interactable = false;
         string id = IdOf(row);
         ForgeUpgradeData u = id == RecoveryId ? null : forge.Get(id);
-        int before = u != null ? forge.LevelOf(id) : 0;
         ForgeResult result = id == RecoveryId ? forge.TryRecover() : forge.TryUpgrade(id);
         CloseConfirm(row);
 
         if (result == ForgeResult.Success) {
-            if (u == null) {
-                PlayerHealth hp = PlayerHealth.Instance;
-                kiSpeech.Play(string.Format(recoveredLine, hp.Current, hp.Max));
-            } else {
+            string line = Recovered;
+            if (u != null) {
                 int after = forge.LevelOf(id);
-                string value = u.FormatValue(after);
-                string detail = u.stat == ForgeStat.Vitality ? string.Format(vitalityResult, value)
-                              : u.stat == ForgeStat.PowerSlash ? string.Format(powerResult, value)
-                              : string.Format(energyResult, value);
-                kiSpeech.Play(string.Format(upgradedLine, u.displayName, before, after, detail));
+                line = UpgradeSuccess[(int)u.stat * 2 + (after == u.MaxLevel ? 1 : 0)];
                 StartCoroutine(PopPip(rows[row], after - 1));
+                bool allMax = true;
+                foreach (var upgrade in forge.Upgrades) {
+                    allMax &= forge.LevelOf(upgrade.id) == upgrade.MaxLevel;
+                }
+                if (allMax) { line += "\n" + AllMax; }
             }
+            if (forge.Crystals == 0) { line += "\n" + EmptyNyr; }
+            kiSpeech.Play(line);
             StartCoroutine(FlashRow(rows[row]));
         } else if (result == ForgeResult.NotEnoughCrystals) {
-            ShowNotEnough(id == RecoveryId ? forge.MissingCrystalsForRecovery() : forge.MissingCrystalsFor(id));
+            ShowNotEnough(id == RecoveryId ? forge.MissingCrystalsForRecovery() : forge.MissingCrystalsFor(id), id == RecoveryId);
         }
     }
 
@@ -341,7 +357,7 @@ public class ForgeMenuUI : MonoBehaviour
         if (!confirmFade.Visible) { return; }
         int row = pendingRow;
         pendingRow = -1;
-        kiSpeech.Play(cancelLine);
+        kiSpeech.Play(Cancel);
         CloseConfirm(row);
     }
 
@@ -352,10 +368,10 @@ public class ForgeMenuUI : MonoBehaviour
         if (row >= 0) { Select(rows[row].button.gameObject); }
     }
 
-    private void ShowNotEnough(int missing) {
-        kiSpeech.Play(string.Format(notEnoughLine, missing));
+    private void ShowNotEnough(int missing, bool recovery) {
+        kiSpeech.Play(recovery ? RecoveryPoor : NyrPoor);
         infoTitle.text = "Nyr Crystal tidak cukup.";
-        infoBody.text = "Kamu butuh " + missing + " Nyr Crystal lagi.";
+        infoBody.text = $"Membutuhkan {missing} Nyr lagi.";
         windowGroup.interactable = false;
         infoFade.Show();
         Select(infoOk.gameObject);
