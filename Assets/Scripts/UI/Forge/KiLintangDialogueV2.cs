@@ -2,41 +2,32 @@
 internal static class KiLintangDialogueV2
 {
     public static readonly string[] Intro = {
-        "Oh? Ada tamu rupanya. Hehe... sudah lama aku tidak melihat orang sampai ke sini.",
-        "Panggil saja aku Ki Lintang. Tenanglah, kau bisa beristirahat di sini.",
-        "Kau membawa kristal hijau, bukan? Namanya Kristal Nyr. Dengan lentera ini, aku bisa menggunakan kekuatannya untuk membantumu.",
-        "Aku bisa memperkuat tubuhmu, pedangmu, menambah cadangan tenagamu, atau memulihkan lukamu.",
-        "Oh, ya. Gerbang di sebelah timur menuju penjaga dungeon. Dia jauh lebih kuat dari monster yang kau temui tadi.",
-        "Kalau belum siap, coba lihat lorong di sebelah utara. Tempat itu gelap dan dipenuhi monster yang lebih kuat.",
-        "Memang berbahaya, tapi kau bisa mengumpulkan lebih banyak kristal di sana. Kau boleh memperkuat dirimu dulu, lalu kembali ke sini setelahnya.",
-        "Tidak perlu terburu-buru. Nah, ada yang bisa kubantu?"
+        "Oh?",
+        "Ada tamu rupanya.",
+        "Hehe… sudah lama aku tidak melihat orang sampai ke sini.",
+        "Panggil saja aku Ki Lintang.",
+        "Tenanglah, kau bisa beristirahat di sini.",
+        "Kalau kristalmu belum cukup, anak muda, mungkin kau bisa menjelajahi sudut lain kastel ini.",
+        "Itu Kristal Nyr yang kau bawa, kan?",
+        "Dengan lentera ini, aku bisa memakai kekuatannya untuk menempa perlengkapanmu.",
+        "Gerbang di sebelah timur itu terkunci.",
+        "Dulu aku pernah melihat penjaganya membawa sesuatu ke lorong utara, mungkin kamu bisa mencarinya di sana."
     };
-    public static readonly string[] MainChoices = {
-        "Perkuat kemampuanku",
-        "Aku ingin bertanya",
-        "Aku akan melanjutkan perjalanan"
+    public const string IntroOffer = "Kalau kau menemukan lebih banyak kristal di sana, kau bisa membawanya kembali ke sini.";
+    // Naskah reuni untuk saat alur kunci sudah tersedia.
+    public static readonly (bool arka, string text)[] Reunion = {
+        (false, "Ah, kau pulang juga."),
+        (false, "Syukurlah."),
+        (false, "Aku sempat khawatir."),
+        (true, "Aku menemukan ini di lorong utara."),
+        (false, "Ya, itu kunci gerbang timur."),
+        (false, "Di balik gerbang itu ada Grakthar."),
+        (false, "Dia penguasa dungeon ini."),
+        (false, "Namanya sudah lama dikenal karena kebengisannya."),
+        (false, "Grakthar lawan yang berat.")
     };
-    public static readonly string[] TopicChoices = {
-        "Siapa sebenarnya Ki Lintang?",
-        "Apa yang ada di lorong utara?",
-        "Apa yang ada di balik gerbang timur?",
-        "Apakah aku harus pergi ke utara?",
-        "Dari mana asal Kristal Nyr?",
-        "Kembali"
-    };
-    public static readonly string[][] Topics = {
-        new[] { "Aku? Hehe... aku hanya orang tua yang sudah terlalu lama tinggal di tempat ini.", "Selama lentera ini masih menyala, setidaknya ada tempat bagi pengembara untuk beristirahat." },
-        new[] { "Tempat itu sudah lama tidak aman. Kau akan menemui lebih banyak monster yang kuat di sana.", "Tapi dari monster-monster itu, kau bisa mendapatkan lebih banyak Kristal Nyr untuk memperkuat dirimu.", "Kalau keadaan mulai memburuk, kembalilah ke sini. Tidak perlu memaksakan diri." },
-        new[] { "Penjaga dungeon. Dia bukan monster biasa.", "Saranku, jangan terus menyerang. Perhatikan gerakannya, hindari serangannya, lalu cari kesempatan untuk membalas." },
-        new[] { "Tidak harus. Kalau kau merasa cukup kuat, kau bisa langsung menuju gerbang timur.", "Tapi sedikit persiapan tambahan tidak ada salahnya, bukan?" },
-        new[] { "Banyak makhluk di tempat ini menyimpan energi aneh di dalam tubuhnya.", "Ketika mereka dikalahkan, terkadang energi itu tertinggal dalam bentuk kristal. Lentera ini bisa memanfaatkan kekuatan tersebut." },
-    };
-    public const string ReturnCritical = "Ya ampun, lihat keadaanmu. Istirahatlah dulu sebelum kembali bertarung.";
-    public const string ReturnUpgrade = "Bagaimana peningkatan yang kuberikan tadi? Cukup membantu, bukan?";
-    public const string ReturnDefault = "Oh, masih ada yang kau perlukan?";
-    public const string LeaveCritical = "Kau yakin ingin pergi dalam keadaan seperti itu? Hmm... baiklah. Tapi berhati-hatilah.";
-    public const string LeaveUpgraded = "Nah, sekarang kau sudah lebih kuat. Gunakan kekuatan itu sebaik-baiknya.";
-    public const string LeaveDefault = "Baiklah. Hati-hati di luar sana, anak muda.";
+    public const string ReunionOffer = "Kalau kau mau, aku bisa membantumu.";
+    public const string Farewell = "Baiklah, anak muda. Semoga cahaya lentera selalu menyertai langkahmu.";
     public const string RecoveryFull = "Kau masih terlihat bugar. Simpan saja kristalmu untuk keperluan lain.";
     public const string RecoveryPoor = "Aku ingin membantumu, tapi aku masih membutuhkan kristal tambahan.";
     public const string NyrPoor = "Hmm... kristalmu belum cukup. Kau bisa mencari kristal tambahan atau memilih peningkatan lain.";
@@ -46,9 +37,7 @@ internal static class KiLintangDialogueV2
     public const string Cancel = "Berubah pikiran? Tidak apa-apa.";
     public const string Recovered = "Nah! Lebih baik, bukan? Jaga dirimu baik-baik di luar sana.";
     public const string ForgeWelcome = "Coba kulihat kristal yang kau bawa. Hmm... apa yang ingin kau perkuat?";
-    public const string AskTopics = "Tentu saja. Apa yang ingin kau ketahui?";
     public const string AskAgain = "Ada lagi yang bisa kubantu?";
-    public const string LeaveSignature = "Semoga cahaya lentera selalu menyertai langkahmu.";
     public const string RecoveryBefore = "Duduklah sebentar. Ini tidak akan lama.";
     public static readonly string[] UpgradeSelection = {
         "Tubuh yang kuat bisa membantumu bertahan lebih lama.",

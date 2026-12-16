@@ -9,11 +9,14 @@ public class EnemyAwareness : MonoBehaviour
     private int spawnRoomId;
     private DungeonRoom spawnRoom;
     private bool aggro;
+    private bool spawnedInCorridor;
     private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
 
     private void Start() {
         DungeonRoomMap.Prepare();
         spawnRoomId = DungeonRoomMap.SpawnRoomAt(transform.position);
+        spawnedInCorridor = DungeonRoomMap.IsAvailable && spawnRoomId != 0 &&
+            DungeonRoomMap.RoomAt(transform.position) == 0;
         if (!DungeonRoomMap.IsAvailable) { spawnRoom = DungeonRoom.At(transform.position); }
     }
 
@@ -40,12 +43,18 @@ public class EnemyAwareness : MonoBehaviour
     public Vector2 Eye => (Vector2)transform.position + eyeOffset;
 
     // Dipanggil AI tiap frame. Mengembalikan apakah musuh sedang mengincar Arka.
-    public bool Tick(Transform player) {
+    public bool Tick(Transform player, float corridorDetectionRange = 0f) {
         if (player == null || (PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead)) {
             aggro = false;
             return false;
         }
-        if (!aggro) { aggro = PlayerEnteredSpawnRoom(player); }
+        if (!aggro) {
+            aggro = PlayerEnteredSpawnRoom(player) ||
+                (spawnedInCorridor && corridorDetectionRange > 0f &&
+                DungeonRoomMap.RoomAt(player.position) == 0 &&
+                ((Vector2)(player.position - transform.position)).sqrMagnitude <= corridorDetectionRange * corridorDetectionRange &&
+                HasClearLine(transform.position, player, 0.1f));
+        }
         return aggro;
     }
 }

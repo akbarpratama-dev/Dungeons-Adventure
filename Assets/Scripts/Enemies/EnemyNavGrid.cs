@@ -44,7 +44,10 @@ public class EnemyNavGrid : MonoBehaviour
         if (walkable != null) { return; }
         Bounds bounds = new Bounds();
         bool any = false;
-        foreach (Tilemap tm in FindObjectsByType<Tilemap>(FindObjectsInactive.Exclude)) {
+        var shadows = FindAnyObjectByType<DungeonShadows>();
+        var maps = FindObjectsByType<Tilemap>(FindObjectsInactive.Exclude);
+        foreach (Tilemap tm in maps) {
+            if (shadows && tm == shadows.WallShade) continue;
             tm.CompressBounds();
             Bounds b = tm.localBounds;
             Bounds w = new Bounds(tm.transform.TransformPoint(b.center), Vector3.Scale(b.size, tm.transform.lossyScale));
@@ -65,7 +68,8 @@ public class EnemyNavGrid : MonoBehaviour
         // Tilemap tanpa collider = lantai/lorong. Sel tanpa lantai tidak bisa dilewati, jadi tidak
         // perlu diuji fisika (sebagian besar peta adalah ruang kosong di luar dinding).
         var floors = new List<Tilemap>();
-        foreach (Tilemap tm in FindObjectsByType<Tilemap>(FindObjectsInactive.Exclude)) {
+        foreach (Tilemap tm in maps) {
+            if (shadows && tm == shadows.WallShade) continue;
             if (tm.GetComponent<TilemapCollider2D>() == null) { floors.Add(tm); }
         }
         for (int x = 0; x < width; x++) {

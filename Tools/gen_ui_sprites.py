@@ -101,22 +101,14 @@ def draw_text(img, text, ox, oy, color, scale=1, outline=None, shadow=None, shad
         put(img, ox + x, oy + y, c)
     return w, h
 
-ALAGARD = os.path.join(os.path.dirname(__file__), "..", "Assets", "Fonts", "Alagard", "Alagard.ttf")
-
 ROMULUS = os.path.join(os.path.dirname(__file__), "..", "Assets", "Fonts", "Romulus", "Romulus.ttf")
 
-# (path, ukuran asli px, tinggi baris tetap: kapital + descender)
-FONTS = {
-    "alagard": (ALAGARD, 16, 14),  # judul
-    "romulus": (ROMULUS, 16, 9),   # tombol & teks kecil
-}
-
-def font_mask(text, font_key):
+def font_mask(text):
     """Render teks di ukuran pixel asli font, tanpa anti-aliasing.
     Semua teks satu font memakai garis atas kapital yang sama supaya sejajar."""
     from PIL import ImageDraw, ImageFont
-    path, size, line_h = FONTS[font_key]
-    font = ImageFont.truetype(path, size)
+    size, line_h = 16, 9
+    font = ImageFont.truetype(ROMULUS, size)
     top = font.getbbox("A")[1]
     w = int(font.getlength(text)) + 2
     tmp = Image.new("L", (w + 2, size * 2), 0)
@@ -129,8 +121,8 @@ def font_mask(text, font_key):
     width = max(p[0] for p in pts) + 1
     return pts, width, max(line_h, max(p[1] for p in pts) + 1)
 
-def label(name, text, color=TEXT, scale=1, outline=OUTLINE, shadow=OUTLINE, shade=None, font="alagard"):
-    base, bw, bh = font_mask(text, font)
+def label(name, text, color=TEXT, scale=1, outline=OUTLINE, shadow=OUTLINE, shade=None):
+    base, bw, bh = font_mask(text)
     pts = {(x * scale + sx, y * scale + sy) for x, y in base for sx in range(scale) for sy in range(scale)}
     w, h = bw * scale, bh * scale
     pad = 1
@@ -367,21 +359,21 @@ def main():
     button("ui_button_selected", 156, 18, RED_DARK, RED, RED, RED_HI)
     button("ui_button_pressed", 156, 18, RED_DEEP, RED_DARK, RED_DARK, RED)
 
-    # Judul: Alagard. Tombol & petunjuk: Romulus (keduanya Pix3M, CC BY)
+    # Seluruh label memakai Romulus (Pix3M, CC BY).
     label("ui_txt_permainan_dijeda", "PERMAINAN DIJEDA", TEXT)
     label("ui_txt_game_over", "GAME OVER", TEXT, scale=2, shade=TEXT_SEC)
     label("ui_txt_kamu_telah_tumbang", "KAMU TELAH TUMBANG", RED_HI)
     white = hx("ffffff")
-    label("ui_txt_lanjutkan", "LANJUTKAN", white, font="romulus")
-    label("ui_txt_ulang_dari_awal", "ULANG DARI AWAL", white, font="romulus")
-    label("ui_txt_menu_utama", "MENU UTAMA", white, font="romulus")
-    label("ui_txt_coba_lagi", "COBA LAGI", white, font="romulus")
-    label("ui_txt_keluar", "KELUAR", white, font="romulus")
-    label("ui_txt_hint_esc", "Tekan ESC untuk kembali", TEXT_SEC, outline=None, shadow=None, font="romulus")
+    label("ui_txt_lanjutkan", "LANJUTKAN", white)
+    label("ui_txt_ulang_dari_awal", "ULANG DARI AWAL", white)
+    label("ui_txt_menu_utama", "MENU UTAMA", white)
+    label("ui_txt_coba_lagi", "COBA LAGI", white)
+    label("ui_txt_keluar", "KELUAR", white)
+    label("ui_txt_hint_esc", "Tekan ESC untuk kembali", TEXT_SEC, outline=None, shadow=None)
 
     # Angka counter Nyr Crystal di HUD (Romulus, ukuran asli)
     for d in "0123456789":
-        label("ui_digit_" + d, d, hx("ffffff"), font="romulus")  # putih: diwarnai lewat Image.color
+        label("ui_digit_" + d, d, hx("ffffff"))  # putih: diwarnai lewat Image.color
 
     vignette("ui_damage_vignette")
     # Kebalikan efek kena pukul: hijau terang saat Heart pulih.

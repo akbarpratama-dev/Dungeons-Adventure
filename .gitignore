@@ -112,3 +112,9 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Local editor configuration and recovery files
+/.codex/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+.DS_Store

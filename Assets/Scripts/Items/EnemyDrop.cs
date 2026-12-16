@@ -8,12 +8,15 @@ public class EnemyDrop : MonoBehaviour
     [SerializeField] private PickupItem heartPrefab;
     [SerializeField, Range(0f, 1f)] private float crystalChance = 0.75f;
 
+    public int LastCrystalAmount { get; private set; }
+
     public void Drop() {
         bool crystal = Random.value < crystalChance;
         PlayerHealth health = PlayerHealth.Instance;
         if (!crystal && health != null && health.IsFull) { crystal = true; }
 
         PickupItem prefab = crystal ? crystalPrefab : heartPrefab;
+        LastCrystalAmount = prefab ? prefab.CrystalAmount : 0;
         if (prefab == null) { return; }
         Instantiate(prefab, transform.position, Quaternion.identity);
     }

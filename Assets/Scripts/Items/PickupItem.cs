@@ -47,6 +47,8 @@ public class PickupItem : MonoBehaviour
     [Header("Efek collect")]
     [SerializeField] private PickupBurst burstPrefab;
 
+    public int CrystalAmount => type == PickupType.NyrCrystal ? amount : 0;
+
     private float age;
     private float magnetSpeed;
     private bool magnetized;

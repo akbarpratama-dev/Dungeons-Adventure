@@ -181,7 +181,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   roamChangeDirTime: 2
   attackRange: 4
-  windUpTime: 0.42
+  windUpTime: 0.3
   dashDistance: 4.2
   dashDuration: 0.28
   recoveryTime: 1.2

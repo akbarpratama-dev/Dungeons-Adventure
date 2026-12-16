@@ -1,7 +1,7 @@
 # DUNGEON SURVIVOR
 ## Game Design Document (GDD) — Expo Demo MVP (Final)
 
-**Versi dokumen:** 2.3 (status per 11 Desember 2026)
+**Versi dokumen:** 2.6 (status per 12 Desember 2026)
 **Tanggal:** 5 Desember 2026
 **Engine:** Unity 6000.6.2f1, URP 2D
 **Genre:** Top-down action dungeon crawler / action RPG
@@ -50,7 +50,7 @@ Pemain diharapkan:
 - Laras dan Bima sebagai dua side character.
 - Dungeon dengan alur area singkat yang mewakili Floor 1 dan Floor 2.
 - Musuh reguler: **Slime** (Dash Ram), **Goblin Swordsman** (tebasan pedang jarak dekat), dan **Goblin Mage** (Nyr Bolt).
-- Satu boss: **The Forgotten Knight**.
+- Satu boss: **Orc Warlord**.
 - Sistem combat: tebasan, dodge, Heart, dan Daya.
 - Sistem drop: Nyr Crystal atau Heart Pickup.
 - Satu Meja Tempa Lentera untuk upgrade, tiga statistik yang dapat dinaikkan secara terpisah.
@@ -69,9 +69,9 @@ Pemain diharapkan:
 - Objek lingkungan yang dapat dihancurkan.
 - Banyak senjata yang dapat diganti.
 - Banyak boss.
-- Skeleton, Trap, Ghost.
+- Skeleton reguler, Trap, Ghost. Mage yang sudah ada dan varian khusus jalur utara mengikuti bagian 5.2.1.
 - Sistem inventory kompleks.
-- Combo serangan.
+- Combo serangan pemain. Double Slash merupakan mekanik boss V5.
 - Companion AI untuk Laras.
 
 ## 2.3 Target durasi
@@ -120,6 +120,17 @@ Tidak ada waktu untuk berteriak.
 
 Cahaya menarik mereka semua ke dalamnya, tubuh, suara, dan obor, sampai lorong itu kembali kosong.
 
+### Sinematik prolog di game (16 Des 2026)
+
+Versi yang tampil di game mengikuti storyboard `ArtSource/Prologue/Dungeon_Survivor_Prologue_Dialog_sampai_07E.md`: kemakmuran lalu keruntuhan Sangkala, percakapan di tavern, perjalanan ke utara, pintu reruntuhan, altar, dan perpisahan (07A–07F). Teks di atas tetap menjadi latar cerita.
+
+- Pemutarnya `Scripts/UI/PrologueCinematic.cs` pada objek `Prologue` di `DungeonKastel`. Kotak dialog, kecepatan ketik, dan tombol lanjut (E, Spasi, Enter, klik, A) sama dengan sinematik Grakthar karena memakai objek UI yang sama.
+- 15 gambar ada di `Resources/Prologue/`. Gambar dimuat per adegan dan dilepas setelah prolog selesai. Gerak kamera diatur per adegan di daftar `Shots`, dan hanya dipakai di scene 01, 03A, 05, dan 07. Adegan lain diam. Gambar 03B dibuat dari piksel 03C oleh `Tools/gen_prologue_03b.py` supaya latar, warna, dan gayanya sama.
+- Scene 01, 02, 04, dan 07 maju otomatis. Scene 03, 05, dan 06 menunggu pemain. Tahan Esc (0,8 dtk) untuk melewati.
+- Prolog diputar sekali per sesi. "Coba Lagi" setelah Game Over tidak mengulangnya. Matikan `Play On Start` di Inspector saat menguji level.
+- 07F (tangan hampir bersentuhan) belum ada di storyboard. Tampil tanpa dialog, lalu layar memutih dan Arka terbangun di kastil.
+- Audio storyboard belum dipasang (M10).
+
 ## 3.3 Awakening — The Unknown Castle
 
 Dingin.
@@ -157,7 +168,7 @@ Ia harus menemukan teman-temannya.
 3. **Floor 1:** Arka belajar combat dan mengalahkan Slime.
 4. **Floor 2:** Goblin Mage muncul bersama Slime. Arka mencari jejak Laras.
 5. **Upgrade chamber:** Arka menggunakan Nyr Crystal pada Meja Tempa Lentera.
-6. **Boss chamber:** Arka melawan The Forgotten Knight.
+6. **Boss chamber:** Arka melawan Orc Warlord.
 7. **Rescue:** setelah boss kalah, akses ke ruang tahanan terbuka dan Arka membebaskan Laras.
 8. **Ending:** Arka dan Laras bertemu kembali. Keberadaan Bima belum diketahui. Layar “To Be Continued”.
 
@@ -245,7 +256,7 @@ Slime **tidak melompat**. Slime meluncur cepat di lantai dan menabrakkan dirinya
 Alur AI:
 1. **Roam:** bergerak acak saat Arka belum terdeteksi.
 2. **Chase:** Arka ≤ 5 unit → kejar. Arka > 7 unit → kembali roam.
-3. **Wind-up (0,42 dtk):** jarak ≤ 4 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
+3. **Wind-up (0,30 dtk):** jarak ≤ 4 unit → berhenti, **arah dash dikunci** ke posisi Arka saat itu. Telegraph:
    - badan memipih ke belakang (squash);
    - **bergetar hebat** (posisi bergeser 1–2 pixel acak, makin lama makin kuat). Tidak ada tanda di lantai.
 4. **Dash (0,28 dtk):** meluncur lurus ke arah terkunci, kecepatan ±15 unit/dtk (jarak ±4,2 unit), badan memanjang searah gerak (stretch). Arah **tidak** mengikuti Arka. Berhenti lebih awal bila menabrak dinding.
@@ -324,34 +335,28 @@ Agro & gerak semua musuh (8 Des 2026, permintaan pemilik project):
 - **Cari jalan** (`EnemyPathfinding` + `EnemyNavGrid`): peta grid 0,5 unit dibangun otomatis dari collider statis level. Bila jalur lurus ke Arka tertutup, musuh memakai A* untuk memutari benda/dinding (termasuk lewat lorong ke ruangan lain selama masih agro). Saat badan musuh tertahan dinding, musuh mundur sejenak lalu menghitung ulang jalur. Jika A* tidak menemukan jalur, musuh mencoba menyusuri sisi rintangan. Saat arah mundur Mage tertutup, ia maju sejenak sebelum memilih posisi serang lagi. Dash Slime tetap berhenti saat membentur dinding dan menjalani fase Recovery sebelum mundur.
 - Musuh hanya menyerang bila jalurnya bebas: Slime menerjang, Goblin menebas, Mage menembak hanya jika garis ke Arka tidak tertutup benda; bila tertutup, mereka bergerak mencari posisi lain.
 
-## 5.3 Boss — The Forgotten Knight
+### 5.2.1 Varian musuh jalur utara
 
-**Kategori:** final boss. **Ukuran:** 64×64 atau 96×96 px. **HP awal:** 30. **Peran:** penjaga terakhir sebelum ruang Laras.
+- **Goblin Berserker:** menebas di tempat saat Arka berada dalam 1,6 unit. Pada jarak di atas 1,6 hingga 6 unit dengan jalur terbuka, ia langsung menerjang sambil memutar pedang dan memunculkan aura merah. Arah terjangan dikunci saat serangan dimulai. Tebasan melingkar aktif hingga 0,39 detik, berhenti bila terbentur, dan hanya bisa mengenai Arka sekali per serangan (1 Heart). Kecepatan jalan 3,9 unit/dtk, dash 12 unit/dtk, pemulihan dash 0,85 dtk dan cooldown dash 0,50 dtk.
+- **Skeleton Shadow Mage:** 3 HP. Mengelak saat Arka mendekat. Saat ditempatkan di lorong, ia juga mendeteksi Arka yang berada di lorong dalam 4 unit dengan jalur pandang terbuka. Jubahnya bertudung dan compang-camping. Mata menyala biru ketika merapal dan menembak. Pandangan menyempit di sekitar Arka mulai dari Telegraph hingga bolt pecah atau habis umur. Pandangan lebih luas di sekitar Arka, dengan efek gelap lebih ringan selama bolt melayang. Glow mengikuti inti bolt. Cahaya pulih setelah cast dan bolt aktif terakhir selesai.
+- Kedua varian merupakan tambahan di jalur utara. Swordsman dan Mage standar tetap memakai prefab dan perilaku reguler.
 
-### Desain visual
-Ksatria kuno berarmor yang telah lama menjaga bagian terdalam kastil.
-- armor logam tua dan kusam, siluet besar dan berat;
-- pedang besar sebagai senjata utama;
-- aksen merah pada mata/rune/celah armor hanya saat fase 2;
-- palet Metal: Shadow `#30343A` · Dark `#555D64` · Base `#858E92` · Highlight `#B9C0BE`;
-- top-down orthographic pixel art, bukan isometric atau 3D.
+## 5.3 Boss — Orc Warlord V5
 
-### Pola serangan (semua: Telegraph → Attack → Recovery, semua = 1 Heart)
+Penjaga arena timur sebelum penjara Laras. Orc bermata kuning dan berkapak dua mata mempunyai 24 HP. Pada 12 HP, Bloodrage mengantre sampai serangan dan recovery selesai, lalu Orc berubah menjadi merah dan lebih kekar tanpa memulihkan HP. Transformasi bisa menerima damage dan tidak memiliki hitbox. Bar HP dan gerbang memakai sistem yang sudah ada.
 
-| Serangan | Telegraph | Attack | Recovery |
-|---|---|---|---|
-| **Ancient Slash** | angkat pedang 0,6 dtk + area busur ditandai di lantai | tebasan busur besar ke arah Arka | 1,0 dtk |
-| **Phantom Charge** | diam & bergetar 0,8 dtk + garis arah di lantai | menerjang lurus, arah terkunci, sampai 6 unit atau dinding | 1,2 dtk |
-| **Ruin Breaker** | angkat pedang 1,0 dtk + lingkaran area di lantai | hantam lantai, area radius 2 unit | 1,5 dtk |
-
-### Fase
-
-| Fase | Kondisi | Perilaku |
+| Fase | Serangan | Perilaku |
 |---|---|---|
-| Phase 1 | HP > 50% | Serangan dasar, jeda antar serangan relatif panjang |
-| Phase 2 | HP ≤ 50% | Jeda −40%, lebih agresif, aksen visual merah |
+| Warlord | Savage Slash | Satu tebasan pada jarak dekat. Ancang-ancang 0,42 detik dan ayunan 0,18 detik. |
+| Warlord | Brutal Charge | Ancang-ancang 0,65 detik. Arah terkunci setelah 65% dari durasi itu. Dash melaju 14 unit/detik hingga ujung indikator, maksimal 9 unit. Recovery benturan lebih panjang. |
+| Warlord | Skyfall Jump | Lompat vertikal dan menghilang, ikuti Arka dengan reticle, kunci posisi, mendarat sekali. Radius 1,35. |
+| Bloodrage | Double Slash | Dua ayunan dengan arah yang dikunci secara terpisah. Ancang-ancang pertama 0,52 detik dan kedua 0,46 detik. |
+| Bloodrage | Skyfall Barrage | Satu lompatan, dua batu, lalu Orc mendarat. Tiga posisi dikunci terpisah. Radius batu 0,8 dan pendaratan 1,55. |
+| Bloodrage | Earthbreaker | Tiga gelombang retakan mengarah lurus dan ±25°. Setiap jalur memiliki lebar 1,1 unit dan panjang hingga 9 unit, dengan indikator dan hitbox berukuran sama. Jalur berhenti di tembok. Seluruh gelombang berbagi batas satu hit. |
 
-Fase 2 tidak menambah kemampuan baru. Script: `Scripts/Enemies/ForgottenKnightAI.cs` (state machine). HP boss tampil sebagai bar di bawah layar.
+Zona peringatan merah muncul sebelum damage. Damage hanya melalui TakeHit dan maksimal 1 Heart per tebasan, charge, batu, pendaratan, atau seluruh Earthbreaker. I-frame tetap berlaku. Cooldown mulai setelah pemulihan. Orc berhenti saat jarak antar-collider ≤ 0,2 unit atau pusat badan masuk jarak tebas. Selama cooldown ia menunggu di tempat. Setiap tebasan mengunci arah saat indikator muncul. Brutal Charge hanya tersedia di fase pertama.
+
+Animasi baru memakai aset frontal dan kanan menyerong. Orc membalik sprite untuk arah kiri dan mengunci arah gameplay secara kontinu di bidang XY. Sumber, frame dan status cleanup dicatat di `OrcWarlord_SpriteManifest.md`. Spawn playtest sementara ada di arena.
 
 ---
 
@@ -467,12 +472,12 @@ Setiap peningkatan dimulai di Lv. 1. Pemain mengonfirmasi harga sebelum membayar
 
 | Area | Isi & tujuan |
 |---|---|
-| **Prolog** | Cutscene/teks singkat di reruntuhan dan altar |
+| **Prolog** | Sinematik bergambar sampai perpisahan di altar (bagian 3.2) |
 | **Awakening** | Ruang awal kastil, pemain belajar bergerak |
 | **Floor 1 — The Awakening** | Belajar tebasan, kenal Slime, belajar menghindari Dash Ram, kumpulkan kristal/Heart |
 | **Floor 2 — The Forgotten Hall** | Goblin Mage + Slime, pemain mengatur Daya, menemukan jalan ke upgrade & tahanan |
 | **Upgrade Chamber** | Satu Meja Tempa Lentera, jeda sebelum boss |
-| **Boss Chamber — The Sealed Chamber** | Arena luas untuk The Forgotten Knight |
+| **Boss Chamber — The Sealed Chamber** | Arena luas untuk Orc Warlord |
 | **Rescue / Ending** | Ruang tahanan, bebaskan Laras, layar To Be Continued |
 
 ### Layout Dungeon Kastel (11 Desember 2026)
@@ -482,8 +487,11 @@ Tahap geometri tersimpan di `Assets/Scenes/DungeonKastel.unity`. Layout memakai 
 - **Jalur utama:** Start → ruang netral → combat 1 → 4 → 5 → 2 → Ruang Aman Ki Lintang → gerbang timur → arena boss. Pemain boleh langsung ke boss tanpa upgrade dan tanpa masuk cabang utara.
 - **Cabang utara (opsional):** gerbang utara Ruang Aman → lorong → Ruang Utara 1 → persimpangan. Ke barat: Ruang 2 → 4 → 5 → 6. Ke timur: Ruang 3 → lorong panjang → Ruang 7 dan 6. Kedua sisi bertemu di Ruang 6, jadi cabang ini melingkar. Masuk dan keluar lewat gerbang utara yang sama.
 - **Setelah boss:** penjara Laras di utara arena dan gerbang finis di timur arena.
+- **Cabang selatan (14 Des 2026):** dari ujung bawah combat 4, lorong turun ke South room 1, lalu menyambung ke South room 2, 3, dan 4. Dari South room 4, jalur naik lewat South room 5 dan lorong ke sisi selatan Safe Room. Cabang ini tanpa gerbang. Jumlah musuh dan loot belum ditentukan.
+- **Ruang tangga (Stairs room):** di timur ruang finis, terhubung lewat bukaan di sudut kanan atas ruang finis. Ini akhir dungeon dan jalan turun ke lantai berikutnya. Trigger finis (`FinishGate.finishTrigger`) dipindah ke depan tangga. Tirai ungu di lorong boss tetap menjadi kuncinya.
+- Geometri kedua area dibangun lewat menu `Dungeon/Build South Branch and Stairs Room` (`Assets/Editor/DungeonExtensionBuilder.cs`). Data selnya diambil dari denah merah pemilik pada skala 5,23 px per tile. Menu ini hanya menambah, dan menolak berjalan dua kali.
 
-Cabang bawah lama sudah dihapus dari scene, dan aksesnya dari ruang netral serta Ruang Aman ditutup dinding. Aset dan prefab sumbernya tetap ada. Ruang Utara 1–7 baru berisi lantai, dinding ber-collider, dan obor. Jumlah musuh, loot, dan dekorasinya belum ditentukan. Penandanya bernama `North room 1–7` di `Room markers`, `Dungeon Rooms`, dan `Interior Manual`.
+Cabang bawah lama sudah dihapus dari scene, dan aksesnya dari ruang netral serta Ruang Aman ditutup dinding. Aset dan prefab sumbernya tetap ada. Ruang Utara 1–7 sudah memiliki lantai, dinding ber-collider, dan obor. Goblin Berserker ditempatkan di Ruang Utara 2 dan Skeleton Shadow Mage di Ruang Utara 3. Penandanya bernama `North room 1–7` di `Room markers`, `Dungeon Rooms`, dan `Interior Manual`.
 
 Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lantai memakai pola batu besar `blok_0` dari prototipe, dan dinding memakai batu berbingkai serta balok sudut dari `dinding.png`. Obor lorong memakai prefab dengan Light2D. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe. Snapshot saat ini berisi 1 musuh aktif (Slime di combat 1), 13 trigger ruangan, dan 37 obor. Setelah mengubah tile `Solid walls` lewat skrip, matikan lalu nyalakan `TilemapCollider2D` agar collider gabungan ikut diperbarui. Jumlah musuh final mengikuti hasil playtest.
 
@@ -545,7 +553,7 @@ Base grid 16×16 px.
 | Slime | 32×32 |
 | Goblin Mage | 32×32 |
 | Goblin Swordsman | frame 48×48 (badan ±29 px) |
-| Boss | 64×64 atau 96×96 |
+| Boss | 128×112 |
 | Chest | 32×32 |
 | Door | 32×48 atau 32×64 |
 | Small VFX / proyektil | 16×16 atau 32×32 |
@@ -559,7 +567,7 @@ Texture Type: Sprite (2D and UI) · Pixels Per Unit: **16** · Filter: **Point**
 
 ## 11.5 Animasi
 Player: Idle 2–4 frame, Walk 4, Attack 4, Hurt 1–2, Death 4–6, Dodge 3–4 (per arah).
-Musuh: lihat bagian 5. Boss: animasi terpisah untuk Slash, Charge, Ground Slam.
+Musuh: lihat bagian 5. Boss memakai set animasi V5 per fase.
 Setiap frame: dimensi identik, proporsi/warna/siluet/pivot/padding konsisten, tidak ada piksel penting terpotong.
 
 ## 11.6 Penamaan file
@@ -583,14 +591,14 @@ Prioritaskan suara yang membantu membaca aksi: hit, dodge, pickup, upgrade, tele
 
 ```text
 Assets/
-├── Animations/        (Player, Sword, Slime, GoblinMage, ForgottenKnight)
+├── Animations/        (Player, Sword, Slime, GoblinMage, OrcWarlord)
 ├── Prefabs/           (Player, Enemies, Pickups, Interactables, VFX)
 ├── Scenes/            (DungeonKastel.unity; SampleScene/ hanya menyimpan Global Volume Profile)
-├── Sprites/           (Player, Laras, Bima, Slime, GoblinMage, ForgottenKnight, Items, UI, Environment)
+├── Sprites/           (Player, Laras, Bima, Slime, GoblinMage, OrcWarlord, Items, UI, Environment)
 ├── Tilemap/
 └── Scripts/
     ├── Player/    PlayerController, PlayerHealth, PlayerStamina, Sword, ActiveWeapon, SlashAnim, DamageSource
-    ├── Enemies/   EnemyHealth, EnemyPathfinding, SlimeAI, GoblinMageAI, ForgottenKnightAI
+    ├── Enemies/   EnemyHealth, EnemyPathfinding, SlimeAI, GoblinMageAI, OrcWarlordAI
     ├── Combat/    Projectile, Hitbox
     ├── Misc/      Knockback, Flash
     ├── Items/     ResourceManager, EnemyDrop, PickupItem
@@ -610,7 +618,7 @@ Assets/
 | EnemyHealth | HP musuh, `TakeDamage`, kematian, panggil EnemyDrop |
 | SlimeAI | Roam, chase, Dash Ram |
 | GoblinMageAI | Jaga jarak, cast, tembak Nyr Bolt |
-| ForgottenKnightAI | State machine boss, fase, 3 serangan |
+| OrcWarlordAI | State machine boss V5 dan serangan per fase |
 | Projectile | Gerak lurus, collision, damage |
 | ResourceManager | Jumlah Nyr Crystal, event perubahan |
 | EnemyDrop | Roll 75/25 (jenis kristal per musuh) |
@@ -635,14 +643,14 @@ Assets/
 | Regen Daya | 25/dtk setelah jeda 1 dtk |
 | Damage pedang | 1 |
 | Dodge durasi / i-frames | 0,2 / 0,15 dtk |
-| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 2 / 4 / 3 / 3 / 30 |
-| Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,42 / 1,2 dtk |
+| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 2 / 4 / 3 / 3 / 24 |
+| Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,30 / 1,2 dtk |
 | Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
 | Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
 | Drop Nyr Crystal / Heart | 75% / 25% (hijau = 1, biru = 2 poin + 20 Daya) |
 | Pemulihan Vitalitas | 15 kristal |
 | Harga tempa per level | Lihat bagian 8 |
-| Boss Phase 2 | HP ≤ 50%, jeda −40% |
+| Boss Phase 2 | HP ≤ 50%, Bloodrage aktif sesudah recovery |
 
 Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` agar mudah diubah.
 
@@ -659,7 +667,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Slime sprite dasar
 - [ ] Slime frame Wind-up, Dash, Recovery
 - [ ] Goblin Mage sprite sheet
-- [ ] Forgotten Knight sprite sheet
+- [x] Orc Warlord sprite sheet
 
 **Combat & VFX**
 - [x] Slash VFX Arka
@@ -667,7 +675,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [ ] Hit impact, dodge dust
 - [x] Telegraph Slime: getaran hebat saat wind-up (garis di lantai dihapus)
 - [ ] Nyr Bolt + impact
-- [ ] Telegraph & efek 3 serangan boss
+- [x] Telegraph & efek serangan boss V5
 
 **Item & interaksi**
 - [x] Nyr Crystal, Heart Pickup
@@ -688,7 +696,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Heart penuh/kosong, bar Daya
 - [x] Ikon & counter kristal
 - [x] Gelembung interaksi, panel dialog dan panel upgrade
-- [ ] Bar HP boss
+- [x] Bar HP boss
 - [x] Game Over, menu Jeda, vignette luka merah
 - [x] Bar HP Slime, Goblin Swordsman, dan Skeleton Mage
 - [ ] Victory / To Be Continued
@@ -703,7 +711,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Dodge | `PlayerController.Dash()` | ✅ | Pakai Daya 30, i-frames 0,15 dtk (M2) |
 | Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
 | Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
-| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss menyusul (M8) |
+| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss di prefab Orc Warlord |
 | Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10) |
 | Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death: `Animations/Player/Death.anim` (trigger `Die`, unscaled time), sprite `spr_arka_death.png` dari `Tools/gen_player_death.py`. Pedang disembunyikan saat tumbang; panel Game Over muncul 1,6 dtk kemudian |
 | Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Panel Jeda dan Game Over tersembunyi saat scene dibuka untuk diedit. Tombol Menu Utama sementara memuat ulang level (M3) |
@@ -714,9 +722,10 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 | Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/`, `Sprites/Props/`, `Sprites/Obstacle and Other/` | 🟡 | Interior dalam penataan manual. Collider tanpa sprite dan collider yang tertinggal sudah dibersihkan |
 | Ruang Aman Ki Lintang | `Sprites/Obstacle and Other/Safe_Room_Ki_Lintang/`, `Scenes/DungeonKastel.unity` | 🟡 | Dialog V2, tempa dan pemulihan terpasang. Gerbang utara aktif. Distribusi Nyr menunggu pengisian musuh dan loot |
 | Bar HP musuh | `Scripts/UI/EnemyHealthBar.cs`, tiga prefab musuh reguler | ✅ | Slime 2, Goblin Swordsman 4, Skeleton Mage 3 tebasan dasar |
-| Fungsi ruangan | `Scripts/Dungeon/` (`DungeonRoom`, `DungeonGate`, `FinishGate`, `TreasureChest`), `Prefabs/Pickups/NyrCrystalRed.prefab` | ✅ | Arena boss belum berisi boss, jadi gerbang boss/finis/penjara langsung bisa dibuka sampai M8 |
+| Fungsi ruangan | `Scripts/Dungeon/` (`DungeonRoom`, `DungeonGate`, `FinishGate`, `TreasureChest`), `Prefabs/Pickups/NyrCrystalRed.prefab` | ✅ | Gerbang finis dan penjara menunggu arena bersih |
 | Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
-| Goblin Mage, boss, alur, audio | — | ❌ | Lihat bagian 17 |
+| Orc Warlord | `Prefabs/OrcWarlord.prefab`, `OrcWarlordAI.cs`, `OrcPresentation.cs` | ✅ | M8, balancing perlu playtest |
+| Goblin Mage, alur, audio | — | ❌ | Lihat bagian 17 |
 
 **Bersih-bersih aset (6 Des 2026, selesai):**
 - Dihapus: `Destructible.cs`, `RandomIdleAnimation.cs`, objek & sprite **Ghost**, prefab Rock1–3 / barrel / Bush VFX / Death VFX (lama), sprite obstacle & player/slime lama yang tidak dipakai, `coba.anim`, `New Animation.anim`, `Slime1.controller`, palet `Coba` + tile miliknya, folder `_Recovery/`, sisa template Unity (scene template, `InputSystem_Actions`).
@@ -725,7 +734,7 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - Optimasi: bayangan Light2D dimatikan (tidak ada ShadowCaster2D di project; sebelumnya 16 obor + tiap pickup membuat pass bayangan), HDR dimatikan (Volume hanya memakai Vignette).
 
 **Optimasi & bersih-bersih (11 Des 2026):**
-- **Vignette layar** pindah dari post-processing ke UI. Gambar `Sprites/UI/ui_world_vignette.png` dibuat oleh `Tools/gen_world_vignette.py` dengan rumus Vignette URP (intensity 0,429, smoothness 0,531). Gambar itu ada di kanvas `GameUI/World Vignette` (sort -11, di bawah semua UI). Post Processing kamera dimatikan. Hasilnya identik: selisih maksimum 2/255 per piksel. Render per frame turun dari ±3,0 ms menjadi ±1,9 ms. Kalau intensitas vignette diubah, jalankan ulang generatornya. `Global Volume` tidak lagi berpengaruh selama Post Processing kamera mati.
+- **Vignette layar** pindah dari post-processing ke UI. Gambar `Sprites/UI/ui_world_vignette.png` dibuat oleh `Tools/gen_world_vignette.py` dengan rumus Vignette URP (intensity 0,309, smoothness 0,531). Gambar itu ada di kanvas `GameUI/World Vignette` (sort -11, di bawah semua UI). Post Processing kamera dimatikan. Hasilnya identik: selisih maksimum 2/255 per piksel. Render per frame turun dari ±3,0 ms menjadi ±1,9 ms. Kalau intensitas vignette diubah, jalankan ulang generatornya. `Global Volume` tidak lagi berpengaruh selama Post Processing kamera mati.
 - **Gerbang/finis/chest** tidak lagi memanggil `FindObjectsByType<EnemyHealth>` setiap frame. `EnemyHealth.Active` menyimpan daftar musuh aktif.
 - **Peta jalan musuh** (`EnemyNavGrid`) hanya menguji fisika pada sel yang punya lantai. Grid disiapkan saat level dimulai agar pencarian jalur pertama tidak menjalankan scan fisika seluruh level di tengah permainan.
 - **Dihapus:** 1.948 file prototipe yang tidak dipakai DungeonKastel, yaitu tile/palet/prefab lama di `Assets/Tilemap` (selain folder `DungeonKastel`), folder `Assets/Environtment`, `SampleScene.unity`, folder `_Recovery`, dan `New TileSet.tileset`. Isi `Assets` turun dari 59 MB menjadi 31 MB. Yang dipertahankan: `Tilemap/tembok luar.png` dan `Tilemap/Tiles/blok.png`, karena masih dipakai tile `Floor - Flagstone` / `Floor - Worn flagstone`, serta `Scenes/SampleScene/Global Volume Profile.asset`.
@@ -746,7 +755,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
 | **M6** | Meja Tempa Lentera + 3 upgrade (8) | Stat, pemulihan, saldo dan kunjungan ulang benar selama satu run |
 | **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
-| **M8** | The Forgotten Knight + bar HP boss (5.3) | 3 serangan, 2 fase, bisa dikalahkan |
+| **M8** | Orc Warlord + bar HP boss (5.3) | 3 serangan per fase, bisa dikalahkan |
 | **M9** | Prolog, rescue Laras, To Be Continued | Demo bisa dimainkan dari awal sampai akhir |
 | **M10** | Bersih-bersih aset lama (16), audio dasar, playtest 5–10 menit | Acceptance criteria (bagian 18) terpenuhi |
 
@@ -768,7 +777,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 12. Menu Ki Lintang dapat dibuka meski saldo kosong.
 13. Pemain memilih peningkatan yang terjangkau dan mengonfirmasi biayanya.
 14. Upgrade mengubah statistik Arka dengan benar.
-15. The Forgotten Knight punya tiga serangan dan dua fase.
+15. Orc Warlord punya tiga serangan per fase.
 16. Boss dapat dikalahkan.
 17. Pemain mencapai Laras dan memicu ending.
 18. Sesi selesai dalam ±5–10 menit setelah balancing.
@@ -783,7 +792,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Cerita dimulai dari reruntuhan dan altar yang memindahkan party.
 - Demo: Floor 1, Floor 2, upgrade, boss, rescue ending.
 - Musuh reguler: **Slime (Dash Ram, menerjang dan menabrak — tidak melompat)** dan **Goblin Mage (Nyr Bolt)**.
-- Boss: The Forgotten Knight, 3 serangan, 2 fase.
+- Boss: Orc Warlord V5, 3 serangan per fase.
 - HUD Heart berupa ikon di kiri atas; bar Daya tepat di bawahnya.
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
 - Tidak ada koin, toko, atau objek yang bisa dihancurkan.
@@ -798,7 +807,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 - Menu Jeda (ESC) dan efek vignette merah saat kehilangan Heart ditambahkan atas permintaan pemilik project (6 Des 2026). Keduanya feedback UI, bukan fitur gameplay baru.
 - Vignette luka: merah tipis halus hanya di tepi layar, muncul sebentar (±0,5 dtk) saat kena hit lalu hilang; tidak ada efek terus-menerus saat Heart rendah. Pengecualian dari larangan smooth gradient (11.2) karena ini efek layar, bukan aset dunia.
-- Teks UI menu: judul memakai **Alagard**, label tombol & teks petunjuk memakai **Romulus** (setengah ukuran, supaya jelas beda dari judul). Keduanya oleh Pix3M (`Assets/Fonts/`, lisensi CC BY → wajib kredit "Alagard & Romulus fonts by Pix3M" di credits). Teks dipanggang jadi sprite pixel 16 px lewat `Tools/gen_ui_sprites.py`; ubah teks = ubah skrip lalu jalankan ulang.
+- Semua teks UI dan gameplay memakai **Romulus** oleh Pix3M (CC BY, cantumkan kredit di credits). Label menu dan angka HUD dibuat lewat `Tools/gen_ui_sprites.py`.
 - Layar Game Over dan Jeda memakai ilustrasi latar penuh (`Sprites/UI/Backgrounds/`: Arka tumbang untuk Game Over, kastil kosong untuk Jeda). Tidak ada badge tombol keyboard; tombol rata tengah. Hotkey (ESC/R/M, Enter/M/Q) tetap aktif.
 
 - Counter Nyr Crystal dipindah ke pojok kanan atas (angka kiri, ikon kanan) atas permintaan pemilik project; Heart & Daya tetap kiri atas.
@@ -813,11 +822,13 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Hex final Nyr Crystal.
 - Apakah Goblin Mage tetap dibuat (M5) di samping Goblin Swordsman.
 - HP final musuh & boss, jumlah musuh per ruangan, jumlah ruangan final.
-- Detail lore asal-usul altar, kastil, Nyr Crystal, dan The Forgotten Knight.
+- Detail lore asal-usul altar, kastil, Nyr Crystal, dan Orc Warlord.
 
 ## 19.3 Riwayat perubahan
 | Versi | Perubahan |
 |---|---|
+| 2.6 | Revisi pemilik untuk menyeragamkan font ke Romulus dan memperjelas lantai batu top-down pada grid 16 px. |
+| 2.6 | 12 Desember 2026. Atas revisi pemilik, Orc Warlord v2 menggantikan rancangan The Forgotten Knight sebagai satu-satunya boss. HP uji 24 menggantikan 30. |
 | 1.0 | GDD awal Expo MVP |
 | 2.1 | Interior Dungeon Kastel (builder editor), gerbang jeruji, chest kristal merah (+5), penjara Laras, gerbang finis |
 | 2.5 | Optimasi: vignette UI menggantikan post-processing, registry musuh, nav grid lebih cepat, hapus 1.948 file prototipe |

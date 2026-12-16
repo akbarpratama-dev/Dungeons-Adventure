@@ -21,7 +21,7 @@ MonoBehaviour:
   - 100
   - 120
   - 140
-  costs: 0f00000019000000i
+  costs: 0d00000014000000i
   statLabel: Max Daya
   valueFormat: '{0}'
   showAsPercent: 0

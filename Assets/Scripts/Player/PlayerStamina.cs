@@ -19,6 +19,7 @@ public class PlayerStamina : MonoBehaviour
 
     // (current, max)
     public event Action<float, float> OnStaminaChanged;
+    public event Action OnInsufficientStamina;
 
     private float lastUseTime = -999f;
 
@@ -44,7 +45,10 @@ public class PlayerStamina : MonoBehaviour
 
     // Mengurangi Daya jika cukup. Jika tidak cukup, aksi tidak boleh terjadi.
     public bool TryUse(float cost) {
-        if (Current < cost) { return false; }
+        if (Current < cost) {
+            OnInsufficientStamina?.Invoke();
+            return false;
+        }
         Current -= cost;
         lastUseTime = Time.time;
         OnStaminaChanged?.Invoke(Current, maxStamina);

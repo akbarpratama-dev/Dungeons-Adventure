@@ -15,6 +15,9 @@ public class DungeonGate : MonoBehaviour
     [SerializeField] private float liftHeight = 1.6f;
     [SerializeField] private DungeonRoom lockRoom;
     [SerializeField] private DungeonRoom requireClearedRoom;
+    [SerializeField] private bool requiresBossKey;
+
+    [SerializeField] private GraktharDialogue arenaIntroduction;
 
     private Vector3 closedPos;
     private float openAmount; // 0 tutup, 1 buka
@@ -29,12 +32,25 @@ public class DungeonGate : MonoBehaviour
     private void Update() {
         PlayerController pc = PlayerController.Instance;
         bool near = pc != null && Vector2.Distance(pc.transform.position, transform.position) <= openRadius;
-        bool locked = (lockRoom != null && lockRoom.PlayerInside && lockRoom.HasLivingEnemies())
+        bool insideArena = lockRoom != null && lockRoom.PlayerInside;
+        bool waitingForIntro = insideArena && arenaIntroduction && arenaIntroduction.isActiveAndEnabled
+            && !arenaIntroduction.CombatStaged;
+        bool locked = (requiresBossKey && !insideArena && (!pc || !pc.BossKeyIcon))
+                      || (insideArena && !waitingForIntro && lockRoom.HasLivingEnemies())
                       || (requireClearedRoom != null && requireClearedRoom.HasLivingEnemies());
-        wantOpen = near && !locked;
+        wantOpen = (near || waitingForIntro) && !locked;
 
         float target = wantOpen ? 1f : 0f;
         openAmount = Mathf.MoveTowards(openAmount, target, Time.deltaTime / Mathf.Max(0.01f, animDuration));
+        ApplyPosition();
+    }
+
+    public void SetEncounterOpen(bool open) {
+        openAmount = open ? 1f : 0f;
+        ApplyPosition();
+    }
+
+    private void ApplyPosition() {
         if (bars != null) {
             bars.transform.localPosition = closedPos + Vector3.up * (liftHeight * openAmount);
             Color c = bars.color;
@@ -42,7 +58,7 @@ public class DungeonGate : MonoBehaviour
             bars.color = c;
         }
         // Lewat hanya bila sudah hampir terbuka penuh; menutup segera memblok.
-        if (blocker != null) { blocker.enabled = openAmount < 0.8f; }
+        if (blocker != null) { blocker.enabled = openAmount < .8f; }
     }
 
     private void OnDrawGizmosSelected() {

@@ -265,6 +265,7 @@ public class ForgeMenuUI : MonoBehaviour
             stat += $" → {u.FormatValue(level + 1)}";
         }
         detailDesc.text = $"{u.description}\n\n{stat}";
+        if (forge.RemainingUpgrades >= 0) detailDesc.text += $"\nJatah tempa: {forge.RemainingUpgrades}";
         SetAction(forge.CanUpgrade(id), forge.MissingCrystalsFor(id));
     }
 
@@ -275,6 +276,12 @@ public class ForgeMenuUI : MonoBehaviour
             case ForgeResult.NotEnoughCrystals:
                 actionLabel.text = "Nyr Tidak Cukup";
                 detailDesc.text += $"\nButuh {missing} Nyr lagi.";
+                break;
+            case ForgeResult.NoRouteUpgrade:
+                actionLabel.text = "Tempa Terkunci";
+                detailDesc.text += forge.RemainingUpgrades > 0
+                    ? "\nLv. 3 terbuka setelah jalur utara bersih."
+                    : "\nBersihkan jalur untuk jatah tempa.";
                 break;
             case ForgeResult.MaxLevel: actionLabel.text = "Level Maksimum"; break;
             case ForgeResult.HeartFull: actionLabel.text = "Heart Penuh"; break;
@@ -305,7 +312,7 @@ public class ForgeMenuUI : MonoBehaviour
         switch (forge.CanUpgrade(id)) {
             case ForgeResult.Success:
                 int prompt = (int)u.stat * 2 + (level + 1 == u.MaxLevel ? 1 : 0);
-                AskConfirm(i, string.Format(Confirmation[prompt], u.CostFrom(level)), "", "Tempa");
+                AskConfirm(i, string.Format(Confirmation[prompt], u.CostFrom(level)), $"Sisa Nyr: {forge.Crystals - u.CostFrom(level)}", "Tempa");
                 break;
             case ForgeResult.MaxLevel: kiSpeech.Play(MaxLevel); break;
             case ForgeResult.NotEnoughCrystals: kiSpeech.Play(NyrPoor); break;

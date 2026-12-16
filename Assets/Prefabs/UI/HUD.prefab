@@ -344,6 +344,7 @@ MonoBehaviour:
   heartSize: 16
   heartSpacing: 2
   dayaFill: {fileID: 2191851077129355914}
+  dayaBar: {fileID: 4020791104188518299}
   dayaLerpSpeed: 12
 --- !u!1 &2882716991310571387
 GameObject:

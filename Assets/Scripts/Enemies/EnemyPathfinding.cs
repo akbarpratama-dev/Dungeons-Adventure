@@ -51,6 +51,12 @@ public class EnemyPathfinding : MonoBehaviour
 
     public bool IsDirectionBlocked(Vector2 direction) => direction != Vector2.zero && !IsFree(direction.normalized);
 
+    public bool TryStep(Vector2 direction, float distance) {
+        if (TryCastObstacle(direction, distance, out _)) { return false; }
+        rb.MovePosition(rb.position + direction * distance);
+        return true;
+    }
+
     private void Awake() {
         knockback = GetComponent<Knockback>();
         rb = GetComponent<Rigidbody2D>();

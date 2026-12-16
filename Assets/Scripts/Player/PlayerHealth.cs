@@ -45,11 +45,17 @@ public class PlayerHealth : MonoBehaviour
         OnHealthChanged?.Invoke(currentHealth, maxHealth);
     }
 
-    public void TakeHit(Transform source) {
-        if (!canTakeDamage || dodgeInvulnerable || currentHealth <= 0) { return; }
+    public void TakeHit(Transform source) => TryTakeHit(source);
+
+    public bool CinematicInvulnerable { get; set; }
+
+    public bool TryTakeHit(Transform source) {
+        if (CinematicInvulnerable) return false;
+        if (!canTakeDamage || dodgeInvulnerable || IsDead) { return false; }
         TakeDamage(1);
         knockback.GetKnockedBack(source, knockBackThrustAmount);
         StartCoroutine(flash.FlashRoutine());
+        return true;
     }
 
     public void Heal(int amount) {

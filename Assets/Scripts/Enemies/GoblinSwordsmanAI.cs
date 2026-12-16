@@ -38,6 +38,16 @@ public class GoblinSwordsmanAI : MonoBehaviour
     [SerializeField] private bool slashEffectFlipVertical = true;
     [SerializeField] private Color slashEffectTint = new Color(1f, 0.75f, 0.75f, 1f);
 
+    [Header("Varian penyerbu")]
+    [SerializeField] private bool chargingSlash;
+    [SerializeField] private float chargeSpeed = 10f;
+    [SerializeField, Min(0f)] private float meleeRange = 1.6f;
+    [SerializeField, Min(0f)] private float dashCooldown = 0.5f;
+    [SerializeField, Min(0f)] private float dashRecoveryDuration = 0.85f;
+    [SerializeField, Min(0.1f)] private float spinRadius = 1.35f;
+    [SerializeField] private Vector2 spinCenter = new Vector2(0f, 0.55f);
+    [SerializeField] private SpriteRenderer rageAura;
+
     [Header("Animator state")]
     [SerializeField] private string idleState = "Idle";
     [SerializeField] private string walkState = "Walk";
@@ -48,6 +58,7 @@ public class GoblinSwordsmanAI : MonoBehaviour
 
     private State state = State.Idle;
     private EnemyPathfinding pathfinding;
+    private Rigidbody2D body;
     private EnemyHealth health;
     private Knockback knockback;
     private Animator animator;
@@ -63,6 +74,7 @@ public class GoblinSwordsmanAI : MonoBehaviour
 
     private void Awake() {
         pathfinding = GetComponent<EnemyPathfinding>();
+        body = GetComponent<Rigidbody2D>();
         health = GetComponent<EnemyHealth>();
         knockback = GetComponent<Knockback>();
         animator = GetComponent<Animator>();
@@ -75,7 +87,10 @@ public class GoblinSwordsmanAI : MonoBehaviour
     }
 
     private void OnEnable() { health.OnDied += HandleDied; }
-    private void OnDisable() { health.OnDied -= HandleDied; }
+    private void OnDisable() {
+        health.OnDied -= HandleDied;
+        SetRageAura(false);
+    }
 
     private void Start() {
         if (PlayerController.Instance) { player = PlayerController.Instance.transform; }
@@ -92,7 +107,8 @@ public class GoblinSwordsmanAI : MonoBehaviour
             return;
         }
 
-        Vector2 toPlayer = (Vector2)player.position - Chest;
+        Vector2 attackOrigin = chargingSlash ? body.position : Chest;
+        Vector2 toPlayer = (Vector2)player.position - attackOrigin;
         float dist = toPlayer.magnitude;
 
         switch (state) {
@@ -104,11 +120,11 @@ public class GoblinSwordsmanAI : MonoBehaviour
 
             case State.Chase:
                 if (!awareness.Tick(player)) { state = State.Idle; break; }
-                if (dist <= attackRange && awareness.HasClearLine(Chest, player, 0.2f)) {
+                if (dist <= attackRange && awareness.HasClearLine(attackOrigin, player, 0.2f)) {
                     pathfinding.MoveTo(Vector2.zero);
                     Face(toPlayer.x);
                     PlayAnim(idleState);
-                    if (Time.time >= nextAttackTime) { attackRoutine = StartCoroutine(AttackRoutine()); }
+                    if (Time.time >= nextAttackTime && !knockback.GettingKnockedBack) { attackRoutine = StartCoroutine(AttackRoutine(chargingSlash && dist > meleeRange)); }
                     break;
                 }
                 pathfinding.MoveToward(player.position);
@@ -120,35 +136,43 @@ public class GoblinSwordsmanAI : MonoBehaviour
 
     private Vector2 Chest => (Vector2)transform.position + chestOffset;
 
-    private IEnumerator AttackRoutine() {
-        // 1. TELEGRAPH — berhenti, kunci arah, ancang-ancang lalu angkat pedang tinggi.
-        state = State.Telegraph;
+    private IEnumerator AttackRoutine(bool useDash) {
         pathfinding.MoveTo(Vector2.zero);
-        Face(player.position.x - transform.position.x);
+        Vector2 toPlayer = (Vector2)player.position - body.position;
+        Face(toPlayer.x);
         bool lockedRight = facingRight;
 
-        PlayAnim(windUpState);
-        yield return WaitInterruptible(windUpDuration);
-        if (WasInterrupted()) { yield break; }
+        if (!useDash) {
+            state = State.Telegraph;
+            PlayAnim(windUpState);
+            yield return WaitInterruptible(windUpDuration);
+            if (WasInterrupted()) { yield break; }
 
-        PlayAnim(raisedState);
-        yield return WaitInterruptible(telegraphDuration);
-        if (WasInterrupted()) { yield break; }
+            PlayAnim(raisedState);
+            yield return WaitInterruptible(telegraphDuration);
+            if (WasInterrupted()) { yield break; }
+        }
 
-        // 2. ATTACK — satu tebasan ke arah terkunci; hitbox aktif sebentar, maksimal 1 damage.
         state = State.Attack;
         facingRight = lockedRight;
         spriteRenderer.flipX = !facingRight;
         PlayAnim(slashState);
-        SpawnSlashEffect();
-        yield return HitWindow();
+        if (useDash) {
+            SetRageAura(true);
+            yield return SpinWindow(toPlayer.normalized);
+            SetRageAura(false);
+        } else {
+            Vector2? meleeDirection = chargingSlash ? toPlayer.normalized : null;
+            SpawnSlashEffect(meleeDirection);
+            yield return HitWindow(meleeDirection);
+        }
 
         // 3. RECOVERY — diam, bisa dibalas.
         state = State.Recovery;
         PlayAnim(recoverState);
-        yield return new WaitForSeconds(recoveryDuration);
+        yield return new WaitForSeconds(useDash ? dashRecoveryDuration : recoveryDuration);
 
-        nextAttackTime = Time.time + attackCooldown;
+        nextAttackTime = Time.time + (useDash ? dashCooldown : attackCooldown);
         attackRoutine = null;
         state = State.Chase;
     }
@@ -169,6 +193,7 @@ public class GoblinSwordsmanAI : MonoBehaviour
     private bool WasInterrupted() {
         if (!interrupted) { return false; }
         interrupted = false;
+        SetRageAura(false);
         if (health.IsDead) { EnterDead(); return true; }
         attackRoutine = StartCoroutine(StaggerRoutine());
         return true;
@@ -183,40 +208,80 @@ public class GoblinSwordsmanAI : MonoBehaviour
         state = State.Chase;
     }
 
-    private IEnumerator HitWindow() {
+    private IEnumerator HitWindow(Vector2? direction) {
         if (attackHitbox == null) { yield return new WaitForSeconds(activeAttackDuration); yield break; }
 
-        attackPivot.localScale = new Vector3(facingRight ? 1f : -1f, 1f, 1f);
+        Vector3 previousPosition = attackPivot.localPosition;
+        Quaternion previousRotation = attackPivot.localRotation;
+        attackPivot.localScale = new Vector3(facingRight || direction.HasValue ? 1f : -1f, 1f, 1f);
+        if (direction.HasValue) {
+            Quaternion aim = AimAt(direction.Value);
+            attackPivot.localRotation = aim;
+            attackPivot.localPosition = (Vector3)chestOffset - aim * (Vector3)chestOffset;
+        }
         attackHitbox.enabled = true;
         Physics2D.SyncTransforms();
-        bool hit = false;
-        float t = 0f;
-        while (t < activeAttackDuration && !hit) {
-            if (health.IsDead) { break; }
-            int n = attackHitbox.Overlap(hitFilter, overlapResults);
-            for (int i = 0; i < n && !hit; i++) {
-                PlayerHealth ph = overlapResults[i].GetComponentInParent<PlayerHealth>();
-                if (ph != null) {
-                    ph.TakeHit(transform);
-                    hit = true;
-                }
-            }
-            t += Time.fixedDeltaTime;
+        float elapsed = 0f;
+        while (elapsed < activeAttackDuration && !health.IsDead) {
+            int count = attackHitbox.Overlap(hitFilter, overlapResults);
+            if ((!direction.HasValue || awareness.HasClearLine(body.position, player, 0.1f)) &&
+                TryHitPlayer(count)) { break; }
+            elapsed += Time.fixedDeltaTime;
             yield return new WaitForFixedUpdate();
         }
         attackHitbox.enabled = false;
-        // Sisa jendela tetap ditunggu supaya ritme animasi sama walau tebasan kena lebih awal.
-        if (t < activeAttackDuration) { yield return new WaitForSeconds(activeAttackDuration - t); }
+        attackPivot.localPosition = previousPosition;
+        attackPivot.localRotation = previousRotation;
+        if (elapsed < activeAttackDuration) { yield return new WaitForSeconds(activeAttackDuration - elapsed); }
     }
 
-    private void SpawnSlashEffect() {
+    private IEnumerator SpinWindow(Vector2 direction) {
+        bool hit = false;
+        float elapsed = 0f;
+        while (true) {
+            if (health.IsDead || knockback.GettingKnockedBack ||
+                PlayerHealth.Instance == null || PlayerHealth.Instance.IsDead) { yield break; }
+            if (!hit) {
+                Vector2 center = body.position + spinCenter;
+                if (awareness.HasClearLine(body.position, player, 0.1f)) {
+                    int count = Physics2D.OverlapCircle(center, spinRadius, hitFilter, overlapResults);
+                    hit = TryHitPlayer(count);
+                }
+            }
+            float stepTime = Mathf.Min(Time.fixedDeltaTime, activeAttackDuration - elapsed);
+            if (stepTime <= 0.0001f || direction == Vector2.zero ||
+                !pathfinding.TryStep(direction, chargeSpeed * stepTime)) { yield break; }
+            elapsed += stepTime;
+            yield return new WaitForFixedUpdate();
+        }
+    }
+
+    private bool TryHitPlayer(int count) {
+        for (int i = 0; i < count; i++) {
+            PlayerHealth target = overlapResults[i].GetComponentInParent<PlayerHealth>();
+            if (target == null) { continue; }
+            target.TakeHit(transform);
+            return true;
+        }
+        return false;
+    }
+
+    private static Quaternion AimAt(Vector2 direction) =>
+        Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+
+    private void SpawnSlashEffect(Vector2? direction) {
         if (slashEffectPrefab == null) { return; }
         Vector2 offset = new Vector2(facingRight ? slashEffectOffset.x : -slashEffectOffset.x, slashEffectOffset.y);
-        Quaternion rot = slashEffectFlipVertical ? Quaternion.Euler(-180f, 0f, 0f) : Quaternion.identity;
-        GameObject fx = Instantiate(slashEffectPrefab, (Vector2)transform.position + offset, rot);
-        if (fx.TryGetComponent(out SpriteRenderer sr)) {
-            sr.flipX = !facingRight;
-            sr.color = slashEffectTint;
+        Quaternion rotation = slashEffectFlipVertical ? Quaternion.Euler(-180f, 0f, 0f) : Quaternion.identity;
+        if (direction.HasValue) {
+            Quaternion aim = AimAt(direction.Value);
+            offset = chestOffset + (Vector2)(aim * (Vector3)(slashEffectOffset - chestOffset));
+            rotation = aim * rotation;
+        }
+        GameObject effect = Instantiate(slashEffectPrefab, (Vector2)transform.position + offset, rotation);
+        if (effect.TryGetComponent(out SpriteRenderer renderer)) {
+            renderer.flipX = !direction.HasValue && !facingRight;
+            renderer.color = slashEffectTint;
         }
     }
 
@@ -227,11 +292,16 @@ public class GoblinSwordsmanAI : MonoBehaviour
         state = State.Dead;
         StopAllCoroutines();
         attackRoutine = null;
+        SetRageAura(false);
         if (attackHitbox != null) { attackHitbox.enabled = false; }
         pathfinding.MoveTo(Vector2.zero);
         pathfinding.enabled = false;
         // Pose terhuyung sampai EnemyHealth memainkan animasi mati (deathAnimState).
         PlayAnim(recoverState);
+    }
+
+    private void SetRageAura(bool visible) {
+        if (rageAura != null) { rageAura.enabled = visible; }
     }
 
     private void Face(float dx) {
