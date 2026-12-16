@@ -17,7 +17,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
         ("Arka", new[] { "Perempuan?", "Laras?!", "Di mana dia sekarang?" }),
         ("Grakthar", new[] { "Hmph.", "Kau pikir aku harus menjawab pertanyaanmu?" }),
         ("Arka", new[] { "Apa yang kau lakukan padanya?", "Jawab aku!" }),
-        ("Grakthar", new[] { "Hahaha!", "Coba kalahkan aku, manusia kecil!", "Baru akan kuberitahu." })
+        ("Grakthar", new[] { "Hahaha!", "Coba kalahkan aku dulu, manusia kecil!" })
     };
 
     private readonly InputAction advance = new("Advance", InputActionType.Button, "<Keyboard>/e");
@@ -31,6 +31,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     private bool previousPortraitVisibility;
     private float previousTimeScale;
 
+    public Font DialogueFont => speaker.font;
     public bool CombatStaged { get; private set; }
 
     private void Awake() {
@@ -42,14 +43,16 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     }
 
     // The Orc AI calls this only while Arka is inside the arena.
-    public bool WaitForIntroduction(Vector3 bossCenter) {
+    public bool WaitForIntroduction() {
+        if (completed && !CombatStaged) {
+            CombatStaged = true;
+            if (presentation) presentation.Show();
+        }
         if (completed || !isActiveAndEnabled || !dialogue) return false;
         if (playing || GameplayState.InputLocked) return true;
-        Camera camera = Camera.main;
-        if (!camera) return true;
-        Vector3 point = camera.WorldToViewportPoint(bossCenter);
-        if (point.z > 0 && point.x > 0 && point.x < 1 && point.y > 0 && point.y < 1)
-            StartCoroutine(Conversation());
+        if (CheckpointRun.Current)
+            CheckpointRun.Current.Reach(4, arenaGate.transform.position + Vector3.left * 1.8f);
+        StartCoroutine(Conversation());
         return true;
     }
 
@@ -69,7 +72,22 @@ public sealed partial class GraktharDialogue : MonoBehaviour
 
     private IEnumerator Conversation() {
         BeginDialogue();
-        if (arenaGate) arenaGate.SetEncounterOpen(true);
+        CombatStaged = true;
+        backdrop.gameObject.SetActive(false);
+        illustration.gameObject.SetActive(false);
+        follow = FindAnyObjectByType<ScreenPixelCameraFollow>();
+        if (follow) {
+            follow.RevealTarget = transform;
+            yield return Pan(0, 1);
+        }
+        yield return new WaitForSecondsRealtime(.65f);
+        yield return Fade(0, 1, .25f);
+        ShowIllustration(0);
+        if (follow) {
+            follow.RevealTarget = null;
+            follow.RevealWeight = 0;
+        }
+        yield return Fade(1, 0, .3f);
         dialogue.Open();
 
         for (int shotIndex = 0; shotIndex < Shots.Length; shotIndex++) {
@@ -87,12 +105,15 @@ public sealed partial class GraktharDialogue : MonoBehaviour
 
         backdrop.gameObject.SetActive(false);
         illustration.gameObject.SetActive(false);
-        CombatStaged = true;
         if (arenaGate) arenaGate.SetEncounterOpen(false);
         if (presentation) presentation.Show();
         yield return Fade(1f, 0f, .48f);
 
         completed = true;
+        if (CheckpointRun.Current) {
+            CheckpointRun.Current.Data.intro = true;
+            CheckpointRun.Current.Changed();
+        }
         Release();
     }
 
@@ -189,7 +210,13 @@ public sealed partial class GraktharDialogue : MonoBehaviour
         if (!playing) return;
         if (dialogue) dialogue.GetComponent<UIFade>().SetVisibleImmediate(false);
         Release();
-        if (!completed) CombatStaged = false;
+        if (!completed) {
+            CombatStaged = false;
+            if (follow && follow.RevealTarget == transform) {
+                follow.RevealTarget = null;
+                follow.RevealWeight = 0;
+            }
+        }
     }
 
     private void OnDestroy() {

@@ -8,6 +8,8 @@ public sealed class ScreenPixelCameraFollow : CinemachineExtension
     public Transform RevealTarget { get; set; }
     public float RevealWeight { get; set; }
 
+    public float WakeZoom { get; set; }
+
     private float impactStart;
     private float impactDuration;
     private float impactAmplitude;
@@ -35,6 +37,11 @@ public sealed class ScreenPixelCameraFollow : CinemachineExtension
             state.PositionCorrection += offset * RevealWeight;
         }
 
+        if (WakeZoom > 0) {
+            var lens = state.Lens;
+            lens.OrthographicSize *= Mathf.Lerp(1f, .56f, WakeZoom);
+            state.Lens = lens;
+        }
         float unit = 2f * state.Lens.OrthographicSize / output.pixelHeight;
         float elapsed = Time.time - impactStart;
         if (impactDuration > 0f && elapsed < impactDuration) {

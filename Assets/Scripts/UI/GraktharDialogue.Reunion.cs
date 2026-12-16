@@ -21,7 +21,55 @@ public sealed partial class GraktharDialogue
     private bool revealing;
     private bool reunionAvailable;
     public bool LarasRescued { get; private set; }
-    public string Objective => LarasRescued ? "Temukan Bima" : "Temukan Laras";
+    private FinishGate eastGate;
+    private KiLintangNPC kiLintang;
+    private bool enteredArena;
+    private bool bossDefeated;
+
+    private void Start() {
+        eastGate = FindAnyObjectByType<FinishGate>();
+        kiLintang = FindAnyObjectByType<KiLintangNPC>();
+        if (eastGate && arenaGate) eastGate.Configure(this, arenaGate.Bars);
+        if (CrystalCounterUI.Instance) CrystalCounterUI.Instance.ShowObjective(this, speaker.font);
+    }
+
+    public string Objective {
+        get {
+            if (eastGate && eastGate.Reached) return "Temukan Bima";
+            if (LarasRescued) return "Cari jalan menuju lantai berikutnya";
+            if (bossDefeated) return "Selamatkan Laras";
+            if (enteredArena || CombatStaged) return "Kalahkan Grakthar";
+            if (PlayerController.Instance && PlayerController.Instance.BossKeyIcon) return "Buka gerbang timur";
+            if (kiLintang && kiLintang.HasMetPlayer) return "Cari kunci gerbang timur";
+            return "Jelajahi tempat misterius ini dan temukan teman-temanmu.";
+        }
+    }
+
+    public bool TryWarnAtExit() {
+        if (!reunionAvailable || playing || LarasRescued || GameplayState.InputLocked) return false;
+        StartCoroutine(ExitWarning());
+        return true;
+    }
+
+    private void BeginWorldDialogue() {
+        BeginDialogue();
+        backdrop.gameObject.SetActive(false);
+        illustration.gameObject.SetActive(false);
+        dialogue.Open();
+    }
+
+    private IEnumerator EndWorldDialogue() {
+        dialogue.Close();
+        while (dialogue.GetComponent<UIFade>().Animating) yield return null;
+        Release();
+    }
+
+    private IEnumerator ExitWarning() {
+        BeginWorldDialogue();
+        speaker.text = "Arka";
+        yield return ReadPage("Aku harus menemukan Laras sebelum meninggalkan tempat ini.");
+        yield return EndWorldDialogue();
+    }
     public event System.Action OnLarasRescued;
 
     private static readonly (int shot, string name, string line)[] Reunion = {
@@ -54,6 +102,7 @@ public sealed partial class GraktharDialogue
     }
 
     public void RevealPrison() {
+        bossDefeated = true;
         if (reunionGate && !revealing && !reunionAvailable)
             StartCoroutine(Reveal());
     }
@@ -66,6 +115,14 @@ public sealed partial class GraktharDialogue
             follow.RevealTarget = reunionGate.transform;
             yield return Pan(0, 1);
         }
+        BeginWorldDialogue();
+        speaker.text = "Laras";
+        yield return ReadPage("Arka...?! Apa itu kamu?!");
+        speaker.text = "Arka";
+        yield return ReadPage("Suara itu... Laras!");
+        yield return ReadPage("Sepertinya berasal dari balik gerbang itu.");
+        yield return EndWorldDialogue();
+        GameplayState.IsInDialog = true;
         var gate = reunionGate.GetComponent<SpriteRenderer>();
         var frames = Resources.LoadAll<Sprite>("LarasGate");
         System.Array.Sort(frames, (a, b) => string.CompareOrdinal(a.name, b.name));
@@ -81,7 +138,7 @@ public sealed partial class GraktharDialogue
     }
 
     private IEnumerator Pan(float from, float to) {
-        for (float t = 0; t < panSeconds; t += Time.deltaTime) {
+        for (float t = 0; t < panSeconds; t += Time.unscaledDeltaTime) {
             follow.RevealWeight = Mathf.SmoothStep(from, to, t / panSeconds);
             yield return null;
         }
@@ -100,6 +157,7 @@ public sealed partial class GraktharDialogue
     }
 
     private void Update() {
+        if (eastGate && eastGate.InsideArena) enteredArena = true;
         if (!reunionAvailable || LarasRescued || playing || !reunionGate) return;
         var player = PlayerController.Instance;
         bool near = false;
@@ -185,7 +243,37 @@ public sealed partial class GraktharDialogue
         backdrop.gameObject.SetActive(false);
         yield return Fade(1, 0, .5f);
         LarasRescued = true;
+        if (CheckpointRun.Current) {
+            CheckpointRun.Current.Data.rescued = true;
+            CheckpointRun.Current.Reach(5, PlayerController.Instance.transform.position);
+        }
+        if (eastGate && arenaGate) {
+            revealing = true;
+            if (follow) {
+                follow.RevealTarget = eastGate.transform;
+                yield return Pan(0, 1);
+            }
+            yield return new WaitForSecondsRealtime(.3f);
+            yield return eastGate.OpenAfterReunion(arenaGate.LiftSeconds, arenaGate.LiftHeight);
+            yield return new WaitForSecondsRealtime(.7f);
+            if (follow) yield return Pan(1, 0);
+            StopReveal();
+        }
         Release();
         OnLarasRescued?.Invoke();
+    }
+
+    public void RestoreStory(CheckpointRun.Save data) {
+        completed = data.intro;
+        enteredArena = data.checkpoint >= 4;
+        LarasRescued = data.rescued;
+        bossDefeated = reunionAvailable = data.defeated;
+        if (bossDefeated) {
+            var frames = Resources.LoadAll<Sprite>("LarasGate");
+            System.Array.Sort(frames, (a,b) => string.CompareOrdinal(a.name,b.name));
+            if (frames.Length > 0) reunionGate.GetComponent<SpriteRenderer>().sprite = frames[frames.Length-1];
+            follow = FindAnyObjectByType<ScreenPixelCameraFollow>();
+        }
+        if (LarasRescued) eastGate.RestoreOpen(data.stairs);
     }
 }

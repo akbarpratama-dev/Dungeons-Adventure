@@ -52,8 +52,30 @@ public class TreasureChest : MonoBehaviour
             PickupBurst b = Instantiate(openBurst, transform.position + (Vector3)rewardOffset, Quaternion.identity);
             b.Play(burstColor);
         }
+        string id = CheckpointRun.Id(this);
+        var run = CheckpointRun.Current;
+        if (run) {
+            run.Data.opened.Add(id);
+            run.Changed();
+        }
         for (int i = 0; i < rewardCount; i++) {
-            if (rewardPrefab != null) { Instantiate(rewardPrefab, transform.position + (Vector3)rewardOffset, Quaternion.identity); }
+            if (!rewardPrefab) continue;
+            var item = Instantiate(rewardPrefab, transform.position + (Vector3)rewardOffset, Quaternion.identity);
+            if (run && item.CrystalAmount > 0) {
+                item.Source = id + "/" + i;
+                run.Data.pending.Add(item.Source);
+            }
+        }
+    }
+
+    public void RestoreOpen() {
+        opened = true;
+        if (openSprite) chestRenderer.sprite = openSprite;
+        if (lockedGlow) lockedGlow.intensity = .3f;
+        for (int i=0; i<rewardCount; i++) {
+            string source = CheckpointRun.Id(this) + "/" + i;
+            if (CheckpointRun.Current.Data.pending.Contains(source))
+                Instantiate(rewardPrefab, transform.position + (Vector3)rewardOffset, Quaternion.identity).Source = source;
         }
     }
 }

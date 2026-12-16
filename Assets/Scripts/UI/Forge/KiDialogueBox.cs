@@ -59,14 +59,15 @@ public class KiDialogueBox : MonoBehaviour
     }
 
     public void Say(string line, bool withChoices = false) {
-        ((RectTransform)transform).sizeDelta = panelSize;
+        var panel = (RectTransform)transform;
+        panel.sizeDelta = panelSize;
         ((RectTransform)choicesFade.transform).sizeDelta = optionsSize;
         var rect = (RectTransform)body.transform;
         // Narasi tanpa nama pembicara memakai ruang baris nama untuk teksnya.
         float top = cinematicSpeaker ? 60f : 32f;
         rect.anchoredPosition = cinematicLayout ? new Vector2(28f, -top) : bodyPosition;
         rect.sizeDelta = cinematicLayout
-            ? new Vector2(panelSize.x - 56f, panelSize.y - top - 19f)
+            ? new Vector2(panelSize.x - 56f, panel.sizeDelta.y - top - 19f)
             : choiceTextSize + (withChoices ? Vector2.zero : Vector2.right * ((RectTransform)choicesFade.transform).rect.width);
         body.Play(line);
     }

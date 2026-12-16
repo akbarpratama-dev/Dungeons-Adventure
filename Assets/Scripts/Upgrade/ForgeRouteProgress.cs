@@ -67,4 +67,25 @@ public sealed class ForgeRouteProgress : MonoBehaviour
         if (currentLevel == 1 && MainRemaining > 0) mainSpent++;
         else northSpent = true;
     }
+
+    public int[] Capture() {
+        var values = new System.Collections.Generic.List<int> { mainSpent, northSpent ? 1 : 0 };
+        foreach (var route in new[] { upper, lower, north }) {
+            values.Add(route.remaining);
+            values.Add(route.droppedNyr);
+            values.Add(route.granted ? 1 : 0);
+        }
+        return values.ToArray();
+    }
+
+    public void Restore(int[] values) {
+        mainSpent = values[0];
+        northSpent = values[1] != 0;
+        int index = 2;
+        foreach (var route in new[] { upper, lower, north }) {
+            route.remaining = values[index++];
+            route.droppedNyr = values[index++];
+            route.granted = values[index++] != 0;
+        }
+    }
 }

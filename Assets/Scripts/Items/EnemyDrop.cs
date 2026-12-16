@@ -18,6 +18,14 @@ public class EnemyDrop : MonoBehaviour
         PickupItem prefab = crystal ? crystalPrefab : heartPrefab;
         LastCrystalAmount = prefab ? prefab.CrystalAmount : 0;
         if (prefab == null) { return; }
-        Instantiate(prefab, transform.position, Quaternion.identity);
+        var item = Instantiate(prefab, transform.position, Quaternion.identity);
+        if (LastCrystalAmount > 0 && CheckpointRun.Current) {
+            item.Source = GetComponent<EnemyHealth>().SpawnId;
+            CheckpointRun.Current.Data.pending.Add(item.Source);
+        }
+    }
+
+    public void RestoreCrystal(string id) {
+        Instantiate(crystalPrefab, transform.position, Quaternion.identity).Source = id;
     }
 }

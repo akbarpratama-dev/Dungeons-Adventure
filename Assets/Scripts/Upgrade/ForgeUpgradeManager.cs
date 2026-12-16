@@ -127,4 +127,10 @@ public class ForgeUpgradeManager : MonoBehaviour
                 break;
         }
     }
+
+    public void RestoreUpgrade(string id) {
+        var item = Get(id);
+        if (!item || LevelOf(id) >= item.MaxLevel) return;
+        ApplyStat(item, ++levels[id]);
+    }
 }

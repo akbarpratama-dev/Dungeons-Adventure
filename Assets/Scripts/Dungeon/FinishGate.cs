@@ -1,9 +1,8 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
-// Gerbang finis (ungu terang di layout). Tertutup tirai cahaya selama arena boss masih punya
-// musuh hidup. Setelah bersih, tirai berdenyut terang dan bisa dilewati; menyentuhnya memicu
-// `onFinish` (layar Victory / To Be Continued dibuat di M9).
+// The physical gate is east of the boss. Its separate finish trigger is at the stairs.
 public class FinishGate : MonoBehaviour
 {
     [SerializeField] private DungeonRoom requiredClearRoom;
@@ -11,31 +10,65 @@ public class FinishGate : MonoBehaviour
     [SerializeField] private Collider2D blocker;
     [SerializeField] private Collider2D finishTrigger;
     [SerializeField] private UnityEngine.Rendering.Universal.Light2D glow;
-    [SerializeField] private float lockedAlpha = 0.55f;
-    [SerializeField] private float openPulseSpeed = 3f;
+    [SerializeField, Min(.1f)] private float approachDistance = 2f;
     [SerializeField] private UnityEvent onFinish = new UnityEvent();
 
-    private bool reached;
+    private GraktharDialogue story;
+    private SpriteRenderer bars;
+    private bool warned;
+    public bool Reached { get; private set; }
+    public bool Unlocked { get; private set; }
+    public bool InsideArena => requiredClearRoom && requiredClearRoom.PlayerInside;
 
-    public bool Unlocked => requiredClearRoom == null || !requiredClearRoom.HasLivingEnemies();
+    public void Configure(GraktharDialogue dialogue, SpriteRenderer entranceBars) {
+        story = dialogue;
+        if (veil) veil.enabled = false;
+        if (glow) glow.enabled = false;
+        blocker.enabled = true;
+        finishTrigger.enabled = false;
+        bars = Instantiate(entranceBars, transform, false);
+        bars.name = "East bars";
+        bars.color = Color.white;
+    }
 
     private void Update() {
-        bool open = Unlocked;
-        if (blocker != null) { blocker.enabled = !open; }
-        float pulse = (Mathf.Sin(Time.time * openPulseSpeed) + 1f) * 0.5f;
-        if (veil != null) {
-            Color c = veil.color;
-            c.a = open ? Mathf.Lerp(0.55f, 0.95f, pulse) : lockedAlpha;
-            veil.color = c;
+        if (!story || Unlocked || !PlayerController.Instance) return;
+        Vector2 p = PlayerController.Instance.transform.position;
+        float distance = Vector2.Distance(p, blocker.ClosestPoint(p));
+        if (distance > approachDistance + 1f) warned = false;
+        if (!warned && distance <= approachDistance && !GameplayState.InputLocked &&
+            !story.LarasRescued && !requiredClearRoom.HasLivingEnemies()) {
+            warned = story.TryWarnAtExit();
         }
-        if (glow != null) { glow.intensity = open ? Mathf.Lerp(1.2f, 2.2f, pulse) : 0.5f; }
+    }
+
+    public IEnumerator OpenAfterReunion(float seconds, float lift) {
+        if (Unlocked || !story || !story.LarasRescued) yield break;
+        Vector3 start = bars.transform.localPosition;
+        for (float t = 0; t < seconds; t += Time.unscaledDeltaTime) {
+            float amount = Mathf.SmoothStep(0, 1, t / seconds);
+            bars.transform.localPosition = start + Vector3.up * (lift * amount);
+            bars.color = new Color(1, 1, 1, 1 - amount);
+            yield return null;
+        }
+        RestoreOpen(false);
+    }
+
+    public void RestoreOpen(bool reached) {
+        Reached = reached;
+        bars.enabled = false;
+        blocker.enabled = false;
+        finishTrigger.enabled = true;
+        Unlocked = true;
     }
 
     private void OnTriggerEnter2D(Collider2D other) {
-        if (reached || !Unlocked) { return; }
-        if (other.GetComponentInParent<PlayerController>() == null) { return; }
-        reached = true;
-        Debug.Log("Gerbang finis dicapai. (Layar akhir menyusul di M9.)");
+        if (Reached || !Unlocked || !other.GetComponentInParent<PlayerController>()) return;
+        Reached = true;
+        if (CheckpointRun.Current) {
+            CheckpointRun.Current.Data.stairs = true;
+            CheckpointRun.Current.Changed();
+        }
         onFinish.Invoke();
     }
 }

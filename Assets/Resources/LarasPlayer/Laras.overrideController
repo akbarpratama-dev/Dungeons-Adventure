@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Laras
+  m_Controller: {fileID: 9100000, guid: 8a6c0504742f04f98a983b2b3373a625, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 926532844c4b348c1b81a0666230ce3b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 422e92f2be5484ee8ba4448c51d1e15c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a26a64f6231db4392ab0a96570e80bbc, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: be41b163402cf49bb8110f6c8f2eca86, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 18b713907ed044b9aa7dacaba1579d26, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: b76504ec3d0f047bc924c38efb377dbd, type: 2}
