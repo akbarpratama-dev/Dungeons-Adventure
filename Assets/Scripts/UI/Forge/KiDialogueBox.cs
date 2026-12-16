@@ -22,6 +22,9 @@ public class KiDialogueBox : MonoBehaviour
     [SerializeField] private Color labelSelectedColor = new Color32(26, 18, 16, 255);
 
     private Vector2 choiceTextSize;
+    private Vector2 bodyPosition;
+    private bool cinematicLayout;
+    private bool cinematicSpeaker = true;
     private Vector2 panelSize;
     private Vector2 optionsSize;
     private Action<int> onPick;
@@ -34,7 +37,9 @@ public class KiDialogueBox : MonoBehaviour
     private void Awake() {
         panelSize = ((RectTransform)transform).sizeDelta;
         optionsSize = ((RectTransform)choicesFade.transform).sizeDelta;
-        choiceTextSize = ((RectTransform)body.transform).sizeDelta;
+        var bodyRect = (RectTransform)body.transform;
+        choiceTextSize = bodyRect.sizeDelta;
+        bodyPosition = bodyRect.anchoredPosition;
         for (int i = 0; i < choiceButtons.Length; i++) {
             int index = i;
             choiceButtons[i].onClick.AddListener(() => Pick(index));
@@ -57,8 +62,20 @@ public class KiDialogueBox : MonoBehaviour
         ((RectTransform)transform).sizeDelta = panelSize;
         ((RectTransform)choicesFade.transform).sizeDelta = optionsSize;
         var rect = (RectTransform)body.transform;
-        rect.sizeDelta = choiceTextSize + (withChoices ? Vector2.zero : Vector2.right * ((RectTransform)choicesFade.transform).rect.width);
+        // Narasi tanpa nama pembicara memakai ruang baris nama untuk teksnya.
+        float top = cinematicSpeaker ? 60f : 32f;
+        rect.anchoredPosition = cinematicLayout ? new Vector2(28f, -top) : bodyPosition;
+        rect.sizeDelta = cinematicLayout
+            ? new Vector2(panelSize.x - 56f, panelSize.y - top - 19f)
+            : choiceTextSize + (withChoices ? Vector2.zero : Vector2.right * ((RectTransform)choicesFade.transform).rect.width);
         body.Play(line);
+    }
+
+    public void SetCinematicLayout(bool enabled, bool withSpeaker = true) {
+        cinematicLayout = enabled;
+        cinematicSpeaker = withSpeaker;
+        if (!enabled && !gameObject.activeInHierarchy)
+            ((RectTransform)body.transform).anchoredPosition = bodyPosition;
     }
 
     public void CompleteLine() => body.Complete();

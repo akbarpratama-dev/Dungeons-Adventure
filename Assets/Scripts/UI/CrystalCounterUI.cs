@@ -12,6 +12,7 @@ public class CrystalCounterUI : MonoBehaviour
 
     [SerializeField] private RectTransform digitContainer;
     [SerializeField] private RectTransform icon;
+    [SerializeField] private Sprite bossKeyGlow;
     [SerializeField] private Sprite[] digitSprites = new Sprite[10];
     [SerializeField] private float digitSpacing = -1f;
 
@@ -41,6 +42,7 @@ public class CrystalCounterUI : MonoBehaviour
     private int lastValue = -1;
     private bool highlighted;
     private float popTimer;
+    private Image bossKeyImage;
 
     private void Awake() {
         Instance = this;
@@ -87,6 +89,7 @@ public class CrystalCounterUI : MonoBehaviour
     }
 
     private void Update() {
+        UpdateBossKey();
         UpdateFlyers();
         float scale = 1f;
         if (highlighted) {
@@ -98,6 +101,39 @@ public class CrystalCounterUI : MonoBehaviour
             scale = Mathf.Max(scale, Mathf.Lerp(1f, gainPopScale, popTimer / gainPopDuration));
         }
         icon.localScale = new Vector3(scale, scale, 1f);
+    }
+
+    private void UpdateBossKey() {
+        var player = PlayerController.Instance;
+        Sprite key = player ? player.BossKeyIcon : null;
+        if (!bossKeyImage && key) {
+            const float size = 22f;
+            const float gap = 8f;
+            var row = new GameObject("Boss Key", typeof(RectTransform));
+            var rect = (RectTransform)row.transform;
+            rect.SetParent(icon.parent, false);
+            rect.anchorMin = icon.anchorMin;
+            rect.anchorMax = icon.anchorMax;
+            rect.sizeDelta = Vector2.one * size;
+            rect.anchoredPosition = icon.anchoredPosition + icon.rect.center
+                + Vector2.down * (icon.rect.height * .5f + gap + size * .5f);
+
+            if (bossKeyGlow)
+                CreateKeyImage(rect, "Glow", bossKeyGlow, 34f, new Color(1f, .68f, .25f, .28f));
+            bossKeyImage = CreateKeyImage(rect, "Icon", key, size, Color.white);
+        }
+        if (bossKeyImage) bossKeyImage.transform.parent.gameObject.SetActive(key != null);
+    }
+
+    private static Image CreateKeyImage(RectTransform parent, string name, Sprite sprite, float size, Color color) {
+        var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        image.rectTransform.SetParent(parent, false);
+        image.rectTransform.sizeDelta = Vector2.one * size;
+        image.sprite = sprite;
+        image.color = color;
+        image.preserveAspect = true;
+        image.raycastTarget = false;
+        return image;
     }
 
     private void UpdateFlyers() {

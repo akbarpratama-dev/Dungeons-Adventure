@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -16,8 +15,25 @@ public class DamageSource : MonoBehaviour
         damageMultiplier = Mathf.Max(0f, multiplier);
     }
 
-    private void OnTriggerEnter2D(Collider2D other) {
-        EnemyHealth enemyHealth = other.gameObject.GetComponent<EnemyHealth>();
-        enemyHealth?.TakeDamage(damageAmount * damageMultiplier);
+    private readonly HashSet<EnemyHealth> hitThisSwing = new();
+    private readonly List<Collider2D> overlaps = new();
+
+    public void BeginSwing() {
+        hitThisSwing.Clear();
+        // A consecutive swing can start while the previous contact is still active.
+        Physics2D.SyncTransforms();
+        var filter = new ContactFilter2D { useTriggers = true };
+        filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+        GetComponent<Collider2D>().Overlap(filter, overlaps);
+        foreach (var other in overlaps) TryHit(other);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other) => TryHit(other);
+
+    private void TryHit(Collider2D other) {
+        if (GameplayState.InputLocked) return;
+        var enemy = other.GetComponentInParent<EnemyHealth>();
+        if (enemy && !enemy.IsDead && !enemy.CinematicInvulnerable && hitThisSwing.Add(enemy))
+            enemy.TakeDamage(damageAmount * damageMultiplier);
     }
 }

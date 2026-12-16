@@ -21,7 +21,7 @@ MonoBehaviour:
   - 5
   - 6
   - 7
-  costs: 0f00000014000000i
+  costs: 0f00000017000000i
   statLabel: Max Heart
   valueFormat: '{0}'
   showAsPercent: 0

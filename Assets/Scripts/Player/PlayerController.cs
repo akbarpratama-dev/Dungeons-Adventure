@@ -25,15 +25,29 @@ public class PlayerController : MonoBehaviour
     private float startingMoveSpeed;
 
     private bool facingLeft = false;
+    private PlayerCrimsonSlash crimson;
+    public bool Dashing => isDashing;
+    private bool Casting => crimson && crimson.Casting;
     private bool isDashing = false;
 
     private void Awake() {
         Instance = this;
+        crimson = GetComponentInChildren<PlayerCrimsonSlash>(true);
         playerControls = new PlayerControls();
         rb = GetComponent<Rigidbody2D>();
         myAnimator = GetComponent<Animator>();
         mySpriteRender = GetComponent<SpriteRenderer>();
         knockback = GetComponent<Knockback>();
+    }
+
+    public Sprite BossKeyIcon { get; private set; }
+
+    public bool TryCollectBossKey(Sprite icon) {
+        if (!icon || BossKeyIcon || GameplayState.InputLocked) return false;
+        var health = GetComponent<PlayerHealth>();
+        if (health && health.IsDead) return false;
+        BossKeyIcon = icon;
+        return true;
     }
 
     private void Start() {
@@ -52,11 +66,11 @@ public class PlayerController : MonoBehaviour
 
     private void Update() {
         PlayerInput();
-        if (!GameplayState.InputLocked) { AdjustPlayerFacingDirection(); }
+        if (!GameplayState.InputLocked && !Casting) { AdjustPlayerFacingDirection(); }
     }
 
     private void FixedUpdate() {
-        if (GameplayState.InputLocked) {
+        if (GameplayState.InputLocked || Casting) {
             if (!knockback.GettingKnockedBack) { rb.linearVelocity = Vector2.zero; }
             return;
         }
@@ -64,7 +78,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private void PlayerInput() {
-        if (GameplayState.InputLocked) {
+        if (GameplayState.InputLocked || Casting) {
             movement = Vector2.zero;
             myAnimator.SetFloat("MoveX", 0f);
             myAnimator.SetFloat("MoveY", 0f);
@@ -85,17 +99,17 @@ public class PlayerController : MonoBehaviour
         Vector3 mousePos = Mouse.current != null ? (Vector3)Mouse.current.position.ReadValue() : Vector3.zero;
         Vector3 playerScreenPoint = Camera.main.WorldToScreenPoint(transform.position);
 
-        if (mousePos.x < playerScreenPoint.x) {
-            mySpriteRender.flipX = true;
-            facingLeft = true;
-        } else {
-            mySpriteRender.flipX = false;
-            facingLeft = false;
-        }
+        FaceLeft(mousePos.x < playerScreenPoint.x);
     }
+
+    public void FaceLeft(bool left) {
+        mySpriteRender.flipX = left;
+        facingLeft = left;
+    }
+
     // Dodge (GDD 6.5): butuh Daya, kebal sesaat di awal dodge.
     private void Dash() {
-        if (isDashing || GameplayState.InputLocked) { return; }
+        if (Casting || isDashing || GameplayState.InputLocked) { return; }
         PlayerStamina stamina = PlayerStamina.Instance;
         if (stamina != null && !stamina.TryUse(stamina.DodgeCost)) { return; }
 

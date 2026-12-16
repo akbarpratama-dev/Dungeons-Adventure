@@ -15,9 +15,12 @@ public class Knockback : MonoBehaviour
     }
 
     public void GetKnockedBack(Transform damageSource, float knockBackThrust) {
+        GetKnockedBack(transform.position - damageSource.position, knockBackThrust);
+    }
+
+    public void GetKnockedBack(Vector2 direction, float knockBackThrust) {
         GettingKnockedBack = true;
-        Vector2 difference = (transform.position - damageSource.position).normalized * knockBackThrust * rb.mass;
-        rb.AddForce(difference, ForceMode2D.Impulse); 
+        rb.AddForce(direction.normalized * knockBackThrust * rb.mass, ForceMode2D.Impulse);
         StartCoroutine(KnockRoutine());
     }
 

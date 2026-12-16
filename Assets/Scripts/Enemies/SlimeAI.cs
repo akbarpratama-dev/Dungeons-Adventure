@@ -16,7 +16,7 @@ public class SlimeAI : MonoBehaviour
     [SerializeField] private float attackRange = 4f;
 
     [Header("Dash Ram")]
-    [SerializeField] private float windUpTime = 0.42f;
+    [SerializeField] private float windUpTime = 0.30f;
     [SerializeField] private float dashDistance = 4.2f;
     [SerializeField] private float dashDuration = 0.28f;
     [SerializeField] private float recoveryTime = 1.2f;

@@ -11,6 +11,8 @@ public class MagicProjectile : MonoBehaviour
     [SerializeField] private float speed = 7.5f;
     [SerializeField] private float lifetime = 3f;
 
+    [SerializeField] private bool alignSpriteToVelocity;
+
     [Header("Glow")]
     [SerializeField] private SpriteRenderer halo;
     [SerializeField] private Light2D glowLight;
@@ -27,6 +29,7 @@ public class MagicProjectile : MonoBehaviour
     private Rigidbody2D rb;
     private float age;
     private bool done;
+    private bool holdsDarkness;
 
     public float Speed => speed;
     public float Lifetime => lifetime;
@@ -36,13 +39,28 @@ public class MagicProjectile : MonoBehaviour
     }
 
     // Dipanggil penembak tepat setelah Instantiate.
-    public void Launch(Vector2 direction, GameObject owner) {
+    public void Launch(Vector2 direction, GameObject owner, bool castsDarkness = false) {
         if (owner != null) {
             Collider2D mine = GetComponent<Collider2D>();
             foreach (Collider2D c in owner.GetComponentsInChildren<Collider2D>()) { Physics2D.IgnoreCollision(mine, c); }
         }
+        if (alignSpriteToVelocity) {
+            rb.rotation = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        }
         rb.linearVelocity = direction.normalized * speed;
         if (glowLight != null) { glowLight.color = glowColor; }
+        if (castsDarkness) {
+            holdsDarkness = true;
+            MageDarkness.Begin(projectile: true);
+            GetComponent<SpriteRenderer>().sortingOrder = MageDarkness.VeilOrder + 3;
+            if (halo != null) { halo.sortingOrder = MageDarkness.VeilOrder + 2; }
+        }
+    }
+
+    private void OnDisable() {
+        if (!holdsDarkness) { return; }
+        holdsDarkness = false;
+        MageDarkness.End(projectile: true);
     }
 
     private void Update() {

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Text))]
 public class TypewriterText : MonoBehaviour
 {
-    [SerializeField] private float charsPerSecond = 42f;
+    [SerializeField] private float charsPerSecond = 24f;
     [Tooltip("Jeda tambahan setelah tanda baca, supaya terasa seperti orang bicara.")]
     [SerializeField] private float commaPause = 0.08f;
     [SerializeField] private float sentencePause = 0.22f;
@@ -57,9 +57,9 @@ public class TypewriterText : MonoBehaviour
         while (typing && timer <= 0f) {
             shown++;
             char c = full[shown - 1];
-            timer += 1f / Mathf.Max(1f, charsPerSecond);
+            timer += 1f / Mathf.Max(1f, charsPerSecond * .75f);
             if (c == ',' || c == ';') { timer += commaPause; }
-            else if (c == '.' || c == '?' || c == '!' || c == '\n') {
+            else if (c == '.' || c == '?' || c == '!' || c == '…' || c == '\n') {
                 // titik di tengah "..." tidak dijeda tiga kali
                 bool more = shown < full.Length && full[shown] == '.';
                 if (!more) { timer += sentencePause; }

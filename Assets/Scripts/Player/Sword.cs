@@ -15,8 +15,11 @@ public class Sword : MonoBehaviour
     private ActiveWeapon activeWeapon;
 
     private GameObject slashAnim;
+    private PlayerCrimsonSlash crimson;
+    public bool Attacking => weaponCollider.gameObject.activeSelf;
 
     private void Awake() {
+        crimson = GetComponent<PlayerCrimsonSlash>();
         playerController = GetComponentInParent<PlayerController>();
         activeWeapon = GetComponentInParent<ActiveWeapon>();
         myAnimator = GetComponent<Animator>();
@@ -37,18 +40,20 @@ public class Sword : MonoBehaviour
     }
 
     private void Update() {
-        if (GameplayState.InputLocked) { return; }
+        if (GameplayState.InputLocked || (crimson && crimson.Casting)) { return; }
         MouseFollowWithOffset();
     }
 
     private void Attack() {
-        if (GameplayState.InputLocked) { return; }
+        if (GameplayState.InputLocked || (crimson && crimson.Casting)) { return; }
         // Tebasan butuh Daya (GDD 6.4). Tidak cukup = tidak menyerang.
         PlayerStamina stamina = PlayerStamina.Instance;
         if (stamina != null && !stamina.TryUse(stamina.AttackCost)) { return; }
 
         myAnimator.SetTrigger("Attack");
+        MouseFollowWithOffset();
         weaponCollider.gameObject.SetActive(true);
+        weaponCollider.GetComponent<DamageSource>().BeginSwing();
 
         slashAnim = Instantiate(slashAnimPrefab, slashAnimSpawnPoint.position, Quaternion.identity);
         slashAnim.transform.parent = this.transform.parent;
@@ -93,12 +98,12 @@ public class Sword : MonoBehaviour
         Vector3 mousePos = Mouse.current != null ? (Vector3)Mouse.current.position.ReadValue() : Vector3.zero;
         Vector3 playerScreenPoint = Camera.main.WorldToScreenPoint(playerController.transform.position);
 
-        if (mousePos.x < playerScreenPoint.x) {
-            activeWeapon.transform.rotation = Quaternion.Euler(0, -180, 0);
-            weaponCollider.transform.rotation = Quaternion.Euler(0, -180, 0);
-        } else {
-            activeWeapon.transform.rotation = Quaternion.Euler(0, 0, 0);
-            weaponCollider.transform.rotation = Quaternion.Euler(0, 0, 0);
-        }
+        FaceLeft(mousePos.x < playerScreenPoint.x);
+    }
+
+    public void FaceLeft(bool left) {
+        var rotation = Quaternion.Euler(0, left ? -180 : 0, 0);
+        activeWeapon.transform.rotation = rotation;
+        weaponCollider.rotation = rotation;
     }
 }

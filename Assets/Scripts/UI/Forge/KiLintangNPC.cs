@@ -28,8 +28,8 @@ public class KiLintangNPC : MonoBehaviour
 
     private bool talking;
     private bool metBefore;
+    private bool greetedAfterNorth;
     private bool cancelRequested;
-    private int lastGreetedUpgradeCount;
     private float bobTime;
     private float prevTimeScale = 1f;
 
@@ -80,32 +80,37 @@ public class KiLintangNPC : MonoBehaviour
         yield return null;  // tombol E yang membuka dialog tidak ikut melewati baris pertama
 
         cancelRequested = false;
-        string prompt = Intro[Intro.Length - 1];
-        if (!metBefore) {
-            for (int i = 0; i < Intro.Length - 1 && !cancelRequested; i++) {
-                yield return SayAndWait(Intro[i]);
+        forge.OnVisit();
+        string prompt;
+        if (!greetedAfterNorth && PlayerController.Instance.BossKeyIcon) {
+            foreach (var line in Reunion) {
+                if (cancelRequested) break;
+                if (!line.arka) yield return SayAndWait(line.text);
             }
+            prompt = ReunionOffer;
+        } else if (!metBefore) {
+            foreach (string line in Intro) {
+                if (cancelRequested) break;
+                yield return SayAndWait(line);
+            }
+            prompt = IntroOffer;
         } else {
-            int purchased = UpgradeCount();
-            prompt = IsCritical ? ReturnCritical : purchased > lastGreetedUpgradeCount ? ReturnUpgrade : ReturnDefault;
-            if (!IsCritical) { lastGreetedUpgradeCount = purchased; }
+            yield return SayAndWait("Hehe… aku masih di sini.");
+            prompt = "Ada yang bisa kubantu ?";
         }
 
+        string[] choices = { "Lihat peningkatan", "Lanjutkan perjalanan" };
         while (!cancelRequested) {
             int pick = -1;
-            yield return Choose(prompt, MainChoices, i => pick = i, () => metBefore = true);
-            if (cancelRequested) { break; }
+            yield return Choose(prompt, choices, i => pick = i, () => { metBefore = true; if (PlayerController.Instance.BossKeyIcon) greetedAfterNorth = true; });
+            if (cancelRequested) break;
             if (pick == 0) {
                 dialogue.Close();
                 yield return new WaitForSecondsRealtime(0.18f);
                 yield return forgeMenu.Run(forge);
                 dialogue.Open();
-            } else if (pick == 1) {
-                yield return AskAboutTopics();
             } else {
-                string farewell = IsCritical ? LeaveCritical : UpgradeCount() > 0 ? LeaveUpgraded : LeaveDefault;
-                yield return SayAndWait(farewell);
-                if (!cancelRequested) { yield return SayAndWait(LeaveSignature); }
+                yield return SayAndWait(Farewell);
                 break;
             }
             prompt = AskAgain;
@@ -115,30 +120,6 @@ public class KiLintangNPC : MonoBehaviour
         yield return new WaitForSecondsRealtime(unlockDelay);
         Unlock();
         talking = false;
-    }
-
-    private bool IsCritical => PlayerHealth.Instance != null && PlayerHealth.Instance.Current == 1;
-
-    private int UpgradeCount() {
-        int total = 0;
-        foreach (ForgeUpgradeData upgrade in forge.Upgrades) {
-            total += forge.LevelOf(upgrade.id) - 1;
-        }
-        return total;
-    }
-
-    private IEnumerator AskAboutTopics() {
-        string question = AskTopics;
-        while (!cancelRequested) {
-            int pick = -1;
-            yield return Choose(question, TopicChoices, i => pick = i);
-            if (cancelRequested || pick >= Topics.Length) { yield break; }
-            foreach (string page in Topics[pick]) {
-                yield return SayAndWait(page);
-                if (cancelRequested) { yield break; }
-            }
-            question = "Apa yang ingin kau tanyakan?";
-        }
     }
 
     private IEnumerator SayAndWait(string line) {
