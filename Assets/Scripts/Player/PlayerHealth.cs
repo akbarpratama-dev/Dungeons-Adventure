@@ -115,4 +115,11 @@ public class PlayerHealth : MonoBehaviour
         yield return new WaitForSeconds(damageRecoveryTime);
         canTakeDamage = true;
     }
+
+    public void ProtectSpawn() => StartCoroutine(SpawnProtection());
+    private IEnumerator SpawnProtection() {
+        canTakeDamage = false;
+        yield return new WaitForSeconds(2f);
+        canTakeDamage = true;
+    }
 }

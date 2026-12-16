@@ -28,6 +28,7 @@ public class KiLintangNPC : MonoBehaviour
 
     private bool talking;
     private bool metBefore;
+    public bool HasMetPlayer { get; private set; }
     private bool greetedAfterNorth;
     private bool cancelRequested;
     private float bobTime;
@@ -74,6 +75,12 @@ public class KiLintangNPC : MonoBehaviour
 
     // ---------------------------------------------------------------- alur percakapan
     private IEnumerator Converse() {
+        HasMetPlayer = true;
+        var run = CheckpointRun.Current;
+        if (run) {
+            run.Data.met = true;
+            run.Reach(2, PlayerController.Instance.transform.position);
+        }
         talking = true;
         Lock();
         dialogue.Open();
@@ -102,7 +109,16 @@ public class KiLintangNPC : MonoBehaviour
         string[] choices = { "Lihat peningkatan", "Lanjutkan perjalanan" };
         while (!cancelRequested) {
             int pick = -1;
-            yield return Choose(prompt, choices, i => pick = i, () => { metBefore = true; if (PlayerController.Instance.BossKeyIcon) greetedAfterNorth = true; });
+            yield return Choose(prompt, choices, i => pick = i, () => {
+                metBefore = true;
+                if (PlayerController.Instance.BossKeyIcon) {
+                    greetedAfterNorth = true;
+                    if (run) {
+                        run.Data.greeted = true;
+                        run.Changed();
+                    }
+                }
+            });
             if (cancelRequested) break;
             if (pick == 0) {
                 dialogue.Close();
@@ -179,5 +195,10 @@ public class KiLintangNPC : MonoBehaviour
     private void OnDrawGizmosSelected() {
         Gizmos.color = new Color(1f, 0.8f, 0.3f);
         Gizmos.DrawWireSphere(interactionPoint != null ? interactionPoint.position : transform.position, interactRadius);
+    }
+
+    public void RestoreVisit(CheckpointRun.Save data) {
+        metBefore = HasMetPlayer = data.met;
+        greetedAfterNorth = data.greeted;
     }
 }

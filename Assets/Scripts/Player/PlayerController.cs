@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 
-public class PlayerController : MonoBehaviour
+public partial class PlayerController : MonoBehaviour
 {
     public bool FacingLeft { get { return facingLeft; } }
     public static PlayerController Instance;
@@ -54,6 +54,7 @@ public class PlayerController : MonoBehaviour
         playerControls.Combat.Dash.performed += _ => Dash();
 
         startingMoveSpeed = moveSpeed;
+        InitializeParty();
     }
 
     private void OnEnable() {
@@ -61,6 +62,7 @@ public class PlayerController : MonoBehaviour
     }
 
     private void OnDisable() {
+        SetAimingCursor(false);
         playerControls.Disable();
     }
 

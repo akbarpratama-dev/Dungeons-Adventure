@@ -1,27 +1,38 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Pindah scene dari menu Pause / Game Over.
 public static class SceneFlow
 {
-    public static void RestartLevel() {
-        Time.timeScale = 1f;
-        GameplayState.IsPaused = false;
-        GameplayState.IsGameOver = false;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    enum Launch { Boot, Menu, Continue, New }
+    static Launch mode;
+    public static bool InMenu => mode == Launch.Menu;
+    public static bool Resuming => mode == Launch.Continue;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void Reset() => mode = Launch.Boot;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void BeginSession() => mode = CheckpointRun.HasSave ? Launch.Menu : Launch.New;
+
+    static void Load(Launch next) {
+        mode = next;
+        Time.timeScale = 1;
+        GameplayState.IsPaused = GameplayState.IsGameOver = GameplayState.IsInDialog = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    // Belum ada scene Menu Utama di build. Sampai ada, tombol ini memuat ulang level.
+    public static void Continue() {
+        if (CheckpointRun.HasSave) Load(Launch.Continue);
+    }
+
+    public static void RestartLevel() {
+        CheckpointRun.ClearSave();
+        Load(Launch.New);
+    }
+
     public static void GoToMainMenu(string mainMenuScene) {
-        if (!string.IsNullOrEmpty(mainMenuScene) && Application.CanStreamedLevelBeLoaded(mainMenuScene)) {
-            Time.timeScale = 1f;
-            GameplayState.IsPaused = false;
-            GameplayState.IsGameOver = false;
-            SceneManager.LoadScene(mainMenuScene);
-            return;
-        }
-        Debug.LogWarning($"Scene menu utama '{mainMenuScene}' belum ada di Build Settings. Memuat ulang level.");
-        RestartLevel();
+        if (CheckpointRun.Current) CheckpointRun.Current.Flush();
+        Load(Launch.Menu);
     }
 
     public static void QuitGame() {

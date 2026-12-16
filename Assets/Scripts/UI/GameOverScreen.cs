@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Layar Game Over (GDD 6.2, M3): Heart 0 -> slow-motion singkat -> panel Game Over.
-// ENTER coba lagi, M menu utama, Q keluar.
+// ENTER coba lagi, M menu utama.
 public class GameOverScreen : MonoBehaviour
 {
     [SerializeField] private MenuPanel panel;
@@ -20,13 +20,13 @@ public class GameOverScreen : MonoBehaviour
     [Header("Input")]
     [SerializeField] private InputAction retryAction = new InputAction("Retry", InputActionType.Button, "<Keyboard>/enter");
     [SerializeField] private InputAction mainMenuAction = new InputAction("MainMenu", InputActionType.Button, "<Keyboard>/m");
-    [SerializeField] private InputAction quitAction = new InputAction("Quit", InputActionType.Button, "<Keyboard>/q");
 
     private PlayerHealth health;
     private bool shown;
     private bool leaving;
 
     private void Awake() {
+        gameObject.AddComponent<CheckpointRun>();
         retryAction.AddBinding("<Keyboard>/numpadEnter");
         retryButton.onClick.AddListener(Retry);
         mainMenuButton.onClick.AddListener(MainMenu);
@@ -34,6 +34,14 @@ public class GameOverScreen : MonoBehaviour
     }
 
     private void Start() {
+        ConfigurePanel();
+        if (SceneFlow.InMenu) {
+            GameplayState.IsInDialog = true;
+            Time.timeScale = 0;
+            panel.Show();
+            shown = true;
+            return;
+        }
         health = PlayerHealth.Instance;
         if (health != null) { health.OnDied += HandleDied; }
     }
@@ -45,7 +53,6 @@ public class GameOverScreen : MonoBehaviour
     private void OnDisable() {
         retryAction.Disable();
         mainMenuAction.Disable();
-        quitAction.Disable();
     }
 
     private void HandleDied() {
@@ -63,31 +70,63 @@ public class GameOverScreen : MonoBehaviour
         // Aktifkan hotkey sesudah panel tampil supaya tombol yang masih ditekan tidak langsung memicu.
         retryAction.Enable();
         mainMenuAction.Enable();
-        quitAction.Enable();
+
     }
 
     private void Update() {
         if (!shown || leaving) { return; }
-        if (retryAction.WasPressedThisFrame()) { Retry(); }
+        if (SceneFlow.InMenu) return;
+        if (retryAction.WasPressedThisFrame() && !UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject) { Retry(); }
         else if (mainMenuAction.WasPressedThisFrame()) { MainMenu(); }
-        else if (quitAction.WasPressedThisFrame()) { Quit(); }
+
     }
 
     private void Retry() {
         if (leaving) { return; }
         leaving = true;
-        SceneFlow.RestartLevel();
+        SceneFlow.Continue();
     }
 
     private void MainMenu() {
         if (leaving) { return; }
         leaving = true;
-        SceneFlow.GoToMainMenu(mainMenuScene);
+        if (SceneFlow.InMenu) SceneFlow.RestartLevel();
+        else SceneFlow.GoToMainMenu(mainMenuScene);
     }
 
     private void Quit() {
         if (leaving) { return; }
         leaving = true;
-        SceneFlow.QuitGame();
+        if (SceneFlow.InMenu) SceneFlow.QuitGame();
+        else SceneFlow.RestartLevel();
+    }
+
+    private void ConfigurePanel() {
+        bool menu = SceneFlow.InMenu;
+        Font font = FindAnyObjectByType<GraktharDialogue>().DialogueFont;
+        var window = retryButton.transform.parent;
+        void Label(Transform original, string value, int size, Color color) {
+            original.gameObject.SetActive(false);
+            var text = new GameObject("Caption", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+            var rect = text.rectTransform;
+            rect.SetParent(original.parent,false);
+            var source = (RectTransform)original;
+            rect.anchorMin = rect.anchorMax = source.anchorMin;
+            rect.anchoredPosition = source.anchoredPosition;
+            rect.sizeDelta = new Vector2(size > 12 ? 210 : 154, size+6);
+            text.font = font;
+            text.fontSize = size;
+            text.color = color;
+            text.alignment = TextAnchor.MiddleCenter;
+            text.raycastTarget = false;
+            text.text = value;
+        }
+        Color gold = new Color32(255,214,136,255);
+        Label(window.Find("Title"), menu ? "Dungeon Survivor" : "Kamu Gugur", 18, gold);
+        Label(window.Find("Subtitle"), menu ? "Sangkala" : "Perjalananmu belum berakhir.", 10, gold);
+        Label(retryButton.transform.Find("Label"), menu ? "Continue" : "Lanjut dari Checkpoint", 10, gold);
+        Label(mainMenuButton.transform.Find("Label"), menu ? "Mulai Baru" : "Menu Utama", 10, gold);
+        Label(quitButton.transform.Find("Label"), menu ? "Keluar" : "Ulangi dari Awal", 10, gold);
+        retryButton.interactable = !menu || CheckpointRun.HasSave;
     }
 }

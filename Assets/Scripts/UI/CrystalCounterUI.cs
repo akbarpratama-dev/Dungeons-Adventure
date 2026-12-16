@@ -13,6 +13,7 @@ public class CrystalCounterUI : MonoBehaviour
     [SerializeField] private RectTransform digitContainer;
     [SerializeField] private RectTransform icon;
     [SerializeField] private Sprite bossKeyGlow;
+    [SerializeField] private Sprite checkpointLantern;
     [SerializeField] private Sprite[] digitSprites = new Sprite[10];
     [SerializeField] private float digitSpacing = -1f;
 
@@ -43,6 +44,48 @@ public class CrystalCounterUI : MonoBehaviour
     private bool highlighted;
     private float popTimer;
     private Image bossKeyImage;
+    private Text objective;
+    private float objectiveTime;
+    private const float FadeIn = .35f, Hold = 6f, FadeOut = .5f;
+
+    private void UpdateObjective() {
+        if (!objective || !story) return;
+        if (GameplayState.InputLocked) {
+            objective.enabled = false;
+            return;
+        }
+        string current = story.Objective;
+        if (objective.text != current) {
+            objective.text = current;
+            objectiveTime = 0;
+        }
+        float end = FadeIn + Hold + FadeOut;
+        objective.enabled = objectiveTime < end;
+        if (!objective.enabled) return;
+        objective.rectTransform.anchoredPosition = Vector2.down * (bossKeyImage ? 60f : 30f);
+        float alpha = Mathf.Min(objectiveTime / FadeIn, (end - objectiveTime) / FadeOut);
+        objective.canvasRenderer.SetAlpha(Mathf.Clamp01(alpha));
+        objectiveTime += Time.unscaledDeltaTime;
+    }
+    private GraktharDialogue story;
+
+    public void ShowObjective(GraktharDialogue source, Font font) {
+        story = source;
+        objective = new GameObject("Objective", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        var rect = objective.rectTransform;
+        rect.SetParent(transform, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+        rect.sizeDelta = new Vector2(204, 36);
+        objective.font = font;
+        objective.fontSize = 9;
+        objective.enabled = false;
+        objective.alignment = TextAnchor.UpperRight;
+        objective.color = new Color32(255, 226, 164, 255);
+        objective.raycastTarget = false;
+        var outline = objective.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color(0, 0, 0, .95f);
+        outline.effectDistance = new Vector2(1, -1);
+    }
 
     private void Awake() {
         Instance = this;
@@ -90,6 +133,7 @@ public class CrystalCounterUI : MonoBehaviour
 
     private void Update() {
         UpdateBossKey();
+        UpdateObjective();
         UpdateFlyers();
         float scale = 1f;
         if (highlighted) {
@@ -190,5 +234,32 @@ public class CrystalCounterUI : MonoBehaviour
             rt.anchoredPosition = new Vector2(-x, 0f);
             x += s.rect.width + digitSpacing;
         }
+    }
+
+    public CanvasGroup CreateCheckpointNotice() {
+        var label = Instantiate(objective, GetComponentInParent<Canvas>().transform, false);
+        label.name = "Checkpoint";
+        label.text = "Checkpoint tersimpan";
+        label.fontSize = 11;
+        label.alignment = TextAnchor.MiddleCenter;
+        var rect = label.rectTransform;
+        rect.anchorMin = rect.anchorMax = new Vector2(.5f,0);
+        rect.pivot = new Vector2(.5f,0);
+        rect.anchoredPosition = new Vector2(0,16);
+        label.enabled = true;
+        label.canvasRenderer.SetAlpha(1);
+        if (checkpointLantern) {
+            var lantern = new GameObject("Lantern", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            lantern.transform.SetParent(rect, false);
+            lantern.sprite = checkpointLantern;
+            lantern.preserveAspect = true;
+            lantern.raycastTarget = false;
+            lantern.rectTransform.sizeDelta = Vector2.one * 18;
+            lantern.rectTransform.anchoredPosition = Vector2.left * (label.preferredWidth * .5f + 12);
+            var glow = lantern.gameObject.AddComponent<Outline>();
+            glow.effectColor = new Color(1, .62f, .1f, .34f);
+            glow.effectDistance = Vector2.one;
+        }
+        return label.gameObject.AddComponent<CanvasGroup>();
     }
 }

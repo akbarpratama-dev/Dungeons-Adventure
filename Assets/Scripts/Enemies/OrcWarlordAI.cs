@@ -161,7 +161,7 @@ public sealed partial class OrcWarlordAI : MonoBehaviour
             effects.Hide();
             return;
         }
-        if (introduction && introduction.WaitForIntroduction(Center)) {
+        if (introduction && introduction.WaitForIntroduction()) {
             path.MoveTo(Vector2.zero);
             effects.Hide();
             return;
@@ -277,8 +277,19 @@ public sealed partial class OrcWarlordAI : MonoBehaviour
         stage = Stage.Transform;
         path.MoveTo(Vector2.zero);
         body.linearVelocity = Vector2.zero;
-        yield return BeginBloodrage();
-        yield return EndBloodrage();
+        var run = CheckpointRun.Current;
+        if (run && run.Data.rage) {
+            enraged = true;
+            effects.SetBloodrageHealthColor();
+            IdlePose();
+        } else {
+            yield return BeginBloodrage();
+            yield return EndBloodrage();
+            if (run) {
+                run.Data.rage = true;
+                run.Changed();
+            }
+        }
         stage = Stage.Recovery;
         yield return new WaitForSeconds(bossRecoveryDuration);
         readyAt.Clear();
@@ -353,5 +364,13 @@ public sealed partial class OrcWarlordAI : MonoBehaviour
             length = Mathf.Min(length, Mathf.Max(0f, hit.distance - .03f));
         }
         return length;
+    }
+
+    public void RestoreCorpse() {
+        dead = true;
+        effects.Hide();
+        Pose("Death", .999f);
+        animator.Update(0);
+        sprite.color = new Color(.6f,.62f,.66f,1);
     }
 }

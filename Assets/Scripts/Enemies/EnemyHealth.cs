@@ -113,4 +113,15 @@ public class EnemyHealth : MonoBehaviour
         }
         Destroy(gameObject);
     }
+
+    public string SpawnId { get; set; }
+    public void RestoreDeath() {
+        isDead = true;
+        currentHealth = 0;
+        if (TryGetComponent(out OrcWarlordAI boss)) {
+            foreach (var collider in GetComponentsInChildren<Collider2D>()) collider.enabled = false;
+            GetComponent<Rigidbody2D>().simulated = false;
+            boss.RestoreCorpse();
+        } else gameObject.SetActive(false);
+    }
 }

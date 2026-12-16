@@ -128,7 +128,13 @@ public class PickupItem : MonoBehaviour
         transform.position += toTarget / dist * step;
     }
 
+    public string Source { get; set; }
+
     private void Collect() {
+        if (Source != null && CheckpointRun.Current) {
+            CheckpointRun.Current.Data.pending.Remove(Source);
+            CheckpointRun.Current.Changed();
+        }
         Vector3 fxPos = visual != null ? visual.position : transform.position;
         if (burstPrefab != null) {
             PickupBurst burst = Instantiate(burstPrefab, fxPos, Quaternion.identity);

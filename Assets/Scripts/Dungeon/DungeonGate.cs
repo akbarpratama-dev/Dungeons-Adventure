@@ -23,6 +23,9 @@ public class DungeonGate : MonoBehaviour
     private float openAmount; // 0 tutup, 1 buka
     private bool wantOpen;
 
+    public SpriteRenderer Bars => bars;
+    public float LiftHeight => liftHeight;
+    public float LiftSeconds => animDuration;
     public bool IsOpen => openAmount > 0.95f;
 
     private void Awake() {
@@ -41,7 +44,8 @@ public class DungeonGate : MonoBehaviour
         wantOpen = (near || waitingForIntro) && !locked;
 
         float target = wantOpen ? 1f : 0f;
-        openAmount = Mathf.MoveTowards(openAmount, target, Time.deltaTime / Mathf.Max(0.01f, animDuration));
+        float dt = insideArena && locked ? Time.unscaledDeltaTime : Time.deltaTime;
+        openAmount = Mathf.MoveTowards(openAmount, target, dt / Mathf.Max(0.01f, animDuration));
         ApplyPosition();
     }
 

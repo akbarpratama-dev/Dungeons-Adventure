@@ -7,13 +7,12 @@ internal static class KiLintangDialogueV2
         "Hehe… sudah lama aku tidak melihat orang sampai ke sini.",
         "Panggil saja aku Ki Lintang.",
         "Tenanglah, kau bisa beristirahat di sini.",
-        "Kalau kristalmu belum cukup, anak muda, mungkin kau bisa menjelajahi sudut lain kastel ini.",
-        "Itu Kristal Nyr yang kau bawa, kan?",
+        "Ah, dan kau bawa juga Kristal Nyr rupanya.",
         "Dengan lentera ini, aku bisa memakai kekuatannya untuk menempa perlengkapanmu.",
         "Gerbang di sebelah timur itu terkunci.",
-        "Dulu aku pernah melihat penjaganya membawa sesuatu ke lorong utara, mungkin kamu bisa mencarinya di sana."
+        "Dulu aku pernah melihat penjaganya membawa kunci itu ke lorong utara. Mungkin kamu bisa mencarinya di sana."
     };
-    public const string IntroOffer = "Kalau kau menemukan lebih banyak kristal di sana, kau bisa membawanya kembali ke sini.";
+    public const string IntroOffer = "Kamu akan menemukan banyak kristal di sana. Setelah itu, kembalilah ke sini agar aku bisa memperkuat perlengkapanmu.";
     // Naskah reuni untuk saat alur kunci sudah tersedia.
     public static readonly (bool arka, string text)[] Reunion = {
         (false, "Ah, kau pulang juga."),

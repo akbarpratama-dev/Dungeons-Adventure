@@ -32,12 +32,13 @@ public sealed class PrologueCinematic : MonoBehaviour
         public float Time;
     }
 
+    private Material landscapeMaterial;
     private const string Narrator = "Narator";
 
     // Kamera hanya bergerak di scene 01, 03A, 05, dan 07. Adegan lain diam (zoom 1).
     private static readonly Shot[] Shots = {
         new() { Image = "PRO_01", Enter = Enter.FadeFromBlack, Auto = true, Seconds = 34f,
-            ZoomFrom = 1.16f, ZoomTo = 1.16f, FocusFrom = new(0f, .5f), FocusTo = new(1f, .5f),
+            ZoomFrom = 1.16f, ZoomTo = 1.16f, FocusFrom = new(0f, 1f), FocusTo = new(1f, 1f),
             Pages = new[] {
                 (Narrator, "Dahulu kala, ada sebuah negeri bernama Sangkala."),
                 (Narrator, "Tanahnya subur. Sawahnya terhampar sejauh mata memandang, dan sungainya begitu jernih sampai anak-anak bisa menghitung ikan."),
@@ -63,7 +64,7 @@ public sealed class PrologueCinematic : MonoBehaviour
             } },
         new() { Image = "PRO_03C", Seconds = 14f,
             Pages = new[] {
-                ("Laras", "Beberapa hari ini aku mempelajari catatan tentang sebuah peradaban kuno."),
+                ("Laras", "Eh, tapi beberapa hari ini aku mempelajari catatan tentang sebuah peradaban kuno, lho."),
                 ("Laras", "Mereka pernah mengalami kemarau, kelaparan, dan perebutan kekuasaan."),
                 ("Laras", "Hampir sama seperti yang terjadi pada Sangkala sekarang."),
                 ("Arka", "Apa yang terjadi pada mereka?"),
@@ -89,8 +90,6 @@ public sealed class PrologueCinematic : MonoBehaviour
                 ("Laras", "Aku tidak bisa menjamin kita akan menemukan jawabannya."),
                 ("Arka", "Aku tahu."),
                 ("Bima", "Yah... ladang keluargaku juga tidak akan membaik kalau aku hanya duduk di sini."),
-                ("Bima", "Lagipula, siapa yang akan menjaga kalian kalau aku tidak ikut?"),
-                ("Laras", "Justru itu yang membuatku khawatir."),
                 ("Arka", "Besok pagi. Kita berangkat bersama."),
                 ("Bima", "Baiklah. Tapi urusan bekal makanan, serahkan padaku."),
             } },
@@ -105,7 +104,6 @@ public sealed class PrologueCinematic : MonoBehaviour
             Pages = new[] {
                 ("Laras", "Simbolnya sama dengan yang ada di catatan. Ini tempatnya."),
                 ("Bima", "Tempat yang cukup meyakinkan untuk mencari masalah."),
-                ("Arka", "Tetap berdekatan."),
             } },
         new() { Image = "PRO_06", Enter = Enter.FadeFromBlack, Seconds = 14f,
             Pages = new[] {
@@ -114,6 +112,7 @@ public sealed class PrologueCinematic : MonoBehaviour
                 ("Laras", "Jangan sentuh apa pun dulu. Aku belum tahu fungsinya."),
                 ("Bima", "Tenang, aku cuma melihat."),
                 ("Bima", "Mungkin ini yang kita cari..."),
+                (Narrator, "Bima pun mengangkat sedikit batu itu."),
             } },
         new() { Image = "PRO_07A", Auto = true, Seconds = 2f, ZoomTo = 1.05f },
         new() { Image = "PRO_07B", Auto = true, Seconds = 2f, ZoomTo = 1.06f, ShakeTo = .0015f },
@@ -150,7 +149,6 @@ public sealed class PrologueCinematic : MonoBehaviour
     [Tooltip("0 = tanpa getaran layar (reduced motion).")]
     [SerializeField, Range(0, 1)] private float shakeStrength = 1f;
 
-    private static bool playedThisSession;
 
     private readonly InputAction advance = new("Advance", InputActionType.Button, "<Keyboard>/e");
     private readonly InputAction skip = new("SkipPrologue", InputActionType.Button, "<Keyboard>/escape");
@@ -163,9 +161,6 @@ public sealed class PrologueCinematic : MonoBehaviour
 
     public bool Playing => playing;
 
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetSession() => playedThisSession = false;
-
     private void Awake() {
         advance.AddBinding("<Keyboard>/space");
         advance.AddBinding("<Keyboard>/enter");
@@ -175,13 +170,12 @@ public sealed class PrologueCinematic : MonoBehaviour
     }
 
     private void Start() {
-        if (!playOnStart || playedThisSession || !dialogue) { return; }
+        if (!playOnStart || SceneFlow.InMenu || SceneFlow.Resuming || !dialogue) { return; }
         Begin();
         StartCoroutine(Play());
     }
 
     private void Begin() {
-        playedThisSession = true;
         playing = true;
         timeScaleBefore = Time.timeScale;
         Time.timeScale = 0f;
@@ -374,11 +368,121 @@ public sealed class PrologueCinematic : MonoBehaviour
         while (box.Animating) { yield return null; }
         yield return Resources.UnloadUnusedAssets();
         yield return Hold(.3f);
-        yield return Fade(Color.black, 1f, 0f, reveal);
+        if (PlayerController.Instance) yield return WakeUp(reveal);
+        else yield return Fade(Color.black, 1f, 0f, reveal);
         Release();
     }
 
+    private Canvas gameplayHud;
+    private ScreenPixelCameraFollow wakeCamera;
+    private SpriteRenderer actor, weapon, pose;
+    private Sprite handArt, lidsArt;
+    private bool wasHidden, weaponHidden;
+
+    private SpriteRenderer PoseLayer(Sprite sprite, Vector2 offset, int order) {
+        var layer = new GameObject("Arka wake pose").AddComponent<SpriteRenderer>();
+        layer.transform.SetParent(order == 0 ? actor.transform : pose.transform, false);
+        layer.transform.localPosition = offset;
+        layer.sprite = sprite;
+        layer.sharedMaterial = actor.sharedMaterial;
+        layer.sortingLayerID = actor.sortingLayerID;
+        layer.sortingOrder = actor.sortingOrder + order;
+        return layer;
+    }
+
+    // Small overlays aligned to the 16 PPU idle pose. Keep the player's physics stationary.
+    private static Sprite WakeDetail(params string[] rows) {
+        int w = rows[0].Length, h = rows.Length;
+        var tex = new Texture2D(w,h,TextureFormat.RGBA32,false) { filterMode = FilterMode.Point };
+        Color32[] palette = { new(0,0,0,0), new(29,16,22,255), new(84,42,32,255),
+            new(143,78,49,255), new(232,157,111,255), new(255,207,162,255) };
+        for (int y=0; y<h; y++)
+            for (int x=0; x<w; x++)
+                tex.SetPixel(x,h-1-y,palette[rows[y][x]-'0']);
+        tex.Apply();
+        return Sprite.Create(tex,new Rect(0,0,w,h),Vector2.one*.5f,16);
+    }
+
+    private IEnumerator WakeUp(float reveal) {
+        var player = PlayerController.Instance;
+        var hud = FindAnyObjectByType<HUDController>();
+        var canvas = hud ? hud.GetComponentInParent<Canvas>() : null;
+        if (canvas && canvas.enabled && !dialogue.transform.IsChildOf(canvas.transform)) {
+            gameplayHud = canvas;
+            canvas.enabled = false;
+        }
+        wakeCamera = FindAnyObjectByType<ScreenPixelCameraFollow>();
+        if (wakeCamera) wakeCamera.WakeZoom = 1;
+        actor = player.GetComponent<SpriteRenderer>();
+        wasHidden = actor.forceRenderingOff;
+        actor.forceRenderingOff = true;
+        var sword = player.GetComponentInChildren<Sword>();
+        weapon = sword ? sword.GetComponentInChildren<SpriteRenderer>() : null;
+        if (weapon) {
+            weaponHidden = weapon.forceRenderingOff;
+            weapon.forceRenderingOff = true;
+        }
+        pose = PoseLayer(actor.sprite, Vector2.zero, 0);
+        handArt = WakeDetail("0111100","1333210","1323210","1233210","0122221","0133321","0012221","0014410","0011100");
+        lidsArt = WakeDetail("004444","055554","011114","045554");
+        var lids = PoseLayer(lidsArt, new Vector2(4,6)/16f, 1);
+        var hand = PoseLayer(handArt, new Vector2(7.5f,4.5f)/16f, 2);
+        pose.transform.localRotation = Quaternion.Euler(0,0,-32);
+        pose.transform.localPosition = Vector3.down*.43f;
+        yield return Fade(Color.black,1,0,reveal);
+        speaker.gameObject.SetActive(true);
+        speaker.text = "Arka";
+        dialogue.SetCinematicLayout(true, true);
+        dialogue.Open();
+        boxOpen = true;
+        StartCoroutine(OpenEyes(lids));
+        yield return ReadPage("Ugh...",false);
+        lids.enabled = false;
+        for (float t=0; t<.65f; t+=Step) {
+            float k = Mathf.SmoothStep(0,1,t/.65f);
+            pose.transform.localRotation = Quaternion.Euler(0,0,-32*(1-k));
+            pose.transform.localPosition = Vector3.down*(.43f*(1-k));
+            hand.transform.localPosition = new Vector2(7.5f,4.5f-12*k)/16f;
+            yield return null;
+        }
+        hand.enabled = false;
+        pose.transform.SetLocalPositionAndRotation(Vector3.zero,Quaternion.identity);
+        pose.flipX = true;
+        yield return ReadPage("Laras...?",false);
+        pose.flipX = false;
+        yield return ReadPage("Bima?",false);
+        yield return ReadPage("Sepertinya aku harus mencari mereka.",false);
+        yield return CloseBox();
+        for (float t=0; wakeCamera && t<.85f; t+=Step) {
+            wakeCamera.WakeZoom = Mathf.SmoothStep(1,0,t/.85f);
+            yield return null;
+        }
+    }
+
+    private IEnumerator OpenEyes(SpriteRenderer lids) {
+        yield return Hold(.35f);
+        if (!lids || !lids.enabled) yield break;
+        lids.transform.localScale = new Vector3(1,.55f,1);
+        yield return Hold(.22f);
+        if (lids) lids.enabled = false;
+    }
+
+    private void RestoreGameplay() {
+        if (gameplayHud) gameplayHud.enabled = true;
+        if (wakeCamera) wakeCamera.WakeZoom = 0;
+        if (actor) actor.forceRenderingOff = wasHidden;
+        if (weapon) weapon.forceRenderingOff = weaponHidden;
+        if (pose) Destroy(pose.gameObject);
+        foreach (var art in new[] { handArt, lidsArt }) {
+            if (!art) continue;
+            Destroy(art.texture);
+            Destroy(art);
+        }
+    }
+
     private void Release() {
+        if (landscapeMaterial) Destroy(landscapeMaterial);
+        RestoreGameplay();
         if (!playing) { return; }
         playing = false;
         advance.Disable();
@@ -428,6 +532,13 @@ public sealed class PrologueCinematic : MonoBehaviour
     private void Show(Shot shot, Texture2D texture, bool keepPrevious) {
         (front, back) = (back, front);
         front.Image.transform.SetSiblingIndex(back.Image.transform.GetSiblingIndex());
+        // Scene 1 pans by fractions of a pixel. Keep sharpening for the static drought shot only.
+        bool sharpen = shot.Image == "PRO_02";
+        if (sharpen && !landscapeMaterial) {
+            var shader = Resources.Load<Shader>("Prologue/Landscape");
+            if (shader) landscapeMaterial = new Material(shader);
+        }
+        front.Image.material = sharpen ? landscapeMaterial : null;
         front.Image.texture = texture;
         front.Framing.aspectRatio = texture ? (float)texture.width / texture.height : 16f / 9f;
         front.Shot = shot;

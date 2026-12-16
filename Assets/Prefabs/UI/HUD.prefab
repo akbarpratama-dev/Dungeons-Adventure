@@ -398,6 +398,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrystalCounterUI
   digitContainer: {fileID: 1088297165233856527}
   icon: {fileID: 5388084445339765537}
+  checkpointLantern: {fileID: 21300000, guid: e06930bfacd9c41d993314791c372263, type: 3}
   digitSprites:
   - {fileID: 21300000, guid: b24abda71cc6c4cd29225a5beb499ba5, type: 3}
   - {fileID: 21300000, guid: 7fe45a1469011466aa6c358c11963912, type: 3}
