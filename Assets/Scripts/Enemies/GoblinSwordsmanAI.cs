@@ -100,6 +100,7 @@ public class GoblinSwordsmanAI : MonoBehaviour
     private void Update() {
         if (state == State.Dead) { return; }
         if (health.IsDead) { EnterDead(); return; }
+        if (!player && PlayerController.Instance) player = PlayerController.Instance.transform;
         if (player == null || PlayerHealth.Instance == null || PlayerHealth.Instance.IsDead) {
             pathfinding.MoveTo(Vector2.zero);
             if (state == State.Chase) { state = State.Idle; }
@@ -159,7 +160,9 @@ public class GoblinSwordsmanAI : MonoBehaviour
         PlayAnim(slashState);
         if (useDash) {
             SetRageAura(true);
-            yield return SpinWindow(toPlayer.normalized);
+            yield return SpinWindow(toPlayer);
+            pathfinding.MoveTo(Vector2.zero);
+            if (!knockback.GettingKnockedBack) body.linearVelocity = Vector2.zero;
             SetRageAura(false);
         } else {
             Vector2? meleeDirection = chargingSlash ? toPlayer.normalized : null;
@@ -235,7 +238,10 @@ public class GoblinSwordsmanAI : MonoBehaviour
         if (elapsed < activeAttackDuration) { yield return new WaitForSeconds(activeAttackDuration - elapsed); }
     }
 
-    private IEnumerator SpinWindow(Vector2 direction) {
+    private IEnumerator SpinWindow(Vector2 toPlayer) {
+        Vector2 direction = toPlayer.normalized;
+        // Stop just within reach of the locked target instead of crossing it and doubling back.
+        Vector2 end = body.position + direction * Mathf.Max(0f, toPlayer.magnitude - meleeRange * .7f);
         bool hit = false;
         float elapsed = 0f;
         while (true) {
@@ -249,8 +255,10 @@ public class GoblinSwordsmanAI : MonoBehaviour
                 }
             }
             float stepTime = Mathf.Min(Time.fixedDeltaTime, activeAttackDuration - elapsed);
-            if (stepTime <= 0.0001f || direction == Vector2.zero ||
-                !pathfinding.TryStep(direction, chargeSpeed * stepTime)) { yield break; }
+            if (stepTime <= 0.0001f) yield break;
+            float remaining = Vector2.Dot(end - body.position, direction);
+            if (remaining > .001f && !pathfinding.TryStep(direction, Mathf.Min(remaining, chargeSpeed * stepTime)))
+                yield break;
             elapsed += stepTime;
             yield return new WaitForFixedUpdate();
         }

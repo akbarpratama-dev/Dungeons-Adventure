@@ -12,9 +12,13 @@ public static class SceneFlow
     static void Reset() => mode = Launch.Boot;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    static void BeginSession() => mode = CheckpointRun.HasSave ? Launch.Menu : Launch.New;
+    static void BeginSession() {
+        CheckpointRun.LoadSavedGame();
+        mode = CheckpointRun.HasSave ? Launch.Menu : Launch.New;
+    }
 
     static void Load(Launch next) {
+        if (next != Launch.New) CheckpointRun.RememberCinematics();
         mode = next;
         Time.timeScale = 1;
         GameplayState.IsPaused = GameplayState.IsGameOver = GameplayState.IsInDialog = false;
@@ -31,7 +35,6 @@ public static class SceneFlow
     }
 
     public static void GoToMainMenu(string mainMenuScene) {
-        if (CheckpointRun.Current) CheckpointRun.Current.Flush();
         Load(Launch.Menu);
     }
 

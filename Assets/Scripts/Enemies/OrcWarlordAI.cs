@@ -287,7 +287,6 @@ public sealed partial class OrcWarlordAI : MonoBehaviour
             yield return EndBloodrage();
             if (run) {
                 run.Data.rage = true;
-                run.Changed();
             }
         }
         stage = Stage.Recovery;

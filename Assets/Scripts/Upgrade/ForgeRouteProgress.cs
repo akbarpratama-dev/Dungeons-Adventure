@@ -18,12 +18,6 @@ public sealed class ForgeRouteProgress : MonoBehaviour
     [SerializeField] private Route upper = new Route { minimumNyr = 17 };
     [SerializeField] private Route lower = new Route { minimumNyr = 15 };
     [SerializeField] private Route north = new Route { minimumNyr = 25 };
-    private int mainSpent;
-    private bool northSpent;
-
-    public int Remaining => MainRemaining + (north.granted && !northSpent ? 1 : 0);
-
-    private int MainRemaining => (upper.granted ? 1 : 0) + (lower.granted ? 1 : 0) - mainSpent;
 
     private void Awake() {
         Track(upper);
@@ -60,16 +54,8 @@ public sealed class ForgeRouteProgress : MonoBehaviour
         Grant(north);
     }
 
-    public bool CanSpend(int currentLevel) =>
-        (currentLevel == 1 && MainRemaining > 0) || (north.granted && !northSpent);
-
-    public void Spend(int currentLevel) {
-        if (currentLevel == 1 && MainRemaining > 0) mainSpent++;
-        else northSpent = true;
-    }
-
     public int[] Capture() {
-        var values = new System.Collections.Generic.List<int> { mainSpent, northSpent ? 1 : 0 };
+        var values = new System.Collections.Generic.List<int>(9);
         foreach (var route in new[] { upper, lower, north }) {
             values.Add(route.remaining);
             values.Add(route.droppedNyr);
@@ -79,9 +65,8 @@ public sealed class ForgeRouteProgress : MonoBehaviour
     }
 
     public void Restore(int[] values) {
-        mainSpent = values[0];
-        northSpent = values[1] != 0;
-        int index = 2;
+        // Older checkpoints have two spent-quota fields ahead of the three routes.
+        int index = values.Length == 11 ? 2 : 0;
         foreach (var route in new[] { upper, lower, north }) {
             route.remaining = values[index++];
             route.droppedNyr = values[index++];

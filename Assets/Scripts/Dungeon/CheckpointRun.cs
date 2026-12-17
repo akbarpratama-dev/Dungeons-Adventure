@@ -21,17 +21,42 @@ public sealed class CheckpointRun : MonoBehaviour
 
     const string Slot = "DungeonKastel.Checkpoint.v1";
     public static CheckpointRun Current { get; private set; }
-    public static bool HasSave => PlayerPrefs.HasKey(Slot);
+    private static string snapshot;
+    private static bool seenIntro, seenRage;
+
+    public static void RememberCinematics() {
+        if (!Current) return;
+        seenIntro |= Current.Data.intro;
+        seenRage |= Current.Data.rage;
+    }
+    public static bool HasSave => !string.IsNullOrEmpty(snapshot);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetSession() {
+        Current = null;
+        snapshot = null;
+        seenIntro = seenRage = false;
+    }
+
+    public static void LoadSavedGame() {
+#if !UNITY_EDITOR
+        snapshot = PlayerPrefs.GetString(Slot);
+#endif
+    }
+
     public Save Data { get; private set; } = new();
     ForgeRouteProgress routes;
-    bool dirty, active;
+    int forgeRoom;
     CanvasGroup notice;
     float visible;
 
     public static void ClearSave() {
-        if (Current) Current.active = false;
+        snapshot = null;
+        seenIntro = seenRage = false;
+#if !UNITY_EDITOR
         PlayerPrefs.DeleteKey(Slot);
         PlayerPrefs.Save();
+#endif
     }
 
     private void Start() {
@@ -41,7 +66,14 @@ public sealed class CheckpointRun : MonoBehaviour
         var forge = FindAnyObjectByType<ForgeUpgradeManager>();
         var wallet = ResourceManager.Instance;
         var player = PlayerController.Instance;
-        if (SceneFlow.Resuming) Data = JsonUtility.FromJson<Save>(PlayerPrefs.GetString(Slot));
+        DungeonRoomMap.Prepare();
+        var ki = FindAnyObjectByType<KiLintangNPC>();
+        if (ki) forgeRoom = DungeonRoomMap.RoomAt(ki.transform.position);
+        if (SceneFlow.Resuming) {
+            Data = JsonUtility.FromJson<Save>(snapshot);
+            Data.intro |= seenIntro;
+            Data.rage |= seenRage;
+        }
 
         foreach (var enemy in FindObjectsByType<EnemyHealth>()) {
             string id = Id(enemy);
@@ -53,7 +85,6 @@ public sealed class CheckpointRun : MonoBehaviour
                 enemy.OnDied += () => {
                     Data.kills.Add(id);
                     if (enemy.GetComponent<GraktharDialogue>()) Data.defeated = true;
-                    dirty = true;
                 };
             }
         }
@@ -65,7 +96,7 @@ public sealed class CheckpointRun : MonoBehaviour
             player.GetComponent<Rigidbody2D>().position = Data.spawn;
             Physics2D.SyncTransforms();
             if (Data.key) FindAnyObjectByType<BossKeyPickup>().RestoreKey(player);
-            FindAnyObjectByType<KiLintangNPC>().RestoreVisit(Data);
+            ki.RestoreVisit(Data);
             FindAnyObjectByType<GraktharDialogue>().RestoreStory(Data);
             wallet.AddCrystals(Data.crystals - wallet.Crystals);
             if (routes) routes.Restore(Data.routes);
@@ -74,12 +105,9 @@ public sealed class CheckpointRun : MonoBehaviour
             PlayerStamina.Instance.Restore(PlayerStamina.Instance.Max);
             PlayerHealth.Instance.ProtectSpawn();
         }
-        wallet.OnCrystalsChanged += amount => dirty = true;
         forge.OnPurchased += id => {
             if (id != "recovery") Data.purchases.Add(id);
-            dirty = true;
         };
-        active = true;
         if (SceneFlow.Resuming) StartCoroutine(FadeIn());
     }
 
@@ -90,22 +118,29 @@ public sealed class CheckpointRun : MonoBehaviour
         return path;
     }
 
-    public void Reach(int number, Vector3 position) {
-        if (number > Data.checkpoint) {
-            Data.checkpoint = number;
-            Data.spawn = position;
-            visible = 2.5f;
-        }
-        dirty = true;
+    public void Reach(int number) {
+        if (number <= Data.checkpoint) return;
+        Data.checkpoint = number;
+        Data.spawn = PlayerController.Instance.transform.position;
+        Data.crystals = ResourceManager.Instance.Crystals;
+        if (routes) Data.routes = routes.Capture();
+        // Keep an independent copy so later kills, loot and purchases roll back together.
+        snapshot = JsonUtility.ToJson(Data);
+#if !UNITY_EDITOR
+        PlayerPrefs.SetString(Slot, snapshot);
+        PlayerPrefs.Save();
+#endif
+        if (number > 1) visible = 2.5f;
     }
 
-    public void Changed() => dirty = true;
-
     private void LateUpdate() {
-        if (!active) return;
-        if (Data.checkpoint == 0 && !GameplayState.InputLocked)
-            Reach(1, PlayerController.Instance.transform.position);
-        if (dirty) Flush();
+        if (Current != this) return;
+        if (!GameplayState.InputLocked) {
+            var position = PlayerController.Instance.transform.position;
+            if (Data.checkpoint == 0) Reach(1);
+            else if (Data.checkpoint == 1 && forgeRoom != 0 && DungeonRoomMap.RoomAt(position) == forgeRoom)
+                Reach(2);
+        }
         if (visible <= 0) return;
         if (!notice) notice = CrystalCounterUI.Instance.CreateCheckpointNotice();
         notice.alpha = 0;
@@ -114,17 +149,6 @@ public sealed class CheckpointRun : MonoBehaviour
         notice.alpha = Mathf.Clamp01(Mathf.Min(2.5f - visible, visible) * 4);
     }
 
-    public void Flush() {
-        if (!active || Data.checkpoint == 0) return;
-        Data.crystals = ResourceManager.Instance.Crystals;
-        if (routes) Data.routes = routes.Capture();
-        PlayerPrefs.SetString(Slot, JsonUtility.ToJson(Data));
-        PlayerPrefs.Save();
-        dirty = false;
-    }
-
-    void OnApplicationPause(bool paused) { if (paused && dirty) Flush(); }
-    void OnApplicationQuit() { if (dirty) Flush(); }
     void OnDestroy() { if (Current == this) Current = null; }
 
     System.Collections.IEnumerator FadeIn() {

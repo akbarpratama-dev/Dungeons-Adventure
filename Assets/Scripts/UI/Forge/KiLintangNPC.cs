@@ -79,7 +79,7 @@ public class KiLintangNPC : MonoBehaviour
         var run = CheckpointRun.Current;
         if (run) {
             run.Data.met = true;
-            run.Reach(2, PlayerController.Instance.transform.position);
+            run.Reach(2);
         }
         talking = true;
         Lock();
@@ -115,7 +115,6 @@ public class KiLintangNPC : MonoBehaviour
                     greetedAfterNorth = true;
                     if (run) {
                         run.Data.greeted = true;
-                        run.Changed();
                     }
                 }
             });

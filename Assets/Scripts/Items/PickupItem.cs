@@ -133,7 +133,6 @@ public class PickupItem : MonoBehaviour
     private void Collect() {
         if (Source != null && CheckpointRun.Current) {
             CheckpointRun.Current.Data.pending.Remove(Source);
-            CheckpointRun.Current.Changed();
         }
         Vector3 fxPos = visual != null ? visual.position : transform.position;
         if (burstPrefab != null) {

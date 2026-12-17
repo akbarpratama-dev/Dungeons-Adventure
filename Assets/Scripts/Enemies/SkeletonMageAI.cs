@@ -2,30 +2,28 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// Skeleton Mage — musuh jarak jauh.
-// Idle -> Reposition (menjaga jarak: mendekat bila terlalu jauh, mundur bila terlalu dekat)
-// -> Telegraph (berhenti, arah dikunci, tongkat diangkat, kristal menyala makin terang)
-// -> Shoot (satu peluru lurus) -> Recovery (jendela serangan balik) -> Reposition/Idle.
+// Close targets get a committed staff swing. Distant targets get a telegraphed cast.
 [RequireComponent(typeof(Rigidbody2D), typeof(EnemyPathfinding), typeof(EnemyHealth))]
 public class SkeletonMageAI : MonoBehaviour
 {
-    private enum State { Idle, Reposition, Dodge, Telegraph, Shoot, Recovery, Dead }
-    private enum Move { None, Approach, Retreat, EscapeBlockedRetreat }
+    private enum State { Idle, Reposition, Dodge, Telegraph, Melee, Shoot, Recovery, Dead }
 
-    [Header("Deteksi & jarak")]
-    [SerializeField] private float preferredMinDistance = 3.5f;
+    [Header("Pukulan tongkat")]
+    [SerializeField, Min(.1f)] private float meleeRange = 1.85f;
+    [SerializeField, Min(.1f)] private float meleeReach = 1.05f;
+    [SerializeField, Min(.1f)] private float meleeRadius = .85f;
+    [SerializeField] private GameObject meleeEffect;
+    // Melee clip: impact at frame 7, follow-through at frame 9, end at frame 12.
+    private const float Impact = 7f / 20f, FollowThrough = 9f / 20f, SwingEnd = 12f / 20f;
+
+    [Header("Jarak tembak")]
     [SerializeField] private float preferredMaxDistance = 7f;
     [Tooltip("Histeresis: mage baru berhenti bergerak setelah masuk sejauh ini ke dalam rentang jarak, supaya tidak maju-mundur.")]
     [SerializeField] private float distanceTolerance = 0.4f;
     [Tooltip("Titik dada relatif ke kaki (pivot sprite ada di kaki).")]
     [SerializeField] private Vector2 chestOffset = new Vector2(0f, 0.8f);
-    [Tooltip("Waktu maksimum tanpa kemajuan sebelum Mage mencoba gerakan lain.")]
-    [SerializeField] private float stuckTime = 0.5f;
-    [SerializeField, Min(0.1f)] private float blockedRetreatAdvanceTime = 0.35f;
-
     [Header("Varian penggelap")]
     [SerializeField] private bool darkCaster;
-    [SerializeField, Min(0f)] private float corridorDetectionRange = 4f;
     [SerializeField] private float dodgeRange = 2.35f;
     [SerializeField] private float dodgeDuration = 0.22f;
     [SerializeField] private float dodgeSpeed = 9f;
@@ -69,20 +67,18 @@ public class SkeletonMageAI : MonoBehaviour
     [SerializeField] private bool animatedEye;
 
     private State state = State.Idle;
-    private Move move = Move.None;
+    private bool approaching;
+    private Collider2D targetBody;
+    private Vector2 swingDirection;
     private EnemyPathfinding pathfinding;
     private EnemyHealth health;
     private Knockback knockback;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
-    private Rigidbody2D rb;
     private Transform player;
     private int currentAnim;
     private bool facingRight = true;
     private float nextAttackTime;
-    private float stuckTimer;
-    private Vector2 lastPos;
-    private float advanceUntil;
     private float nextDodgeTime;
     private bool holdsDarkness;
     private bool interrupted;
@@ -95,7 +91,6 @@ public class SkeletonMageAI : MonoBehaviour
         knockback = GetComponent<Knockback>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        rb = GetComponent<Rigidbody2D>();
         awareness = GetComponent<EnemyAwareness>();
         if (awareness == null) { awareness = gameObject.AddComponent<EnemyAwareness>(); }
         if (glowingEye != null) { glowingEye.sprite = MageDarkness.Pixel; }
@@ -111,7 +106,7 @@ public class SkeletonMageAI : MonoBehaviour
     private void Start() {
         if (PlayerController.Instance) { player = PlayerController.Instance.transform; }
         PlayAnim(idleState);
-        lastPos = rb.position;
+        if (player) targetBody = player.GetComponent<Collider2D>();
     }
 
     private Vector2 Chest => (Vector2)transform.position + chestOffset;
@@ -126,22 +121,22 @@ public class SkeletonMageAI : MonoBehaviour
             return;
         }
 
-        Vector2 toPlayer = (Vector2)player.position - Chest;
+        Vector2 toPlayer = TargetCenter - Chest;
         float dist = toPlayer.magnitude;
 
         switch (state) {
             case State.Idle:
                 StopMoving();
                 PlayAnim(idleState);
-                if (awareness.Tick(player, darkCaster ? corridorDetectionRange : 0f)) {
+                if (awareness.Tick(player)) {
                     state = State.Reposition;
                     nextAttackTime = Mathf.Max(nextAttackTime, Time.time + firstAttackDelay);
                 }
                 break;
 
             case State.Reposition:
-                if (!awareness.Tick(player, darkCaster ? corridorDetectionRange : 0f)) { state = State.Idle; break; }
-                if (darkCaster && dist <= dodgeRange && Time.time >= nextDodgeTime &&
+                if (!awareness.Tick(player)) { state = State.Idle; break; }
+                if (darkCaster && dist > meleeRange && dist <= dodgeRange && Time.time >= nextDodgeTime &&
                     !knockback.GettingKnockedBack && TryDodge()) { break; }
                 UpdateReposition(toPlayer, dist);
                 break;
@@ -152,12 +147,9 @@ public class SkeletonMageAI : MonoBehaviour
         Vector2 away = ((Vector2)transform.position - (Vector2)player.position).normalized;
         if (away == Vector2.zero) { return false; }
         Vector2 side = new Vector2(-away.y, away.x);
-        if (pathfinding.IsDirectionBlocked(away)) {
-            if (pathfinding.IsDirectionBlocked(side)) { side = -side; }
-            if (pathfinding.IsDirectionBlocked(side)) { return false; }
-            away = side;
-        }
-        StartCoroutine(Dodge(away));
+        if (pathfinding.IsDirectionBlocked(side)) side = -side;
+        if (pathfinding.IsDirectionBlocked(side)) return false;
+        StartCoroutine(Dodge(side));
         return true;
     }
 
@@ -172,74 +164,76 @@ public class SkeletonMageAI : MonoBehaviour
             if (knockback.GettingKnockedBack || PlayerHealth.Instance.IsDead ||
                 !pathfinding.TryStep(direction, dodgeSpeed * Time.fixedDeltaTime)) { break; }
         }
-        move = Move.None;
+        approaching = false;
         state = State.Reposition;
     }
 
+    private Vector2 TargetCenter => targetBody ? targetBody.bounds.center : player.position;
+    private Vector2 StrikeCenter => Chest + swingDirection * meleeReach;
+
     private void UpdateReposition(Vector2 toPlayer, float dist) {
         Face(toPlayer.x);
-
-        // Histeresis: mulai bergerak saat keluar rentang, berhenti setelah masuk cukup dalam.
-        switch (move) {
-            case Move.None:
-                if (dist > preferredMaxDistance) { move = Move.Approach; }
-                else if (dist < preferredMinDistance) { move = Move.Retreat; }
-                stuckTimer = 0f;
-                break;
-            case Move.Approach:
-                if (dist <= preferredMaxDistance - distanceTolerance) { move = Move.None; }
-                break;
-            case Move.Retreat:
-                if (dist >= preferredMinDistance + distanceTolerance) { move = Move.None; }
-                break;
-            case Move.EscapeBlockedRetreat:
-                if (Time.time < advanceUntil) {
-                    pathfinding.MoveToward(player.position);
-                    return;
-                }
-                move = Move.None;
-                break;
-        }
-
-        // Ukur kemajuan kumulatif karena beberapa frame render tidak memiliki langkah fisika.
-        if (move == Move.None || (rb.position - lastPos).sqrMagnitude >= 0.0001f) {
-            stuckTimer = 0f;
-            lastPos = rb.position;
-        } else {
-            stuckTimer += Time.deltaTime;
-        }
-        bool stuck = stuckTimer >= stuckTime;
-        if (move == Move.Retreat &&
-            (stuck || pathfinding.IsBackingAwayFromWall || pathfinding.IsDirectionBlocked(-toPlayer))) {
-            // Ambil langkah ke depan sebelum kembali memilih posisi tembak atau mencoba mundur lagi.
-            move = Move.EscapeBlockedRetreat;
-            advanceUntil = Time.time + blockedRetreatAdvanceTime;
-            stuckTimer = 0f;
-            pathfinding.MoveTo(Vector2.zero);
+        bool close = dist <= meleeRange;
+        float stopDistance = Mathf.Max(meleeRange, preferredMaxDistance - distanceTolerance);
+        approaching = dist > (approaching ? stopDistance : preferredMaxDistance);
+        Vector2 origin = close || !firePoint ? Chest : (Vector2)firePoint.position;
+        if (approaching || !awareness.HasClearLine(origin, player, close ? .1f : .25f)) {
             pathfinding.MoveToward(player.position);
             PlayAnim(walkState);
             return;
         }
 
-        // Tembak hanya bila lintasan peluru dari tongkat ke Arka bebas (tidak ke patung/peti/dinding).
-        Vector2 shotFrom = firePoint != null ? (Vector2)firePoint.position : Chest;
-        bool canSee = awareness.HasClearLine(shotFrom, player, 0.25f);
-        if ((move == Move.None || stuck) && canSee) {
-            StopMoving();
-            PlayAnim(idleState);
-            if (Time.time >= nextAttackTime) { StartCoroutine(AttackRoutine()); }
-            return;
-        }
+        StopMoving();
+        PlayAnim(idleState);
+        if (Time.time < nextAttackTime || knockback.GettingKnockedBack) return;
+        StartCoroutine(close ? Swing(toPlayer) : AttackRoutine());
+    }
 
-        if (move == Move.Retreat) {
-            // Mundur menjauhi Arka sambil menyusuri tepi benda bila tertutup.
-            Vector2 dir = toPlayer / Mathf.Max(dist, 0.001f);
-            pathfinding.MoveTo(-dir);
-        } else {
-            // Mendekat, atau mencari posisi yang bisa melihat Arka (terhalang dinding): cari jalur.
-            pathfinding.MoveToward(player.position);
+    private IEnumerator Swing(Vector2 toPlayer) {
+        state = State.Melee;
+        swingDirection = toPlayer.sqrMagnitude > .0001f ? toPlayer.normalized : Vector2.right;
+        PlayAnim("Melee");
+        SetGlowAnchor(telegraphCrystalOffset);
+        bool hit = false;
+        bool striking = false;
+        for (float t = 0; t < SwingEnd; t += Time.deltaTime) {
+            if (health.IsDead) { EnterDead(); yield break; }
+            if (!player || PlayerHealth.Instance.IsDead || knockback.GettingKnockedBack) {
+                SetGlow(0);
+                yield return Recover(interruptStagger);
+                yield break;
+            }
+            if (t < Impact) {
+                SetGlow(t / Impact);
+            } else {
+                if (!striking) {
+                    striking = true;
+                    SetGlowAnchor(shootCrystalOffset);
+                    ShowSwing();
+                }
+                SetGlow(1f - (t - Impact) / (FollowThrough - Impact));
+                if (!hit && t < FollowThrough && targetBody &&
+                    (targetBody.ClosestPoint(StrikeCenter) - StrikeCenter).sqrMagnitude <= meleeRadius * meleeRadius &&
+                    awareness.HasClearLine(Chest, player, .1f)) {
+                    hit = true;
+                    PlayerHealth.Instance.TakeHit(transform);
+                }
+            }
+            yield return null;
         }
-        PlayAnim(walkState);
+        SetGlow(0);
+        yield return Recover(recoveryDuration);
+    }
+
+    private void ShowSwing() {
+        if (!meleeEffect) return;
+        float angle = Mathf.Atan2(swingDirection.y, swingDirection.x) * Mathf.Rad2Deg;
+        var effect = Instantiate(meleeEffect, StrikeCenter, Quaternion.Euler(0, 0, angle));
+        if (effect.TryGetComponent(out SpriteRenderer trail)) {
+            trail.color = glowColor;
+            trail.sortingLayerID = spriteRenderer.sortingLayerID;
+            trail.sortingOrder = spriteRenderer.sortingOrder + 1;
+        }
     }
 
     private IEnumerator AttackRoutine() {
@@ -304,8 +298,7 @@ public class SkeletonMageAI : MonoBehaviour
         PlayAnim(recoveryState);
         yield return new WaitForSeconds(duration);
         nextAttackTime = Time.time + attackCooldown;
-        move = Move.None;
-        stuckTimer = 0f;
+        approaching = false;
         state = State.Reposition;
     }
 
@@ -390,6 +383,9 @@ public class SkeletonMageAI : MonoBehaviour
     private void OnDrawGizmosSelected() {
         Vector3 chest = transform.position + (Vector3)chestOffset;
         Gizmos.color = Color.cyan; Gizmos.DrawWireSphere(chest, preferredMaxDistance);
-        Gizmos.color = Color.red; Gizmos.DrawWireSphere(chest, preferredMinDistance);
+        Gizmos.color = Color.red; Gizmos.DrawWireSphere(chest, meleeRange);
+        Vector2 direction = state == State.Melee ? swingDirection : Vector2.right;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(Chest + direction * meleeReach, meleeRadius);
     }
 }

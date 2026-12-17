@@ -361,9 +361,10 @@ def main():
 
     # Seluruh label memakai Romulus (Pix3M, CC BY).
     label("ui_txt_permainan_dijeda", "PERMAINAN DIJEDA", TEXT)
-    label("ui_txt_game_over", "GAME OVER", TEXT, scale=2, shade=TEXT_SEC)
-    label("ui_txt_kamu_telah_tumbang", "KAMU TELAH TUMBANG", RED_HI)
+    label("ui_txt_kamu_telah_gugur", "KAMU TELAH GUGUR", TEXT)
+    label("ui_txt_hint_menu", "Tekan M untuk menu utama", TEXT_SEC, outline=None, shadow=None)
     white = hx("ffffff")
+    label("ui_txt_checkpoint", "LANJUT DARI CHECKPOINT", white)
     label("ui_txt_lanjutkan", "LANJUTKAN", white)
     label("ui_txt_ulang_dari_awal", "ULANG DARI AWAL", white)
     label("ui_txt_menu_utama", "MENU UTAMA", white)

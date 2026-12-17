@@ -283,11 +283,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d4cd76790f7046039248d76b168a63f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkeletonMageAI
-  preferredMinDistance: 3.5
+  meleeEffect: {fileID: 1793393369093624094, guid: 011cc716c477b40479aa5aae42101a57, type: 3}
   preferredMaxDistance: 7
   distanceTolerance: 0.4
   chestOffset: {x: 0, y: 0.8}
-  stuckTime: 0.5
   projectilePrefab: {fileID: 2411649508989862321, guid: 0d15f34ed593049eeabd3070c388c78a, type: 3}
   telegraphDuration: 0.55
   shootPoseDuration: 0.2
