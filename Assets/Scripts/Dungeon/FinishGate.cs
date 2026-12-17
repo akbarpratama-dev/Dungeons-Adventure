@@ -67,7 +67,6 @@ public class FinishGate : MonoBehaviour
         Reached = true;
         if (CheckpointRun.Current) {
             CheckpointRun.Current.Data.stairs = true;
-            CheckpointRun.Current.Changed();
         }
         onFinish.Invoke();
     }

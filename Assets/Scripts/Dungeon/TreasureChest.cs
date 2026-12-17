@@ -56,7 +56,6 @@ public class TreasureChest : MonoBehaviour
         var run = CheckpointRun.Current;
         if (run) {
             run.Data.opened.Add(id);
-            run.Changed();
         }
         for (int i = 0; i < rewardCount; i++) {
             if (!rewardPrefab) continue;

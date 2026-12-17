@@ -2,10 +2,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ForgeResult { Success, NotEnoughCrystals, MaxLevel, HeartFull, PlayerInvalid, UnknownUpgrade, Busy, NoRouteUpgrade }
+public enum ForgeResult { Success, NotEnoughCrystals, MaxLevel, HeartFull, PlayerInvalid, UnknownUpgrade, Busy }
 
 // Logika Meja Tempa Lentera (brief v2): validasi, potong Nyr Crystal, terapkan efek, simpan level.
-// State hidup selama satu run (scene). Muat ulang scene = run baru = semua kembali ke Lv. 1.
 // UI hanya membaca dari sini; tidak ada level atau saldo yang disimpan di UI.
 public class ForgeUpgradeManager : MonoBehaviour
 {
@@ -20,7 +19,6 @@ public class ForgeUpgradeManager : MonoBehaviour
     public event Action<string> OnPurchased;
 
     public IReadOnlyList<ForgeUpgradeData> Upgrades => upgrades;
-    public int RemainingUpgrades => routeProgress ? routeProgress.Remaining : -1;
 
     public void OnVisit() { if (routeProgress) routeProgress.OnVisit(); }
 
@@ -47,7 +45,6 @@ public class ForgeUpgradeManager : MonoBehaviour
         if (!PlayerValid()) { return ForgeResult.PlayerInvalid; }
         int cost = u.CostFrom(LevelOf(id));
         if (cost < 0) { return ForgeResult.MaxLevel; }
-        if (routeProgress && !routeProgress.CanSpend(LevelOf(id))) { return ForgeResult.NoRouteUpgrade; }
         if (Crystals < cost) { return ForgeResult.NotEnoughCrystals; }
         return ForgeResult.Success;
     }
@@ -78,7 +75,6 @@ public class ForgeUpgradeManager : MonoBehaviour
             int from = LevelOf(id);
             int cost = u.CostFrom(from);
             if (!ResourceManager.Instance.TrySpendCrystals(cost)) { return ForgeResult.NotEnoughCrystals; }
-            if (routeProgress) routeProgress.Spend(from);
             levels[id] = from + 1;
             ApplyStat(u, from + 1);
             OnPurchased?.Invoke(id);

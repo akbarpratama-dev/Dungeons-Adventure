@@ -51,7 +51,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
         if (completed || !isActiveAndEnabled || !dialogue) return false;
         if (playing || GameplayState.InputLocked) return true;
         if (CheckpointRun.Current)
-            CheckpointRun.Current.Reach(4, arenaGate.transform.position + Vector3.left * 1.8f);
+            CheckpointRun.Current.Reach(4);
         StartCoroutine(Conversation());
         return true;
     }
@@ -112,7 +112,6 @@ public sealed partial class GraktharDialogue : MonoBehaviour
         completed = true;
         if (CheckpointRun.Current) {
             CheckpointRun.Current.Data.intro = true;
-            CheckpointRun.Current.Changed();
         }
         Release();
     }

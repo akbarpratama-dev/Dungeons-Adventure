@@ -64,7 +64,6 @@ public class SlimeAI : MonoBehaviour
 
         switch (state) {
             case State.Roaming:
-                // Mengincar bila Arka terlihat di ruangan yang sama (EnemyAwareness).
                 if (awareness.Tick(player)) { state = State.Chasing; break; }
                 if (Time.time >= nextRoamTime) {
                     pathfinding.MoveTo(Random.insideUnitCircle.normalized);

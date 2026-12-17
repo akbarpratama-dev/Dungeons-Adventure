@@ -265,7 +265,6 @@ public class ForgeMenuUI : MonoBehaviour
             stat += $" → {u.FormatValue(level + 1)}";
         }
         detailDesc.text = $"{u.description}\n\n{stat}";
-        if (forge.RemainingUpgrades >= 0) detailDesc.text += $"\nJatah tempa: {forge.RemainingUpgrades}";
         SetAction(forge.CanUpgrade(id), forge.MissingCrystalsFor(id));
     }
 
@@ -276,12 +275,6 @@ public class ForgeMenuUI : MonoBehaviour
             case ForgeResult.NotEnoughCrystals:
                 actionLabel.text = "Nyr Tidak Cukup";
                 detailDesc.text += $"\nButuh {missing} Nyr lagi.";
-                break;
-            case ForgeResult.NoRouteUpgrade:
-                actionLabel.text = "Tempa Terkunci";
-                detailDesc.text += forge.RemainingUpgrades > 0
-                    ? "\nLv. 3 terbuka setelah jalur utara bersih."
-                    : "\nBersihkan jalur untuk jatah tempa.";
                 break;
             case ForgeResult.MaxLevel: actionLabel.text = "Level Maksimum"; break;
             case ForgeResult.HeartFull: actionLabel.text = "Heart Penuh"; break;

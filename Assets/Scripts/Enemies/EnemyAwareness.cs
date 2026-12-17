@@ -1,28 +1,28 @@
 using UnityEngine;
 
-// Memasuki ruang asal membangunkan musuh. Setelah itu target dikunci sepanjang pengejaran.
+// Acquire on the gameplay camera, then keep chasing across room boundaries.
 public class EnemyAwareness : MonoBehaviour
 {
     [Tooltip("Titik mata relatif ke pivot musuh.")]
     [SerializeField] private Vector2 eyeOffset = new Vector2(0f, 0.6f);
 
-    private int spawnRoomId;
-    private DungeonRoom spawnRoom;
+    private Camera gameplayCamera;
+    private SpriteRenderer body;
     private bool aggro;
-    private bool spawnedInCorridor;
     private readonly RaycastHit2D[] hits = new RaycastHit2D[16];
 
-    private void Start() {
-        DungeonRoomMap.Prepare();
-        spawnRoomId = DungeonRoomMap.SpawnRoomAt(transform.position);
-        spawnedInCorridor = DungeonRoomMap.IsAvailable && spawnRoomId != 0 &&
-            DungeonRoomMap.RoomAt(transform.position) == 0;
-        if (!DungeonRoomMap.IsAvailable) { spawnRoom = DungeonRoom.At(transform.position); }
+    private void Awake() {
+        body = GetComponent<SpriteRenderer>();
     }
 
-    private bool PlayerEnteredSpawnRoom(Transform player) {
-        if (spawnRoomId != 0) { return DungeonRoomMap.RoomAt(player.position) == spawnRoomId; }
-        return spawnRoom != null && spawnRoom.Contains(player.position);
+    private bool InView() {
+        if (!gameplayCamera) gameplayCamera = Camera.main;
+        if (!gameplayCamera || !body || !body.enabled || !body.sprite) return false;
+        Bounds bounds = body.bounds;
+        Vector3 min = gameplayCamera.WorldToViewportPoint(bounds.min);
+        Vector3 max = gameplayCamera.WorldToViewportPoint(bounds.max);
+        return max.z >= gameplayCamera.nearClipPlane && min.z <= gameplayCamera.farClipPlane &&
+               max.x >= 0 && min.x <= 1 && max.y >= 0 && min.y <= 1;
     }
 
     // Jalur selebar `radius` dari `from` ke Arka bebas dari dinding & objek padat (peti, patung, ...)?
@@ -42,19 +42,9 @@ public class EnemyAwareness : MonoBehaviour
 
     public Vector2 Eye => (Vector2)transform.position + eyeOffset;
 
-    // Dipanggil AI tiap frame. Mengembalikan apakah musuh sedang mengincar Arka.
-    public bool Tick(Transform player, float corridorDetectionRange = 0f) {
-        if (player == null || (PlayerHealth.Instance != null && PlayerHealth.Instance.IsDead)) {
-            aggro = false;
-            return false;
-        }
-        if (!aggro) {
-            aggro = PlayerEnteredSpawnRoom(player) ||
-                (spawnedInCorridor && corridorDetectionRange > 0f &&
-                DungeonRoomMap.RoomAt(player.position) == 0 &&
-                ((Vector2)(player.position - transform.position)).sqrMagnitude <= corridorDetectionRange * corridorDetectionRange &&
-                HasClearLine(transform.position, player, 0.1f));
-        }
+    public bool Tick(Transform player) {
+        if (!player || !PlayerHealth.Instance || PlayerHealth.Instance.IsDead) aggro = false;
+        else if (!aggro && !GameplayState.InputLocked) aggro = InView();
         return aggro;
     }
 }

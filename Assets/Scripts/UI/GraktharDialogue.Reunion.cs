@@ -245,7 +245,7 @@ public sealed partial class GraktharDialogue
         LarasRescued = true;
         if (CheckpointRun.Current) {
             CheckpointRun.Current.Data.rescued = true;
-            CheckpointRun.Current.Reach(5, PlayerController.Instance.transform.position);
+            CheckpointRun.Current.Reach(5);
         }
         if (eastGate && arenaGate) {
             revealing = true;

@@ -53,19 +53,4 @@ public static class DungeonRoomMap
     public static int RoomAt(Vector2 position) {
         return IsAvailable && rooms.TryGetValue(floor.WorldToCell(position), out int id) ? id : 0;
     }
-
-    public static int SpawnRoomAt(Vector2 position) {
-        int roomId = RoomAt(position);
-        if (roomId != 0 || !IsAvailable) { return roomId; }
-
-        // Penjaga yang ditempatkan di lorong terikat ke ruangan terdekat.
-        float nearestDistance = float.PositiveInfinity;
-        foreach (var pair in rooms) {
-            float distance = ((Vector2)floor.GetCellCenterWorld(pair.Key) - position).sqrMagnitude;
-            if (distance >= nearestDistance) { continue; }
-            nearestDistance = distance;
-            roomId = pair.Value;
-        }
-        return roomId;
-    }
 }

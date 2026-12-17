@@ -3,9 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D))]
 public sealed class BossKeyPickup : MonoBehaviour
 {
-    // Safe end of the north corridor. The pickup room may still have living enemies.
-    [SerializeField] private Vector2 returnPoint = new(130.5f, 3f);
-
     private void OnTriggerEnter2D(Collider2D other) => TryCollect(other);
     private void OnTriggerStay2D(Collider2D other) => TryCollect(other);
 
@@ -15,7 +12,7 @@ public sealed class BossKeyPickup : MonoBehaviour
         var run = CheckpointRun.Current;
         if (run) {
             run.Data.key = true;
-            run.Reach(3, returnPoint);
+            run.Reach(3);
         }
         gameObject.SetActive(false);
         Destroy(gameObject);
