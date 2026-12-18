@@ -770,10 +770,15 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 ## 17.1 Rencana kontribusi berikutnya
 
-Ketiga fitur ini masih **direncanakan**. Pembagian di bawah bisa dipakai untuk membagi pekerjaan setelah pull.
+Pekerjaan yang direncanakan untuk tim:
 
-| Fitur | Cakupan awal | Cek saat playtest |
-|---|---|---|
+- Audio game
+- Minimap
+- Panduan awal dalam game dan pemetaan tombol
+
+Rancangan tiap fitur ditentukan oleh anggota tim yang mengerjakannya.
+
+---|---|---|
 | Audio game | SFX tebasan, kena hit, dodge, pickup, gerbang, checkpoint dan UI. Tambahkan ambience dungeon serta musik pertarungan Grakthar | Efek terdengar pada momen yang tepat dan petunjuk serangan tetap terbaca |
 | Minimap | Tampilkan posisi pemain dan bentuk ruangan serta lorong Dungeon Kastel. Detail yang ditampilkan, termasuk area yang belum dijelajahi dan penanda objektif, masih perlu disepakati | Cek posisi dan arah pemain saat berpindah antara jalur atas, selatan, dan utara. Pastikan minimap tidak menutup HUD |
 | Panduan awal dalam game | Tampilkan petunjuk singkat di ruang awal setelah prolog. Gunakan mapping di bagian 6.1 untuk WASD, mouse, klik kiri, Spasi, dan E. Perkenalkan Tab ketika pergantian karakter tersedia | Pemain baru bisa mulai bergerak, menyerang, dodge, dan berinteraksi tanpa membaca GDD |
