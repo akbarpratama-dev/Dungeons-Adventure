@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Gerbang jeruji (biru di layout). Terbuka sendiri saat Arka mendekat dan menutup lagi saat ia
+// Gerbang berkunci menunggu interaksi pertama. Gerbang biasa terbuka otomatis
 // menjauh. Bila `lockRoom` diisi (arena boss), gerbang terkunci tertutup selama Arka ada di dalam
 // ruangan itu dan masih ada musuh hidup, lalu terbuka setelah ruangan bersih.
 // Bila `requireClearedRoom` diisi (jeruji penjara Laras), gerbang tetap tertutup sampai ruangan
@@ -22,6 +22,22 @@ public class DungeonGate : MonoBehaviour
     private Vector3 closedPos;
     private float openAmount; // 0 tutup, 1 buka
     private bool wantOpen;
+    private bool openedWithKey;
+    private Vector3 gateCenter;
+    private Vector3 keyGuideAnchor;
+    private float unlockedUntil;
+    public bool UnlockedWithKey => openedWithKey;
+
+
+    void Unlock() {
+        PlayerController.Instance.UseBossKey();
+        if (CheckpointRun.Current) {
+            CheckpointRun.Current.Data.key = false;
+            CheckpointRun.Current.Data.bossGateOpened = true;
+        }
+        openedWithKey = true;
+        unlockedUntil = Time.time + .7f;
+    }
 
     public SpriteRenderer Bars => bars;
     public float LiftHeight => liftHeight;
@@ -29,7 +45,15 @@ public class DungeonGate : MonoBehaviour
     public bool IsOpen => openAmount > 0.95f;
 
     private void Awake() {
-        if (bars != null) { closedPos = bars.transform.localPosition; }
+        if (bars) {
+            closedPos = bars.transform.localPosition;
+            gateCenter = bars.bounds.center;
+        }
+        if (requiresBossKey) {
+            // The sprite has transparent padding. Use the blocker to locate the visible edge.
+            float leftEdge = blocker && blocker.enabled ? blocker.bounds.min.x : gateCenter.x;
+            keyGuideAnchor = new Vector3(leftEdge - .9f, gateCenter.y, gateCenter.z);
+        }
     }
 
     private void Update() {
@@ -38,7 +62,20 @@ public class DungeonGate : MonoBehaviour
         bool insideArena = lockRoom != null && lockRoom.PlayerInside;
         bool waitingForIntro = insideArena && arenaIntroduction && arenaIntroduction.isActiveAndEnabled
             && !arenaIntroduction.CombatStaged;
-        bool locked = (requiresBossKey && !insideArena && (!pc || !pc.BossKeyIcon))
+        if (requiresBossKey && pc && !insideArena) {
+            if (CheckpointRun.Current && CheckpointRun.Current.Data.bossGateOpened) openedWithKey = true;
+            Vector2 player = pc.transform.position;
+            float d = blocker && blocker.enabled ? Vector2.Distance(player, blocker.ClosestPoint(player))
+                : Vector2.Distance(player, gateCenter);
+            near = d <= openRadius;
+            if (d <= 2f && !openedWithKey) {
+                if (pc.BossKeyIcon) InteractionGuide.Offer(this, d, keyGuideAnchor, GuideIcon.Key, Unlock);
+                else InteractionGuide.Offer(this, d, keyGuideAnchor, GuideIcon.Locked);
+            } else if (near && Time.time < unlockedUntil)
+                InteractionGuide.Offer(this, d, keyGuideAnchor, GuideIcon.Open);
+        }
+        if (insideArena) openedWithKey = true;
+        bool locked = (requiresBossKey && !insideArena && !openedWithKey)
                       || (insideArena && !waitingForIntro && lockRoom.HasLivingEnemies())
                       || (requireClearedRoom != null && requireClearedRoom.HasLivingEnemies());
         wantOpen = (near || waitingForIntro) && !locked;

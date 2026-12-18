@@ -42,6 +42,8 @@ public partial class PlayerController : MonoBehaviour
 
     public Sprite BossKeyIcon { get; private set; }
 
+    public void UseBossKey() => BossKeyIcon = null;
+
     public bool TryCollectBossKey(Sprite icon) {
         if (!icon || BossKeyIcon || GameplayState.InputLocked) return false;
         var health = GetComponent<PlayerHealth>();
@@ -92,9 +94,26 @@ public partial class PlayerController : MonoBehaviour
         myAnimator.SetFloat("MoveY", movement.y);
     }
 
+    private readonly List<RaycastHit2D> goblinHits = new();
+
     private void Move() {
         if (knockback.GettingKnockedBack) {return; }
-        rb.linearVelocity = movement * moveSpeed;
+        Vector2 velocity = movement * moveSpeed;
+        if (velocity.sqrMagnitude > 0f) {
+            // Stop short of solid goblin bodies before physics can transfer dash momentum.
+            const float skin = .04f;
+            var filter = new ContactFilter2D { useTriggers = false };
+            float step = velocity.magnitude * Time.fixedDeltaTime;
+            rb.Cast(velocity.normalized, filter, goblinHits, step + skin);
+            foreach (var hit in goblinHits) {
+                if (!hit.rigidbody || !hit.rigidbody.TryGetComponent<GoblinSwordsmanAI>(out _)) continue;
+                float safeSpeed = Mathf.Max(0f, hit.distance - skin) / Time.fixedDeltaTime;
+                float closingSpeed = -Vector2.Dot(velocity, hit.normal);
+                float limit = safeSpeed * Mathf.Max(0, -Vector2.Dot(velocity.normalized, hit.normal));
+                if (closingSpeed > limit) velocity += hit.normal * (closingSpeed - limit);
+            }
+        }
+        rb.linearVelocity = velocity;
     }
 
     private void AdjustPlayerFacingDirection() {

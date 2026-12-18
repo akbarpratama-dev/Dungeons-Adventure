@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2411649508989862321, guid: 0d15f34ed593049eeabd3070c388c78a, type: 3}
+      propertyPath: speed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 280810815545122358, guid: 0d15f34ed593049eeabd3070c388c78a, type: 3}
       propertyPath: m_PointLightOuterRadius
       value: 0.85

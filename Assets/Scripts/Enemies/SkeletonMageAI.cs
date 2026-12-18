@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 [RequireComponent(typeof(Rigidbody2D), typeof(EnemyPathfinding), typeof(EnemyHealth))]
 public class SkeletonMageAI : MonoBehaviour
 {
-    private enum State { Idle, Reposition, Dodge, Telegraph, Melee, Shoot, Recovery, Dead }
+    private enum State { Idle, Reposition, Telegraph, Melee, Shoot, Recovery, Dead }
 
     [Header("Pukulan tongkat")]
     [SerializeField, Min(.1f)] private float meleeRange = 1.85f;
@@ -24,10 +24,8 @@ public class SkeletonMageAI : MonoBehaviour
     [SerializeField] private Vector2 chestOffset = new Vector2(0f, 0.8f);
     [Header("Varian penggelap")]
     [SerializeField] private bool darkCaster;
-    [SerializeField] private float dodgeRange = 2.35f;
-    [SerializeField] private float dodgeDuration = 0.22f;
-    [SerializeField] private float dodgeSpeed = 9f;
-    [SerializeField] private float dodgeCooldown = 2.4f;
+    [SerializeField] private float shadowShotCooldown = .5f;
+    [SerializeField, Min(.05f)] private float shadowShotInterval = .24f;
     [SerializeField] private SpriteRenderer glowingEye;
     [SerializeField] private Vector2 castEyeOffset = new Vector2(-0.09f, 1.22f);
     [SerializeField] private Vector2 shootEyeOffset = new Vector2(-0.12f, 1.16f);
@@ -63,7 +61,6 @@ public class SkeletonMageAI : MonoBehaviour
     [SerializeField] private string telegraphState = "Telegraph";
     [SerializeField] private string shootState = "Shoot";
     [SerializeField] private string recoveryState = "Recovery";
-    [SerializeField] private string dodgeState = "Walk";
     [SerializeField] private bool animatedEye;
 
     private State state = State.Idle;
@@ -79,7 +76,6 @@ public class SkeletonMageAI : MonoBehaviour
     private int currentAnim;
     private bool facingRight = true;
     private float nextAttackTime;
-    private float nextDodgeTime;
     private bool holdsDarkness;
     private bool interrupted;
     private float glowLevel;
@@ -136,36 +132,9 @@ public class SkeletonMageAI : MonoBehaviour
 
             case State.Reposition:
                 if (!awareness.Tick(player)) { state = State.Idle; break; }
-                if (darkCaster && dist > meleeRange && dist <= dodgeRange && Time.time >= nextDodgeTime &&
-                    !knockback.GettingKnockedBack && TryDodge()) { break; }
                 UpdateReposition(toPlayer, dist);
                 break;
         }
-    }
-
-    private bool TryDodge() {
-        Vector2 away = ((Vector2)transform.position - (Vector2)player.position).normalized;
-        if (away == Vector2.zero) { return false; }
-        Vector2 side = new Vector2(-away.y, away.x);
-        if (pathfinding.IsDirectionBlocked(side)) side = -side;
-        if (pathfinding.IsDirectionBlocked(side)) return false;
-        StartCoroutine(Dodge(side));
-        return true;
-    }
-
-    private IEnumerator Dodge(Vector2 direction) {
-        state = State.Dodge;
-        StopMoving();
-        Face(direction.x);
-        PlayAnim(dodgeState);
-        nextDodgeTime = Time.time + dodgeCooldown;
-        for (float t = 0; t < dodgeDuration; t += Time.fixedDeltaTime) {
-            yield return new WaitForFixedUpdate();
-            if (knockback.GettingKnockedBack || PlayerHealth.Instance.IsDead ||
-                !pathfinding.TryStep(direction, dodgeSpeed * Time.fixedDeltaTime)) { break; }
-        }
-        approaching = false;
-        state = State.Reposition;
     }
 
     private Vector2 TargetCenter => targetBody ? targetBody.bounds.center : player.position;
@@ -254,6 +223,13 @@ public class SkeletonMageAI : MonoBehaviour
         float t = 0f;
         while (t < telegraphDuration) {
             if (health.IsDead || knockback.GettingKnockedBack) { interrupted = true; break; }
+            Vector2 toPlayer = TargetCenter - Chest;
+            if (toPlayer.magnitude <= meleeRange && awareness.HasClearLine(Chest, player, .1f)) {
+                SetGlow(0f);
+                EndDarkCast();
+                yield return Swing(toPlayer);
+                yield break;
+            }
             t += Time.deltaTime;
             float k = Mathf.Clamp01(t / telegraphDuration);
             SetGlow(k * k);
@@ -268,7 +244,7 @@ public class SkeletonMageAI : MonoBehaviour
             yield break;
         }
 
-        // 2. SHOOT — satu peluru lurus ke target yang dikunci.
+        // 2. SHOOT — Shadow Mage menembak dua kali ke target yang dikunci.
         state = State.Shoot;
         facingRight = lockedRight;
         ApplyFacing();
@@ -277,6 +253,14 @@ public class SkeletonMageAI : MonoBehaviour
         SetGlow(darkCaster ? 0f : 1f);
         if (darkCaster) { SetEye(shootEyeOffset, true); }
         Fire(lockedTarget);
+
+        if (darkCaster) {
+            yield return new WaitForSeconds(shadowShotInterval);
+            if (!knockback.GettingKnockedBack && PlayerHealth.Instance && !PlayerHealth.Instance.IsDead) {
+                animator.Play(shootState, 0, 0f);
+                Fire(lockedTarget);
+            }
+        }
 
         t = 0f;
         while (t < shootPoseDuration) {
@@ -289,15 +273,15 @@ public class SkeletonMageAI : MonoBehaviour
         EndDarkCast();
 
         // 3. RECOVERY — tongkat turun, diam, bisa dibalas.
-        yield return Recover(recoveryDuration);
+        yield return Recover(recoveryDuration, darkCaster);
     }
 
-    private IEnumerator Recover(float duration) {
+    private IEnumerator Recover(float duration, bool shadowShot = false) {
         state = State.Recovery;
         StopMoving();
         PlayAnim(recoveryState);
         yield return new WaitForSeconds(duration);
-        nextAttackTime = Time.time + attackCooldown;
+        nextAttackTime = Time.time + (shadowShot ? shadowShotCooldown : attackCooldown);
         approaching = false;
         state = State.Reposition;
     }

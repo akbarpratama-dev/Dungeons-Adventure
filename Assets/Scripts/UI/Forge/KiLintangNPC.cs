@@ -31,7 +31,6 @@ public class KiLintangNPC : MonoBehaviour
     public bool HasMetPlayer { get; private set; }
     private bool greetedAfterNorth;
     private bool cancelRequested;
-    private float bobTime;
     private float prevTimeScale = 1f;
 
     private void Awake() {
@@ -54,16 +53,15 @@ public class KiLintangNPC : MonoBehaviour
 
     private void Update() {
         bool near = !talking && PlayerNear();
-        if (talkBubble != null) { talkBubble.enabled = near && metBefore; }
-        if (alertBubble != null) { alertBubble.enabled = !metBefore && !talking; }
-
-        bobTime += Time.unscaledDeltaTime;
-        if (alertBubble != null && alertBubble.enabled) {
-            alertBubble.transform.localPosition = new Vector3(alertBubble.transform.localPosition.x, alertBaseY + Mathf.Round(Mathf.Sin(bobTime * 4f) * 1f) / 16f, 0f);
-        }
-
-        if (near && interactAction.WasPressedThisFrame()) { StartCoroutine(Converse()); }
+        if (alertBubble) alertBubble.enabled = false;
+        if (!near) return;
+        float distance = Vector2.Distance(PlayerController.Instance.transform.position,
+            interactionPoint ? interactionPoint.position : transform.position);
+        InteractionGuide.Offer(this, distance, transform.position + Vector3.up * (alertBaseY - .9f),
+            metBefore ? GuideIcon.Shop : GuideIcon.Talk, Talk);
     }
+
+    void Talk() => StartCoroutine(Converse());
 
     private bool PlayerNear() {
         if (GameplayState.InputLocked || PlayerController.Instance == null) { return false; }
