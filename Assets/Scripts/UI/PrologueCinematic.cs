@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,7 +7,8 @@ using UnityEngine.UI;
 // Prolog pembuka. Memakai kotak dialog, potongan gambar, dan tombol lanjut yang sama dengan
 // sinematik Grakthar (GraktharDialogue). Naskah: storyboard prolog scene 01 sampai 07E, ditambah 07F.
 // Gambar dimuat satu per satu dari Resources/Prologue lalu dilepas, supaya tidak membebani memori
-// selama bermain. Diputar sekali per sesi; "Coba Lagi" setelah Game Over langsung ke permainan.
+// selama bermain. Hanya scene 07 yang berupa klip video (PrologueFilm).
+// Diputar sekali per sesi; "Coba Lagi" setelah Game Over langsung ke permainan.
 public sealed class PrologueCinematic : MonoBehaviour
 {
     private enum Enter { Cut, Dissolve, FadeFromBlack }
@@ -28,6 +30,7 @@ public sealed class PrologueCinematic : MonoBehaviour
     {
         public RawImage Image;
         public AspectRatioFitter Framing;
+        public PrologueFilm Film;
         public Shot Shot;
         public float Time;
     }
@@ -114,8 +117,8 @@ public sealed class PrologueCinematic : MonoBehaviour
                 ("Bima", "Mungkin ini yang kita cari..."),
                 (Narrator, "Bima pun mengangkat sedikit batu itu."),
             } },
-        new() { Image = "PRO_07A", Auto = true, Seconds = 2f, ZoomTo = 1.05f },
-        new() { Image = "PRO_07B", Auto = true, Seconds = 2f, ZoomTo = 1.06f, ShakeTo = .0015f },
+        new() { Image = "PRO_07A", Auto = true, Seconds = 2.8f, ZoomTo = 1.05f },
+        new() { Image = "PRO_07B", Auto = true, Seconds = 3.2f, ZoomTo = 1.06f, ShakeTo = .0015f },
         new() { Image = "PRO_07C", Auto = true, Seconds = 3f, ZoomFrom = 1.32f, ZoomTo = 1.36f,
             FocusFrom = new(.62f, 0f), FocusTo = new(.62f, 0f), ShakeFrom = .001f, ShakeTo = .002f,
             Pages = new[] { ("Laras", "Bima! Letakkan kembali!") } },
@@ -123,7 +126,7 @@ public sealed class PrologueCinematic : MonoBehaviour
             Pages = new[] { ("Bima", "Aku sudah meletakkannya!") } },
         new() { Image = "PRO_07E", Auto = true, Seconds = 3.5f, ZoomFrom = 1.12f, ZoomTo = 1.05f, ShakeFrom = .002f, ShakeTo = .007f,
             Pages = new[] { ("Arka", "Laras! Bima! Pegang tanganku!") } },
-        new() { Image = "PRO_07F", Auto = true, Seconds = 1.8f, ZoomFrom = 1.05f, ZoomTo = 1.14f, ShakeFrom = .005f, ShakeTo = .009f },
+        new() { Image = "PRO_07F", Auto = true, Seconds = 2.7f, ZoomFrom = 1.05f, ZoomTo = 1.14f, ShakeFrom = .005f, ShakeTo = .009f },
     };
 
     [SerializeField] private KiDialogueBox dialogue;
@@ -154,6 +157,8 @@ public sealed class PrologueCinematic : MonoBehaviour
     private readonly InputAction skip = new("SkipPrologue", InputActionType.Button, "<Keyboard>/escape");
     private Image matte, curtain;
     private Layer front, back;
+    private PrologueFilm upcoming;
+    private readonly List<PrologueFilm> films = new();
     private Text skipLabel;
     private UIFade box;
     private bool playing, ending, boxOpen, portraitWasVisible;
@@ -205,12 +210,13 @@ public sealed class PrologueCinematic : MonoBehaviour
     private IEnumerator Play() {
         for (int i = 0; i < Shots.Length; i++) {
             Shot shot = Shots[i];
-            Texture2D texture = null;
-            yield return Load(shot.Image, t => texture = t);
+            PrologueFilm film = null;
+            yield return Cue(shot.Image, f => film = f);
 
             if (shot.Enter != Enter.Cut || shot.Pages.Length == 0) { yield return CloseBox(); }
             if (shot.Enter == Enter.FadeFromBlack && curtain.color.a < 1f) { yield return Fade(Color.black, 0f, 1f, fadeSeconds); }
-            Show(shot, texture, shot.Enter == Enter.Dissolve);
+            Show(shot, film, shot.Enter == Enter.Dissolve);
+            if (i + 1 < Shots.Length && IsClip(Shots[i + 1].Image)) { upcoming = Open(Shots[i + 1].Image); }
             if (shot.Enter == Enter.FadeFromBlack) { yield return Fade(Color.black, 1f, 0f, fadeSeconds); }
             if (shot.Enter == Enter.Dissolve) { yield return Dissolve(); }
 
@@ -283,6 +289,7 @@ public sealed class PrologueCinematic : MonoBehaviour
         }
 
         portraits[0].transform.SetAsLastSibling(); // Arka di depan saat ujung jubah bertumpuk.
+        var sparks = CreateOverlay<PrologueSparks>("Sparks", frame.transform);
         yield return Fade(Color.black, 1f, 0f, .4f);
         speaker.text = "";
         dialogue.SetCinematicLayout(true, false);
@@ -291,6 +298,7 @@ public sealed class PrologueCinematic : MonoBehaviour
             if (!boxOpen) { dialogue.Open(); boxOpen = true; }
             dialogue.Say(cast[i].line);
             while (box.Animating) { yield return null; }
+            sparks.Burst(cast[i].x, .3f);
             for (float t = 0f; ; t += Step) {
                 float k = Mathf.Clamp01(t / introRiseSeconds);
                 Place(portraits[i], cast[i].x, 1f - Mathf.Pow(1f - k, 3f));
@@ -364,6 +372,7 @@ public sealed class PrologueCinematic : MonoBehaviour
         matte.gameObject.SetActive(false);
         Clear(front);
         Clear(back);
+        DiscardAll();
         skipLabel.gameObject.SetActive(false);
         while (box.Animating) { yield return null; }
         yield return Resources.UnloadUnusedAssets();
@@ -482,6 +491,7 @@ public sealed class PrologueCinematic : MonoBehaviour
 
     private void Release() {
         if (landscapeMaterial) Destroy(landscapeMaterial);
+        DiscardAll();
         RestoreGameplay();
         if (!playing) { return; }
         playing = false;
@@ -529,7 +539,8 @@ public sealed class PrologueCinematic : MonoBehaviour
             Mathf.Clamp(focus.y * free + shake.y, 0f, free), size, size);
     }
 
-    private void Show(Shot shot, Texture2D texture, bool keepPrevious) {
+    private void Show(Shot shot, PrologueFilm film, bool keepPrevious) {
+        Texture texture = film.Texture;
         (front, back) = (back, front);
         front.Image.transform.SetSiblingIndex(back.Image.transform.GetSiblingIndex());
         // Scene 1 pans by fractions of a pixel. Keep sharpening for the static drought shot only.
@@ -539,6 +550,7 @@ public sealed class PrologueCinematic : MonoBehaviour
             if (shader) landscapeMaterial = new Material(shader);
         }
         front.Image.material = sharpen ? landscapeMaterial : null;
+        front.Film = film;
         front.Image.texture = texture;
         front.Framing.aspectRatio = texture ? (float)texture.width / texture.height : 16f / 9f;
         front.Shot = shot;
@@ -546,6 +558,7 @@ public sealed class PrologueCinematic : MonoBehaviour
         front.Image.color = keepPrevious ? new Color(1f, 1f, 1f, 0f) : Color.white;
         front.Image.gameObject.SetActive(true);
         MoveCamera(front);
+        film.Play();
         if (!keepPrevious) { Clear(back); }
     }
 
@@ -559,12 +572,46 @@ public sealed class PrologueCinematic : MonoBehaviour
     }
 
     private void Clear(Layer layer) {
-        Texture old = layer.Image.texture;
+        PrologueFilm old = layer.Film;
+        layer.Film = null;
         layer.Shot = null;
         layer.Image.texture = null;
         layer.Image.gameObject.SetActive(false);
         Layer other = layer == front ? back : front;
-        if (old && old != other.Image.texture) { Resources.UnloadAsset(old); }
+        if (old != null && old != other.Film) { Discard(old); }
+    }
+
+    private static bool IsClip(string image) => image.StartsWith("PRO_07");
+
+    private PrologueFilm Open(string image) {
+        var film = new PrologueFilm(image, IsClip(image), transform);
+        films.Add(film);
+        return film;
+    }
+
+    private static IEnumerator Await(PrologueFilm film) {
+        for (float t = 0f; !film.Ready && !film.Failed && t < 4f; t += Step) { yield return null; }
+    }
+
+    // Klip ditunggu sampai frame pertamanya siap; gambar diam langsung dimuat.
+    private IEnumerator Cue(string image, System.Action<PrologueFilm> done) {
+        if (front.Film != null && front.Film.Name == image) { done(front.Film); yield break; }   // gambar sama, teruskan
+        PrologueFilm film = upcoming != null && upcoming.Name == image ? upcoming : Open(image);
+        upcoming = null;
+        yield return Await(film);
+        if (!film.Ready) { yield return Load(image, film.UseStill); }
+        done(film);
+    }
+
+    private void Discard(PrologueFilm film) {
+        films.Remove(film);
+        film.Dispose();
+    }
+
+    private void DiscardAll() {
+        foreach (PrologueFilm film in films) { film.Dispose(); }
+        films.Clear();
+        upcoming = null;
     }
 
     private IEnumerator Load(string image, System.Action<Texture2D> done) {

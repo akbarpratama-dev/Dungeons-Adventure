@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: 5e5af71ee63c5448c848620ac56cb88f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5701276627819819431
+    second: RoyalBossGate_0
+  - first:
+      213: -3552085315431525070
+    second: RoyalBossGate_1
+  - first:
+      213: 9115879297525482242
+    second: RoyalBossGate_2
+  - first:
+      213: -4283791168104463995
+    second: RoyalBossGate_3
+  - first:
+      213: 2331008049348853820
+    second: RoyalBossGate_4
+  - first:
+      213: 3114397159608520565
+    second: RoyalBossGate_5
+  - first:
+      213: -3764479132906721144
+    second: RoyalBossGate_6
+  - first:
+      213: -6838166305111281370
+    second: RoyalBossGate_7
+  - first:
+      213: -6652057706881653667
+    second: RoyalBossGate_8
+  - first:
+      213: -3446563968151573441
+    second: RoyalBossGate_9
+  - first:
+      213: 8351859647803841
+    second: RoyalBossGate_10
+  - first:
+      213: 1144192833197839895
+    second: RoyalBossGate_11
+  - first:
+      213: -5007444571364988754
+    second: RoyalBossGate_12
+  - first:
+      213: 6386165450750792521
+    second: RoyalBossGate_13
+  - first:
+      213: 1748336300061206388
+    second: RoyalBossGate_14
+  - first:
+      213: 4015054900995085576
+    second: RoyalBossGate_15
+  - first:
+      213: 1533584415860747458
+    second: RoyalBossGate_16
+  - first:
+      213: 5591768388627002021
+    second: RoyalBossGate_17
+  - first:
+      213: -992637717916031924
+    second: RoyalBossGate_18
+  - first:
+      213: -1171208304707822426
+    second: RoyalBossGate_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 226
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RoyalBossGate_0
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 663
+        width: 366
+        height: 611
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e00981d1ff0e0b0800000000000000
+      internalID: -5701276627819819431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_1
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 635
+        width: 48
+        height: 239
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23592d1b93574bec0800000000000000
+      internalID: -3552085315431525070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_2
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 1006
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20308505ceb128e70800000000000000
+      internalID: 9115879297525482242
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_3
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 1035
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5818d2d01aaec84c0800000000000000
+      internalID: -4283791168104463995
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_4
+      rect:
+        serializedVersion: 2
+        x: 360
+        y: 951
+        width: 14
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c30c30e7877695020800000000000000
+      internalID: 2331008049348853820
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_5
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 13
+        width: 674
+        height: 1286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f83f347bf883b20800000000000000
+      internalID: 3114397159608520565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_6
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 871
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88079b67c22e1cbc0800000000000000
+      internalID: -3764479132906721144
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_7
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 933
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621fbc4c9f3f911a0800000000000000
+      internalID: -6838166305111281370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_8
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 567
+        width: 71
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d546beb72c42fa3a0800000000000000
+      internalID: -6652057706881653667
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_9
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 548
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c2aa6e4585b20d0800000000000000
+      internalID: -3446563968151573441
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_10
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 543
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1758bd8fbad1000800000000000000
+      internalID: 8351859647803841
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_11
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 533
+        width: 21
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7161e41d15df0ef00800000000000000
+      internalID: 1144192833197839895
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_12
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 439
+        width: 32
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea8e45361bbf18ab0800000000000000
+      internalID: -5007444571364988754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_13
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 503
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9439fd064a730a850800000000000000
+      internalID: 6386165450750792521
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_14
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 485
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477a1111a96534810800000000000000
+      internalID: 1748336300061206388
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_15
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 381
+        width: 56
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 805d087e82758b730800000000000000
+      internalID: 4015054900995085576
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_16
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 439
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cc6474a6e2684510800000000000000
+      internalID: 1533584415860747458
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_17
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 319
+        width: 64
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2fe5619b3f99d40800000000000000
+      internalID: 5591768388627002021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_18
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 273
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44e5f831417932f0800000000000000
+      internalID: -992637717916031924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RoyalBossGate_19
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 271
+        width: 27
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac17ef80480fbfe0800000000000000
+      internalID: -1171208304707822426
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RoyalBossGate_0: -5701276627819819431
+      RoyalBossGate_1: -3552085315431525070
+      RoyalBossGate_10: 8351859647803841
+      RoyalBossGate_11: 1144192833197839895
+      RoyalBossGate_12: -5007444571364988754
+      RoyalBossGate_13: 6386165450750792521
+      RoyalBossGate_14: 1748336300061206388
+      RoyalBossGate_15: 4015054900995085576
+      RoyalBossGate_16: 1533584415860747458
+      RoyalBossGate_17: 5591768388627002021
+      RoyalBossGate_18: -992637717916031924
+      RoyalBossGate_19: -1171208304707822426
+      RoyalBossGate_2: 9115879297525482242
+      RoyalBossGate_3: -4283791168104463995
+      RoyalBossGate_4: 2331008049348853820
+      RoyalBossGate_5: 3114397159608520565
+      RoyalBossGate_6: -3764479132906721144
+      RoyalBossGate_7: -6838166305111281370
+      RoyalBossGate_8: -6652057706881653667
+      RoyalBossGate_9: -3446563968151573441
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

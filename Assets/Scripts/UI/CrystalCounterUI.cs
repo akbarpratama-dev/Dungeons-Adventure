@@ -62,7 +62,7 @@ public class CrystalCounterUI : MonoBehaviour
         float end = FadeIn + Hold + FadeOut;
         objective.enabled = objectiveTime < end;
         if (!objective.enabled) return;
-        objective.rectTransform.anchoredPosition = Vector2.down * (bossKeyImage ? 60f : 30f);
+        objective.rectTransform.anchoredPosition = Vector2.down * (bossKeyImage && bossKeyImage.transform.parent.gameObject.activeSelf ? 60f : 30f);
         float alpha = Mathf.Min(objectiveTime / FadeIn, (end - objectiveTime) / FadeOut);
         objective.canvasRenderer.SetAlpha(Mathf.Clamp01(alpha));
         objectiveTime += Time.unscaledDeltaTime;
@@ -82,9 +82,11 @@ public class CrystalCounterUI : MonoBehaviour
         objective.alignment = TextAnchor.UpperRight;
         objective.color = new Color32(255, 226, 164, 255);
         objective.raycastTarget = false;
+
         var outline = objective.gameObject.AddComponent<Outline>();
         outline.effectColor = new Color(0, 0, 0, .95f);
         outline.effectDistance = new Vector2(1, -1);
+        gameObject.AddComponent<InteractionGuide>().Init(objective);
     }
 
     private void Awake() {

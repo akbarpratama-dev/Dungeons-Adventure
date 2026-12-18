@@ -21,6 +21,12 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     };
 
     private readonly InputAction advance = new("Advance", InputActionType.Button, "<Keyboard>/e");
+    private enum SkippableScene { None, Introduction, Reunion }
+    private SkippableScene skippableScene;
+    private readonly InputAction skip = new("SkipCutscene", InputActionType.Button, "<Keyboard>/escape");
+    private Text skipLabel;
+    private float skipHeld;
+
     private Image backdrop;
     private RawImage illustration;
     private AspectRatioFitter framing;
@@ -39,6 +45,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
         advance.AddBinding("<Keyboard>/enter");
         advance.AddBinding("<Mouse>/leftButton");
         advance.AddBinding("<Gamepad>/buttonSouth");
+        skip.AddBinding("<Gamepad>/start");
         presentation = GetComponent<OrcPresentation>();
     }
 
@@ -72,6 +79,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
 
     private IEnumerator Conversation() {
         BeginDialogue();
+        EnableSkip(SkippableScene.Introduction);
         CombatStaged = true;
         backdrop.gameObject.SetActive(false);
         illustration.gameObject.SetActive(false);
@@ -105,15 +113,76 @@ public sealed partial class GraktharDialogue : MonoBehaviour
 
         backdrop.gameObject.SetActive(false);
         illustration.gameObject.SetActive(false);
+        StageCombat();
+        yield return Fade(1f, 0f, .48f);
+        FinishIntroduction();
+    }
+
+    private void StageCombat() {
         if (arenaGate) arenaGate.SetEncounterOpen(false);
         if (presentation) presentation.Show();
-        yield return Fade(1f, 0f, .48f);
+    }
 
+    private void FinishIntroduction() {
         completed = true;
         if (CheckpointRun.Current) {
             CheckpointRun.Current.Data.intro = true;
         }
         Release();
+    }
+
+    private void EnableSkip(SkippableScene scene) {
+        skippableScene = scene;
+        skipHeld = 0f;
+        skip.Enable();
+        if (!skipLabel) {
+            skipLabel = CreateOverlay<Text>("Cutscene skip", dialogue.transform.parent);
+            skipLabel.font = speaker.font;
+            skipLabel.fontSize = Mathf.RoundToInt(speaker.fontSize * .62f);
+            skipLabel.alignment = TextAnchor.UpperRight;
+            skipLabel.rectTransform.offsetMax = new Vector2(-skipLabel.fontSize, -skipLabel.fontSize * .7f);
+            var outline = skipLabel.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color(0f, 0f, 0f, .85f);
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
+        }
+        skipLabel.text = "Tahan Esc untuk lewati";
+        skipLabel.transform.SetAsLastSibling();
+        skipLabel.gameObject.SetActive(true);
+    }
+
+    private void UpdateSkip() {
+        if (skippableScene == SkippableScene.None) return;
+        const float holdDuration = .8f;
+        skipHeld = skip.IsPressed() ? skipHeld + Time.unscaledDeltaTime : 0f;
+        skipLabel.color = new Color(.91f, .89f, .83f, Mathf.Lerp(.55f, 1f, skipHeld / holdDuration));
+        if (skipHeld < holdDuration) return;
+
+        var scene = skippableScene;
+        DisableSkip();
+        StopAllCoroutines();
+        StartCoroutine(SkipScene(scene));
+    }
+
+    private IEnumerator SkipScene(SkippableScene scene) {
+        dialogue.Close();
+        float alpha = curtain.gameObject.activeSelf ? curtain.color.a : 0f;
+        yield return Fade(alpha, 1f, .4f);
+        if (follow) {
+            follow.RevealTarget = null;
+            follow.RevealWeight = 0f;
+        }
+        backdrop.gameObject.SetActive(false);
+        illustration.gameObject.SetActive(false);
+        if (scene == SkippableScene.Introduction) StageCombat();
+        yield return Fade(1f, 0f, .6f);
+        if (scene == SkippableScene.Introduction) FinishIntroduction();
+        else FinishReunion();
+    }
+
+    private void DisableSkip() {
+        skippableScene = SkippableScene.None;
+        skip.Disable();
+        if (skipLabel) skipLabel.gameObject.SetActive(false);
     }
 
     private IEnumerator ReadPage(string page) {
@@ -181,6 +250,7 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     }
 
     private void Release() {
+        DisableSkip();
         advance.Disable();
         if (backdrop) backdrop.gameObject.SetActive(false);
         if (illustration) {
@@ -204,7 +274,6 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     private void OnDisable() {
         StopAllCoroutines();
         StopReveal();
-        interact.Disable();
         if (talkPrompt) talkPrompt.enabled = false;
         if (!playing) return;
         if (dialogue) dialogue.GetComponent<UIFade>().SetVisibleImmediate(false);
@@ -219,7 +288,8 @@ public sealed partial class GraktharDialogue : MonoBehaviour
     }
 
     private void OnDestroy() {
-        interact.Dispose();
         advance.Dispose();
+        skip.Dispose();
+        if (skipLabel) Destroy(skipLabel.gameObject);
     }
 }

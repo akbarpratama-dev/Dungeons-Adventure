@@ -376,7 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f77ba4abffa45ae8b93f8e1cdf1262, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  startingHealth: 4
+  startingHealth: 3
   deathVFXPrefab: {fileID: 0}
   knockBackThrust: 15
   deathAnimState: Death

@@ -1,0 +1,1705 @@
+fileFormatVersion: 2
+guid: 73a6cc4a98e5d4efc87a6aadf083d868
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4722627986321848620
+    second: InteractionIcons_0
+  - first:
+      213: -3531760500266852256
+    second: InteractionIcons_1
+  - first:
+      213: 8062362512127149596
+    second: InteractionIcons_2
+  - first:
+      213: 5004015664396402621
+    second: InteractionIcons_3
+  - first:
+      213: 8686250372779282557
+    second: InteractionIcons_4
+  - first:
+      213: 5730610218865275166
+    second: InteractionIcons_5
+  - first:
+      213: -7161100437727444752
+    second: InteractionIcons_6
+  - first:
+      213: -396550229213647750
+    second: InteractionIcons_7
+  - first:
+      213: 4938995977790743270
+    second: InteractionIcons_8
+  - first:
+      213: 1384410322808512773
+    second: InteractionIcons_9
+  - first:
+      213: -3429660617839446055
+    second: InteractionIcons_10
+  - first:
+      213: 1291771801433371308
+    second: InteractionIcons_11
+  - first:
+      213: -4795983230532587721
+    second: InteractionIcons_12
+  - first:
+      213: -5708477400285144228
+    second: InteractionIcons_13
+  - first:
+      213: -3003974096941913836
+    second: InteractionIcons_14
+  - first:
+      213: 524047548829224695
+    second: InteractionIcons_15
+  - first:
+      213: -5940661826330349111
+    second: InteractionIcons_16
+  - first:
+      213: -537792622546621440
+    second: InteractionIcons_17
+  - first:
+      213: 5470719872278968139
+    second: InteractionIcons_18
+  - first:
+      213: -68178552837741072
+    second: InteractionIcons_19
+  - first:
+      213: -2805335141675580102
+    second: InteractionIcons_20
+  - first:
+      213: -8809798538367380213
+    second: InteractionIcons_21
+  - first:
+      213: 2858683808723617507
+    second: InteractionIcons_22
+  - first:
+      213: -1374334277275997371
+    second: InteractionIcons_23
+  - first:
+      213: 3633106479862892303
+    second: InteractionIcons_24
+  - first:
+      213: 5069289208993144021
+    second: InteractionIcons_25
+  - first:
+      213: -1105991394641717487
+    second: InteractionIcons_26
+  - first:
+      213: -5332009163501123606
+    second: InteractionIcons_27
+  - first:
+      213: -5181361329436927875
+    second: InteractionIcons_28
+  - first:
+      213: -6570414278319013387
+    second: InteractionIcons_29
+  - first:
+      213: 2826879292920516212
+    second: InteractionIcons_30
+  - first:
+      213: 3828840423749171799
+    second: InteractionIcons_31
+  - first:
+      213: 4775527549351585832
+    second: InteractionIcons_32
+  - first:
+      213: 3208355777004768947
+    second: InteractionIcons_33
+  - first:
+      213: -506763942893372968
+    second: InteractionIcons_34
+  - first:
+      213: -8207927413530891835
+    second: InteractionIcons_35
+  - first:
+      213: 6388370127264681706
+    second: InteractionIcons_36
+  - first:
+      213: -6985578598427944801
+    second: InteractionIcons_37
+  - first:
+      213: -7079268458374388834
+    second: InteractionIcons_38
+  - first:
+      213: 9134361988022401158
+    second: InteractionIcons_39
+  - first:
+      213: 7257738292524703849
+    second: InteractionIcons_40
+  - first:
+      213: -6108237376860680972
+    second: InteractionIcons_41
+  - first:
+      213: -1090596111838691704
+    second: InteractionIcons_42
+  - first:
+      213: 1616140921433937753
+    second: InteractionIcons_43
+  - first:
+      213: -7066743010698399146
+    second: InteractionIcons_44
+  - first:
+      213: 5139048423006323716
+    second: InteractionIcons_45
+  - first:
+      213: -4747647482235327664
+    second: InteractionIcons_46
+  - first:
+      213: 733261975465006585
+    second: InteractionIcons_47
+  - first:
+      213: 560913564845469383
+    second: InteractionIcons_48
+  - first:
+      213: 980312014810019125
+    second: InteractionIcons_49
+  - first:
+      213: 5262366100587894503
+    second: InteractionIcons_50
+  - first:
+      213: -1974264111233137344
+    second: InteractionIcons_51
+  - first:
+      213: -4999313829640066389
+    second: InteractionIcons_52
+  - first:
+      213: -4475794693175900186
+    second: InteractionIcons_53
+  - first:
+      213: -2282528886015173122
+    second: InteractionIcons_54
+  - first:
+      213: -7555017690798770679
+    second: InteractionIcons_55
+  - first:
+      213: 2980820661786695385
+    second: InteractionIcons_56
+  - first:
+      213: 5688794787279676326
+    second: InteractionIcons_57
+  - first:
+      213: 4870921949368066913
+    second: InteractionIcons_58
+  - first:
+      213: 3763565899744021485
+    second: InteractionIcons_59
+  - first:
+      213: 1360735496331780518
+    second: InteractionIcons_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: InteractionIcons_0
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 1215
+        width: 85
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6c7f43edad57eb0800000000000000
+      internalID: -4722627986321848620
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_1
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1208
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 060a6dd798aacfec0800000000000000
+      internalID: -3531760500266852256
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_2
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 1163
+        width: 221
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16c3c11df343ef60800000000000000
+      internalID: 8062362512127149596
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_3
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 841
+        width: 373
+        height: 382
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf76defbb5d17540800000000000000
+      internalID: 5004015664396402621
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 769
+        width: 459
+        height: 441
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d701d9b31b2cb8870800000000000000
+      internalID: 8686250372779282557
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_5
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 809
+        width: 363
+        height: 355
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1130b9c1a7378f40800000000000000
+      internalID: 5730610218865275166
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_6
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1142
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f08c50d719ae9c90800000000000000
+      internalID: -7161100437727444752
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_7
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 967
+        width: 9
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7cee14eaab2f7af0800000000000000
+      internalID: -396550229213647750
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_8
+      rect:
+        serializedVersion: 2
+        x: 1165
+        y: 841
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2ec438ca6da8440800000000000000
+      internalID: 4938995977790743270
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_9
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 811
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501a26a8ad9663310800000000000000
+      internalID: 1384410322808512773
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_10
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 803
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d77885d6d56760d0800000000000000
+      internalID: -3429660617839446055
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 794
+        width: 45
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca27d4bfb9b4de110800000000000000
+      internalID: 1291771801433371308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_12
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 799
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fef5b79ae317db0800000000000000
+      internalID: -4795983230532587721
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_13
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 799
+        width: 27
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5b98ab9c0a67c0b0800000000000000
+      internalID: -5708477400285144228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_14
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 363
+        width: 395
+        height: 425
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4196d4d797dbf46d0800000000000000
+      internalID: -3003974096941913836
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_15
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 706
+        width: 53
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fe4169187ac54700800000000000000
+      internalID: 524047548829224695
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_16
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 407
+        width: 327
+        height: 397
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c13bde3b878e8da0800000000000000
+      internalID: -5940661826330349111
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_17
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 387
+        width: 438
+        height: 419
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c684a85706988f0800000000000000
+      internalID: -537792622546621440
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_18
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 787
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47bbdc1db6ebeb40800000000000000
+      internalID: 5470719872278968139
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_19
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 755
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f56ec8a7f7cd0ff0800000000000000
+      internalID: -68178552837741072
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_20
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 770
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a35c18c4d827119d0800000000000000
+      internalID: -2805335141675580102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_21
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 674
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b055bd9d7ee4db580800000000000000
+      internalID: -8809798538367380213
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_22
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 600
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6c12037c51ca720800000000000000
+      internalID: 2858683808723617507
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_23
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 584
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b2250a1426dece0800000000000000
+      internalID: -1374334277275997371
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_24
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 596
+        width: 55
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07c56b28136b6230800000000000000
+      internalID: 3633106479862892303
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_25
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 587
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcd1c56dabb95640800000000000000
+      internalID: 5069289208993144021
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_26
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 533
+        width: 51
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 117ddb5bfaab6a0f0800000000000000
+      internalID: -1105991394641717487
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_27
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 505
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7436e7ae5e006b0800000000000000
+      internalID: -5332009163501123606
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_28
+      rect:
+        serializedVersion: 2
+        x: 1194
+        y: 526
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7857f9a25b1818b0800000000000000
+      internalID: -5181361329436927875
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_29
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 519
+        width: 37
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f104a1860331d4a0800000000000000
+      internalID: -6570414278319013387
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_30
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 484
+        width: 25
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47e4f6d4db71b3720800000000000000
+      internalID: 2826879292920516212
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_31
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 476
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ab93f4416c22530800000000000000
+      internalID: 3828840423749171799
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_32
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 501
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828613a1105164240800000000000000
+      internalID: 4775527549351585832
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_33
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 499
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be0171a49e568c20800000000000000
+      internalID: 3208355777004768947
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_34
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 497
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d93ddef0ec97f8f0800000000000000
+      internalID: -506763942893372968
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_35
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 485
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9ec4e3185971e80800000000000000
+      internalID: -8207927413530891835
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_36
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 471
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee0451a8cc08a850800000000000000
+      internalID: 6388370127264681706
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_37
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 452
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f989122a64d3e0f90800000000000000
+      internalID: -6985578598427944801
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_38
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 453
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e93a7fc38d261cd90800000000000000
+      internalID: -7079268458374388834
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_39
+      rect:
+        serializedVersion: 2
+        x: 1180
+        y: 436
+        width: 13
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688f7e905d5c3ce70800000000000000
+      internalID: 9134361988022401158
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_40
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 431
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9606fae168aa8b460800000000000000
+      internalID: 7257738292524703849
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_41
+      rect:
+        serializedVersion: 2
+        x: 1131
+        y: 439
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fc8474f77e2b3ba0800000000000000
+      internalID: -6108237376860680972
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_42
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 417
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ebe605d9c6dd0f0800000000000000
+      internalID: -1090596111838691704
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_43
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 419
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 957da09fa9fad6610800000000000000
+      internalID: 1616140921433937753
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_44
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 411
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652f8584ca2eded90800000000000000
+      internalID: -7066743010698399146
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_45
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 419
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404c2d81051915740800000000000000
+      internalID: 5139048423006323716
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 427
+        height: 400
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05be59ed4c7fc1eb0800000000000000
+      internalID: -4747647482235327664
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 361
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f594e6b1e11d2a00800000000000000
+      internalID: 733261975465006585
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_48
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 59
+        width: 377
+        height: 339
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ceef465ae3c8c700800000000000000
+      internalID: 560913564845469383
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_49
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 391
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5357cc36594ca9d00800000000000000
+      internalID: 980312014810019125
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_50
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 361
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e65997561ea70940800000000000000
+      internalID: 5262366100587894503
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_51
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 31
+        width: 381
+        height: 342
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045852d30410a94e0800000000000000
+      internalID: -1974264111233137344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_52
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 335
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa2b973f8ede9ab0800000000000000
+      internalID: -4999313829640066389
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 264
+        width: 5
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e70ca9b078c2e1c0800000000000000
+      internalID: -4475794693175900186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_54
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 118
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd5f7f4214d250e0800000000000000
+      internalID: -2282528886015173122
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_55
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 102
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906b52c307f272790800000000000000
+      internalID: -7555017690798770679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_56
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 79
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d6d0fc49900e5920800000000000000
+      internalID: 2980820661786695385
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_57
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 69
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a326efe7b8a2fe40800000000000000
+      internalID: 5688794787279676326
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_58
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 63
+        width: 54
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163acb8a4bdf89340800000000000000
+      internalID: 4870921949368066913
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_59
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 21
+        width: 29
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb040fde3fda3430800000000000000
+      internalID: 3763565899744021485
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: InteractionIcons_60
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 33
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1ee1479bd42e210800000000000000
+      internalID: 1360735496331780518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID:
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      InteractionIcons_0: -4722627986321848620
+      InteractionIcons_1: -3531760500266852256
+      InteractionIcons_10: -3429660617839446055
+      InteractionIcons_11: 1291771801433371308
+      InteractionIcons_12: -4795983230532587721
+      InteractionIcons_13: -5708477400285144228
+      InteractionIcons_14: -3003974096941913836
+      InteractionIcons_15: 524047548829224695
+      InteractionIcons_16: -5940661826330349111
+      InteractionIcons_17: -537792622546621440
+      InteractionIcons_18: 5470719872278968139
+      InteractionIcons_19: -68178552837741072
+      InteractionIcons_2: 8062362512127149596
+      InteractionIcons_20: -2805335141675580102
+      InteractionIcons_21: -8809798538367380213
+      InteractionIcons_22: 2858683808723617507
+      InteractionIcons_23: -1374334277275997371
+      InteractionIcons_24: 3633106479862892303
+      InteractionIcons_25: 5069289208993144021
+      InteractionIcons_26: -1105991394641717487
+      InteractionIcons_27: -5332009163501123606
+      InteractionIcons_28: -5181361329436927875
+      InteractionIcons_29: -6570414278319013387
+      InteractionIcons_3: 5004015664396402621
+      InteractionIcons_30: 2826879292920516212
+      InteractionIcons_31: 3828840423749171799
+      InteractionIcons_32: 4775527549351585832
+      InteractionIcons_33: 3208355777004768947
+      InteractionIcons_34: -506763942893372968
+      InteractionIcons_35: -8207927413530891835
+      InteractionIcons_36: 6388370127264681706
+      InteractionIcons_37: -6985578598427944801
+      InteractionIcons_38: -7079268458374388834
+      InteractionIcons_39: 9134361988022401158
+      InteractionIcons_4: 8686250372779282557
+      InteractionIcons_40: 7257738292524703849
+      InteractionIcons_41: -6108237376860680972
+      InteractionIcons_42: -1090596111838691704
+      InteractionIcons_43: 1616140921433937753
+      InteractionIcons_44: -7066743010698399146
+      InteractionIcons_45: 5139048423006323716
+      InteractionIcons_46: -4747647482235327664
+      InteractionIcons_47: 733261975465006585
+      InteractionIcons_48: 560913564845469383
+      InteractionIcons_49: 980312014810019125
+      InteractionIcons_5: 5730610218865275166
+      InteractionIcons_50: 5262366100587894503
+      InteractionIcons_51: -1974264111233137344
+      InteractionIcons_52: -4999313829640066389
+      InteractionIcons_53: -4475794693175900186
+      InteractionIcons_54: -2282528886015173122
+      InteractionIcons_55: -7555017690798770679
+      InteractionIcons_56: 2980820661786695385
+      InteractionIcons_57: 5688794787279676326
+      InteractionIcons_58: 4870921949368066913
+      InteractionIcons_59: 3763565899744021485
+      InteractionIcons_6: -7161100437727444752
+      InteractionIcons_60: 1360735496331780518
+      InteractionIcons_7: -396550229213647750
+      InteractionIcons_8: 4938995977790743270
+      InteractionIcons_9: 1384410322808512773
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

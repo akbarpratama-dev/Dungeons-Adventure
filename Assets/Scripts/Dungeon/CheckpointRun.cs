@@ -11,6 +11,8 @@ public sealed class CheckpointRun : MonoBehaviour
     public class Save {
         public int checkpoint, crystals;
         public Vector3 spawn;
+        public string activeStone;
+        public bool bossGateOpened;
         public bool met, greeted, key, intro, rage, defeated, rescued, stairs;
         public List<string> kills = new();
         public List<string> opened = new();
@@ -71,7 +73,8 @@ public sealed class CheckpointRun : MonoBehaviour
         if (ki) forgeRoom = DungeonRoomMap.RoomAt(ki.transform.position);
         if (SceneFlow.Resuming) {
             Data = JsonUtility.FromJson<Save>(snapshot);
-            Data.intro |= seenIntro;
+            // Arena saves are captured before the first camera pan. Resume straight into combat.
+            Data.intro |= seenIntro || Data.checkpoint >= 4;
             Data.rage |= seenRage;
         }
 
@@ -84,7 +87,10 @@ public sealed class CheckpointRun : MonoBehaviour
             } else {
                 enemy.OnDied += () => {
                     Data.kills.Add(id);
-                    if (enemy.GetComponent<GraktharDialogue>()) Data.defeated = true;
+                    if (enemy.GetComponent<GraktharDialogue>()) {
+                        Data.defeated = true;
+                        Capture(false, keepSpawn: true);
+                    }
                 };
             }
         }
@@ -95,7 +101,12 @@ public sealed class CheckpointRun : MonoBehaviour
             player.transform.position = Data.spawn;
             player.GetComponent<Rigidbody2D>().position = Data.spawn;
             Physics2D.SyncTransforms();
-            if (Data.key) FindAnyObjectByType<BossKeyPickup>().RestoreKey(player);
+            if (Data.bossGateOpened || Data.checkpoint >= 4) {
+                Data.bossGateOpened = true;
+                Data.key = false;
+                var pickup = FindAnyObjectByType<BossKeyPickup>();
+                if (pickup) pickup.gameObject.SetActive(false);
+            } else if (Data.key) FindAnyObjectByType<BossKeyPickup>().RestoreKey(player);
             ki.RestoreVisit(Data);
             FindAnyObjectByType<GraktharDialogue>().RestoreStory(Data);
             wallet.AddCrystals(Data.crystals - wallet.Crystals);
@@ -121,7 +132,19 @@ public sealed class CheckpointRun : MonoBehaviour
     public void Reach(int number) {
         if (number <= Data.checkpoint) return;
         Data.checkpoint = number;
-        Data.spawn = PlayerController.Instance.transform.position;
+        // Entering Grakthar’s arena replaces the last manual respawn point.
+        if (number == 4 || number == 5) Data.activeStone = null;
+        if (string.IsNullOrEmpty(Data.activeStone)) Capture(number > 1);
+    }
+
+    public void SaveAtStone(CheckpointStone stone) {
+        Data.activeStone = stone.SaveId;
+        Capture(false);
+    }
+
+    void Capture(bool showNotice, bool keepSpawn = false) {
+        // The player's interaction position is already walkable, even near walls.
+        if (!keepSpawn) Data.spawn = PlayerController.Instance.transform.position;
         Data.crystals = ResourceManager.Instance.Crystals;
         if (routes) Data.routes = routes.Capture();
         // Keep an independent copy so later kills, loot and purchases roll back together.
@@ -130,7 +153,7 @@ public sealed class CheckpointRun : MonoBehaviour
         PlayerPrefs.SetString(Slot, snapshot);
         PlayerPrefs.Save();
 #endif
-        if (number > 1) visible = 2.5f;
+        if (showNotice) visible = 2.5f;
     }
 
     private void LateUpdate() {

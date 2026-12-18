@@ -100,6 +100,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4371454371439654373, guid: f2634a1ab2e4147609af1b3389be94e9, type: 3}
+      propertyPath: startingHealth
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1646576970905110697, guid: f2634a1ab2e4147609af1b3389be94e9, type: 3}
       propertyPath: moveSpeed
       value: 3.9
