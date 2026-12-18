@@ -1,7 +1,7 @@
 # DUNGEON SURVIVOR
-## Game Design Document (GDD) — Expo Demo MVP (Final)
+## Game Design Document (GDD) — Expo Demo MVP
 
-**Versi dokumen:** 2.6 (status per 12 Desember 2026)
+**Versi dokumen:** 2.7 (status playtest 18 Desember 2026)
 **Tanggal:** 5 Desember 2026
 **Engine:** Unity 6000.6.2f1, URP 2D
 **Genre:** Top-down action dungeon crawler / action RPG
@@ -10,6 +10,24 @@
 **Art direction:** Modern indie dark fantasy, 16-bit inspired top-down pixel art
 
 > **Aturan nomor satu:** dokumen ini adalah satu-satunya sumber kebenaran untuk project ini. Semua orang dan semua AI (Codex, Claude, dll.) yang menulis kode atau aset wajib mengikutinya. Jika permintaan, ide, atau kode lama bertentangan dengan dokumen ini, ikuti dokumen ini dan catat konfliknya di bagian 19 (Log Keputusan). Jangan menambah fitur di luar scope (bagian 2.2).
+
+---
+
+## Mulai di sini setelah pull
+
+Versi playtest ada di branch `codex/m8-orc-warlord`. Ringkasan ini mengikuti snapshot gameplay `9f1b98e`.
+
+1. Jalankan `git switch codex/m8-orc-warlord`, lalu `git pull --ff-only`. Untuk clone baru, pilih branch tersebut saat clone.
+2. Buka folder repo lewat Unity Hub dengan **Unity 6000.6.2f1**. Tunggu impor aset dan paket selesai.
+3. Buka `Assets/Scenes/DungeonKastel.unity` dan tekan **Play**. Start normal dimulai dari prolog. Tahan **Esc 0,8 detik** untuk langsung menuju gameplay.
+4. Di Game View, pakai **WASD** untuk bergerak, **mouse** untuk membidik, **klik kiri** untuk menyerang, **Spasi** untuk dodge, **E** untuk interaksi, dan **Esc** untuk jeda. **Tab** mengganti Arka dan Laras selama playtest di Editor. Di build, pergantian karakter terbuka setelah reuni.
+
+### Sebatas mana game bisa dimainkan
+
+- Alur saat ini berjalan dari prolog Sangkala sampai tangga keluar Dungeon Kastel. Jalur atas dan selatan menuju Ruang Aman Ki Lintang. Jelajahi cabang utara dan ambil kunci dengan **E**, lalu gunakan di gerbang Grakthar.
+- Setelah Grakthar kalah, penjara Laras dapat diakses dan gerbang timur menuju ruang tangga terbuka. Selamatkan Laras dengan **E** di penjara, lalu gunakan **E** di tangga. Objektif berubah menjadi **Temukan Bima**. Lantai berikutnya dan layar penutup tersendiri masih dalam roadmap.
+- Coba mati setelah mengaktifkan batu checkpoint, saat melawan Grakthar, dan setelah menyelamatkan Laras. Periksa posisi respawn, batu yang menyala, cinematic yang dilewati saat retry boss, serta keadaan gerbang timur.
+- Untuk laporan bug, catat commit, lokasi, checkpoint terakhir, langkah reproduksi, hasil yang diharapkan, dan tangkapan layar atau pesan Console bila ada. Uji keseimbangan, audio, dan durasi demo masih terbuka.
 
 ---
 
@@ -32,9 +50,9 @@ Versi MVP ini dirancang sebagai pengalaman singkat yang tetap memiliki awal, tan
 
 Pemain diharapkan:
 - memahami kontrol dalam waktu singkat;
-- merasakan perbedaan pola serangan Slime (menerjang) dan Goblin Mage (menembak dari jauh);
+- merasakan perbedaan pola serangan Slime (menerjang) dan Skeleton Mage (menembak dari jauh);
 - mengatur Heart dan Daya selama pertarungan;
-- terdorong mengumpulkan Nyr Crystal untuk biaya tempa pertama (mulai 15);
+- terdorong mengumpulkan Nyr Crystal untuk biaya tempa pertama (mulai 13);
 - memilih upgrade yang sesuai gaya bermain;
 - merasakan klimaks saat melawan boss;
 - memahami tujuan cerita, yaitu menemukan dan membebaskan Laras.
@@ -46,10 +64,9 @@ Pemain diharapkan:
 ## 2.1 Konten yang termasuk MVP
 
 - Prolog singkat tentang party dan altar kuno.
-- Arka sebagai karakter yang dimainkan.
-- Laras dan Bima sebagai dua side character.
+- Arka sebagai karakter awal. Laras bisa dimainkan setelah reuni. Bima muncul di prolog.
 - Dungeon dengan alur area singkat yang mewakili Floor 1 dan Floor 2.
-- Musuh reguler: **Slime** (Dash Ram), **Goblin Swordsman** (tebasan pedang jarak dekat), dan **Goblin Mage** (Nyr Bolt).
+- Musuh reguler: Slime, Goblin Swordsman dan Berserker, Skeleton Mage dan Shadow Mage. Goblin Mage masih konsep awal.
 - Satu boss: **Orc Warlord**.
 - Sistem combat: tebasan, dodge, Heart, dan Daya.
 - Sistem drop: Nyr Crystal atau Heart Pickup.
@@ -120,16 +137,11 @@ Tidak ada waktu untuk berteriak.
 
 Cahaya menarik mereka semua ke dalamnya, tubuh, suara, dan obor, sampai lorong itu kembali kosong.
 
-### Sinematik prolog di game (16 Des 2026)
+### Sinematik prolog di game
 
-Versi yang tampil di game mengikuti storyboard `ArtSource/Prologue/Dungeon_Survivor_Prologue_Dialog_sampai_07E.md`: kemakmuran lalu keruntuhan Sangkala, percakapan di tavern, perjalanan ke utara, pintu reruntuhan, altar, dan perpisahan (07A–07F). Teks di atas tetap menjadi latar cerita.
+Prolog mengikuti storyboard `ArtSource/Prologue/Dungeon_Survivor_Prologue_Dialog_sampai_07E.md` hingga altar dan perpisahan, dengan tambahan adegan 07F. Illustrasi ada di `Assets/Resources/Prologue/`. Klip 07A–07F berada di `Assets/Resources/Prologue/Anim/` dan diputar lewat `PrologueFilm.cs`. Draf sumber berada di `ArtSource/Prologue/AnimDraft/`.
 
-- Pemutarnya `Scripts/UI/PrologueCinematic.cs` pada objek `Prologue` di `DungeonKastel`. Kotak dialog, kecepatan ketik, dan tombol lanjut (E, Spasi, Enter, klik, A) sama dengan sinematik Grakthar karena memakai objek UI yang sama.
-- 15 gambar ada di `Resources/Prologue/`. Gambar dimuat per adegan dan dilepas setelah prolog selesai. Gerak kamera diatur per adegan di daftar `Shots`, dan hanya dipakai di scene 01, 03A, 05, dan 07. Adegan lain diam. Gambar 03B dibuat dari piksel 03C oleh `Tools/gen_prologue_03b.py` supaya latar, warna, dan gayanya sama.
-- Scene 01, 02, 04, dan 07 maju otomatis. Scene 03, 05, dan 06 menunggu pemain. Tahan Esc (0,8 dtk) untuk melewati.
-- Prolog diputar sekali per sesi. "Coba Lagi" setelah Game Over tidak mengulangnya. Matikan `Play On Start` di Inspector saat menguji level.
-- 07F (tangan hampir bersentuhan) belum ada di storyboard. Tampil tanpa dialog, lalu layar memutih dan Arka terbangun di kastil.
-- Audio storyboard belum dipasang (M10).
+`PrologueCinematic.cs` memakai UI dialog yang sama dengan cinematic Grakthar dan reuni Laras. Tahan Esc atau Start gamepad selama 0,8 detik untuk melewati ketiga adegan itu. Lanjut dari checkpoint melewati prolog. Mulai Baru menjalankan prolog lagi jika `Play On Start` aktif.
 
 ## 3.3 Awakening — The Unknown Castle
 
@@ -166,11 +178,11 @@ Ia harus menemukan teman-temannya.
 1. **Prolog:** Arka, Laras, dan Bima menjelajahi reruntuhan lalu mengaktifkan altar.
 2. **Awakening:** Arka terbangun sendirian di kastil.
 3. **Floor 1:** Arka belajar combat dan mengalahkan Slime.
-4. **Floor 2:** Goblin Mage muncul bersama Slime. Arka mencari jejak Laras.
+4. **Floor 2:** Skeleton Mage muncul bersama musuh reguler lain. Arka mencari jejak Laras.
 5. **Upgrade chamber:** Arka menggunakan Nyr Crystal pada Meja Tempa Lentera.
 6. **Boss chamber:** Arka melawan Orc Warlord.
 7. **Rescue:** setelah boss kalah, akses ke ruang tahanan terbuka dan Arka membebaskan Laras.
-8. **Ending:** Arka dan Laras bertemu kembali. Keberadaan Bima belum diketahui. Layar “To Be Continued”.
+8. **Ending:** Arka dan Laras bertemu kembali. Akses tangga menutup alur playtest dengan objektif “Temukan Bima”.
 
 **Catatan kontinuitas:** party terdiri dari Arka, Laras, dan Bima. Hanya Laras yang diselamatkan dalam demo. Bima menjadi hook untuk kelanjutan cerita.
 
@@ -212,7 +224,7 @@ Ciri desain:
 
 Warna: keluarga cokelat kulit dan abu-abu gelap seperti Arka; hijau gelap sebagai aksen, tidak neon; busur cokelat kayu, ujung panah palet Metal.
 
-Peran demo: muncul di prolog, terpisah, ditemukan di ruang tahanan setelah boss. Tidak playable, tidak ada AI companion. Adegan penyelamatan boleh animasi sederhana atau cutscene singkat.
+Peran demo: muncul di prolog, terpisah, ditemukan di ruang tahanan setelah boss. Playable dengan Tab setelah reuni di build. Di Editor, opsi playtest `Unlock Laras At Start` memberi akses sejak awal. Laras membidik dengan mouse, memakai busur terpisah, dan menembak dengan klik kiri. Companion AI di luar scope.
 
 Aset: `Assets/Sprites/Laras/spr_laras_down_idle.png` (64×64, sudah dibersihkan otomatis, masih perlu cleanup manual).
 
@@ -273,7 +285,7 @@ Catatan teknis:
 ### Animasi minimum
 Idle, Move, Wind-up (squash), Dash (stretch), Recovery, Hurt, Death. Jika frame sprite belum ada, squash/stretch boleh lewat skala transform sementara.
 
-## 5.2 Goblin Mage
+## 5.2 Goblin Mage (konsep awal, belum diimplementasikan)
 
 **Kategori:** regular enemy — ranged / projectile. **Ukuran:** 32×32 px. **HP awal:** 3. Muncul mulai Floor 2, bersama Slime.
 
@@ -317,28 +329,22 @@ Alur AI (`Scripts/Enemies/GoblinSwordsmanAI.cs`):
 3. **Telegraph (0,1 + 0,5 dtk):** jarak dada goblin ke Arka ≤ 1,6 unit → berhenti, **arah dikunci** (kiri/kanan), ancang-ancang lalu **pedang diangkat tinggi dan ditahan**. Tertebas saat fase ini → serangan batal, goblin terhuyung 0,35 dtk.
 4. **Attack (0,15 dtk):** satu tebasan ke arah terkunci + efek tebas (Slash Prefab Arka, diwarnai merah muda). Hitbox = bentuk & jangkauan tebasan Arka, aktif hanya di jendela ini, maksimal 1 Heart per serangan.
 5. **Recovery (0,7 dtk + jeda 0,5 dtk):** diam, jendela membalas.
-6. **Mati:** 4 tebasan. Animasi jatuh 4 frame, tubuh tetap 1 dtk lalu memudar; drop memakai `EnemyDrop` (satu roll, sama dengan Slime).
+6. **Mati:** 3 tebasan dasar Arka. Animasi jatuh 4 frame, tubuh tetap 1 dtk lalu memudar; drop memakai `EnemyDrop` (satu roll, sama dengan Slime).
 
 Aset: `Sprites/Goblin/spr_goblin_swordsman.png` (frame 48×48 karena pedang terangkat melewati 32 px; badan ±29 px, pivot di kaki), dibuat dari ilustrasi pemilik project lewat `Tools/gen_goblin_sprites.py`. Animator `Animations/Goblin/GoblinSwordsman.controller` (Idle, Walk, WindUp, Raised, Slash, Recover, Death; state diputar langsung oleh AI). Prefab `Prefabs/GoblinSwordsman.prefab`.
 
 ## 5.2c Skeleton Mage (ditambahkan 7 Des 2026)
 
-Musuh jarak jauh tambahan (`Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`).
-- Deteksi 11 unit, menjaga jarak 3,5–7 unit (mendekat bila terlalu jauh, **mundur** bila Arka terlalu dekat; histeresis 0,4 unit). Bila tertahan saat bergerak, berhenti dan menembak dari tempatnya.
-- Telegraph 0,55 dtk: berhenti, target dikunci, tongkat diangkat, kristal tongkat menyala makin terang (halo + cahaya 2D). Tertebas saat merapal → batal.
-- Tembak: satu peluru cyan bercahaya, lurus (tidak mengejar), 7,5 unit/dtk, umur 3 dtk. Kena Arka = 1 Heart lalu pecah; menembus saat Arka kebal (dodge / jeda setelah kena); pecah di dinding.
-- Recovery 0,45 dtk + cooldown 0,8 dtk. Jalan 2,8 unit/dtk. HP 3. Mati beranimasi; drop kristal biru / Heart.
-- Sprite: `Sprites/SkeletonMage/` dari ilustrasi pemilik project lewat `Tools/gen_skeleton_mage_sprites.py` (idle & jalan ditegakkan, frame idle/jalan/recovery/mati tambahan di-generate).
+Mage aktif di scene memakai `SkeletonMageAI.cs`, `MagicProjectile.cs`, dan prefab `SkeletonMage` atau `SkeletonShadowMage`.
 
-Agro & gerak semua musuh (8 Des 2026, permintaan pemilik project):
-- **Agro 1 ruangan** (`EnemyAwareness` + `DungeonRoomMap`): musuh mulai mengejar saat Arka memasuki ruang asalnya. Lantai ruangan dipisahkan oleh tile lorong dan dinding. Musuh yang ditempatkan di lorong terikat pada ruang terdekat. Setelah aktif, musuh tetap mengincar Arka ketika ia pindah ruangan atau garis pandang tertutup, sampai Arka tumbang atau run berakhir.
-- **Cari jalan** (`EnemyPathfinding` + `EnemyNavGrid`): peta grid 0,5 unit dibangun otomatis dari collider statis level. Bila jalur lurus ke Arka tertutup, musuh memakai A* untuk memutari benda/dinding (termasuk lewat lorong ke ruangan lain selama masih agro). Saat badan musuh tertahan dinding, musuh mundur sejenak lalu menghitung ulang jalur. Jika A* tidak menemukan jalur, musuh mencoba menyusuri sisi rintangan. Saat arah mundur Mage tertutup, ia maju sejenak sebelum memilih posisi serang lagi. Dash Slime tetap berhenti saat membentur dinding dan menjalani fase Recovery sebelum mundur.
-- Musuh hanya menyerang bila jalurnya bebas: Slime menerjang, Goblin menebas, Mage menembak hanya jika garis ke Arka tidak tertutup benda; bila tertutup, mereka bergerak mencari posisi lain.
+- Musuh reguler mulai mengejar saat sprite terlihat di kamera gameplay dan dapat mengejar lintas ruangan. Garis pandang ke target tetap diperiksa sebelum serangan. `EnemyPathfinding` dan `EnemyNavGrid` membantu musuh memutari penghalang.
+- Mage menembak dari jauh dan beralih ke ayunan tongkat saat Arka masuk jarak 1,85 unit, termasuk saat sedang merapal. Mage bisa mendekat untuk mencari posisi tembak dan tidak melakukan dash menghindar.
+- Mage standar memiliki 3 HP dan menembakkan satu proyektil lurus dengan kecepatan 7,5 unit/detik. Telegraph 0,55 detik, recovery 0,45 detik, dan cooldown 0,8 detik.
 
 ### 5.2.1 Varian musuh jalur utara
 
-- **Goblin Berserker:** menebas di tempat saat Arka berada dalam 1,6 unit. Pada jarak di atas 1,6 hingga 6 unit dengan jalur terbuka, ia langsung menerjang sambil memutar pedang dan memunculkan aura merah. Arah terjangan dikunci saat serangan dimulai. Tebasan melingkar aktif hingga 0,39 detik, berhenti bila terbentur, dan hanya bisa mengenai Arka sekali per serangan (1 Heart). Kecepatan jalan 3,9 unit/dtk, dash 12 unit/dtk, pemulihan dash 0,85 dtk dan cooldown dash 0,50 dtk.
-- **Skeleton Shadow Mage:** 3 HP. Mengelak saat Arka mendekat. Saat ditempatkan di lorong, ia juga mendeteksi Arka yang berada di lorong dalam 4 unit dengan jalur pandang terbuka. Jubahnya bertudung dan compang-camping. Mata menyala biru ketika merapal dan menembak. Pandangan menyempit di sekitar Arka mulai dari Telegraph hingga bolt pecah atau habis umur. Pandangan lebih luas di sekitar Arka, dengan efek gelap lebih ringan selama bolt melayang. Glow mengikuti inti bolt. Cahaya pulih setelah cast dan bolt aktif terakhir selesai.
+- **Goblin Berserker:** 2 HP. Menebas di tempat saat Arka berada dalam 1,6 unit. Pada jarak di atas 1,6 hingga 6 unit dengan jalur terbuka, ia langsung menerjang sambil memutar pedang dan memunculkan aura merah. Arah terjangan dikunci saat serangan dimulai. Tebasan melingkar aktif hingga 0,39 detik, berhenti bila terbentur, dan hanya bisa mengenai Arka sekali per serangan (1 Heart). Kecepatan jalan 3,9 unit/dtk, dash 12 unit/dtk, pemulihan dash 0,85 dtk dan cooldown dash 0,50 dtk.
+- **Skeleton Shadow Mage:** 3 HP. Dua peluru per cast dengan jeda 0,24 detik, kecepatan 10 unit/detik, dan cooldown 0,5 detik setelah recovery. Jubahnya bertudung dan compang-camping. Mata menyala biru ketika merapal dan menembak. Pandangan menyempit di sekitar Arka mulai dari Telegraph hingga bolt pecah atau habis umur. Pandangan lebih luas di sekitar Arka, dengan efek gelap lebih ringan selama bolt melayang. Glow mengikuti inti bolt. Cahaya pulih setelah cast dan bolt aktif terakhir selesai.
 - Kedua varian merupakan tambahan di jalur utara. Swordsman dan Mage standar tetap memakai prefab dan perilaku reguler.
 
 ## 5.3 Boss — Orc Warlord V5
@@ -356,7 +362,7 @@ Penjaga arena timur sebelum penjara Laras. Orc bermata kuning dan berkapak dua m
 
 Zona peringatan merah muncul sebelum damage. Damage hanya melalui TakeHit dan maksimal 1 Heart per tebasan, charge, batu, pendaratan, atau seluruh Earthbreaker. I-frame tetap berlaku. Cooldown mulai setelah pemulihan. Orc berhenti saat jarak antar-collider ≤ 0,2 unit atau pusat badan masuk jarak tebas. Selama cooldown ia menunggu di tempat. Setiap tebasan mengunci arah saat indikator muncul. Brutal Charge hanya tersedia di fase pertama.
 
-Animasi baru memakai aset frontal dan kanan menyerong. Orc membalik sprite untuk arah kiri dan mengunci arah gameplay secara kontinu di bidang XY. Sumber, frame dan status cleanup dicatat di `OrcWarlord_SpriteManifest.md`. Spawn playtest sementara ada di arena.
+Animasi baru memakai aset frontal dan kanan menyerong. Orc membalik sprite untuk arah kiri dan mengunci arah gameplay secara kontinu di bidang XY. Sumber, frame dan status cleanup dicatat di `OrcWarlord_SpriteManifest.md`. Cinematic pembuka bisa dilewati. Percobaan ulang dari checkpoint arena langsung masuk combat.
 
 ---
 
@@ -369,7 +375,11 @@ Animasi baru memakai aset frontal dan kanan menyerong. Orc membalik sprite untuk
 | Move | WASD |
 | Attack (Tebasan) | Klik kiri mouse; pedang mengarah ke kursor |
 | Dodge | Space |
-| Interact | E (belum dibuat, tambahkan ke action map) |
+| Interact | E |
+| Ganti Arka / Laras | Tab, sesuai aturan buka karakter di bagian 4.2 |
+| Jeda | Esc |
+| Lanjut atau lengkapi dialog cinematic | E, Spasi, Enter, atau klik kiri |
+| Lewati prolog, pembuka Grakthar, atau reuni Laras | Tahan Esc atau Start gamepad selama 0,8 detik |
 
 Semua input lewat Input System (`Assets/Scripts/Player/Player Controls.inputactions`).
 
@@ -450,19 +460,19 @@ Tidak memakai tabel random. Reward = pintu ruang tahanan Laras terbuka.
 
 # 8. Sistem Upgrade — Meja Tempa Lentera
 
-Ki Lintang menjaga ruang aman sebelum arena boss. Dekati Ki atau bagian depan altar dan tekan **E** untuk bicara. Gelembung kecil di atas Ki menandai interaksi. Perkenalan V2 terdiri dari delapan halaman dan menjelaskan Kristal Nyr, gerbang timur, dan lorong utara yang opsional. Pada kunjungan ulang, Ki memberi satu sapaan sesuai kondisi. Menu percakapan berisi **Perkuat kemampuanku**, **Aku ingin bertanya**, dan **Aku akan melanjutkan perjalanan**. Pemulihan tersedia di menu tempa.
+Ki Lintang menjaga ruang aman sebelum arena boss. Dekati Ki atau bagian depan altar dan tekan **E** untuk bicara. Ikon percakapan muncul pada pertemuan pertama, berganti keranjang setelah berkenalan. Perkenalan V2 terdiri dari delapan halaman dan menjelaskan Kristal Nyr, gerbang timur, dan lorong utara yang opsional. Pada kunjungan ulang, Ki memberi satu sapaan sesuai kondisi. Menu percakapan berisi **Perkuat kemampuanku**, **Aku ingin bertanya**, dan **Aku akan melanjutkan perjalanan**. Pemulihan tersedia di menu tempa.
 
 Dialog muncul huruf demi huruf. Tekan E untuk menampilkan sisa kalimat, lalu tekan lagi untuk lanjut. Waktu permainan berhenti selama percakapan dan menu terbuka. Panel dialog dan menu tempa memakai potret dan bingkai perkamen dari lembar sprite UI Ki Lintang. Latar dungeon diburamkan selama menu tempa terbuka.
 
 | Peningkatan | Lv. 1 → 2 → 3 | Harga Lv. 2 / Lv. 3 |
 |---|---|---|
-| Vitalitas | 5 → 6 → 7 Heart maksimum, isi satu Heart setiap naik level | 15 / 20 Nyr |
-| Tebasan Kuat | 100% → 120% → 140% damage pedang dasar | 20 / 25 Nyr |
-| Cadangan Stamina | 100 → 120 → 140 Daya maksimum, pertahankan Daya saat ini | 15 / 25 Nyr |
+| Vitalitas | 5 → 6 → 7 Heart maksimum, isi satu Heart setiap naik level | 15 / 23 Nyr |
+| Tebasan Kuat | 100% → 120% → 140% damage pedang dasar | 17 / 25 Nyr |
+| Cadangan Stamina | 100 → 120 → 140 Daya maksimum, pertahankan Daya saat ini | 13 / 20 Nyr |
 
-Setiap peningkatan dimulai di Lv. 1. Pemain mengonfirmasi harga sebelum membayar dari saldo Nyr di HUD. Peningkatan berlaku langsung hingga run berakhir. Mengunjungi kembali Ki mempertahankan level dan saldo. Pemulihan Vitalitas berharga 15 Nyr dan mengisi seluruh Heart. Layanan dapat digunakan kembali saat terluka. Jika Heart penuh, saldo kurang, atau Arka tumbang, saldo tetap utuh.
+Setiap peningkatan dimulai di Lv. 1. Pemain mengonfirmasi harga sebelum membayar dari saldo Nyr di HUD. Peningkatan berlaku langsung hingga run berakhir. Mengunjungi kembali Ki mempertahankan level dan saldo. Pemulihan Vitalitas berharga 6 Nyr dan mengisi seluruh Heart. Layanan dapat digunakan kembali saat terluka. Jika Heart penuh, saldo kurang, atau Arka tumbang, saldo tetap utuh.
 
-**Layout dan ekonomi untuk playtest.** Scene memakai satu jalur utama ke ruang aman, cabang utara opsional, dan gerbang timur ke boss (bagian 9.1). Target usulan adalah 25–30 Nyr per area, total 50–60. Saat ini scene hanya menyediakan maksimum 1 Nyr (satu Slime), jadi musuh dan loot jalur utama serta cabang utara perlu diisi sebelum upgrade bisa dibeli. Dialog memakai petunjuk umum sampai tersedia status eksplorasi utara.
+**Ekonomi playtest.** Pembelian mengikuti saldo Nyr dan batas level. Setelah satu jalur bersih, bonus menutup selisih antara kristal yang dijatuhkan dan target jalur, yaitu 17 untuk atas dan 15 untuk selatan. Untuk utara, targetnya 25 dan bonus diberikan saat kembali ke Ki Lintang. Kristal yang dijatuhkan tetap perlu diambil.
 
 ---
 
@@ -475,25 +485,25 @@ Setiap peningkatan dimulai di Lv. 1. Pemain mengonfirmasi harga sebelum membayar
 | **Prolog** | Sinematik bergambar sampai perpisahan di altar (bagian 3.2) |
 | **Awakening** | Ruang awal kastil, pemain belajar bergerak |
 | **Floor 1 — The Awakening** | Belajar tebasan, kenal Slime, belajar menghindari Dash Ram, kumpulkan kristal/Heart |
-| **Floor 2 — The Forgotten Hall** | Goblin Mage + Slime, pemain mengatur Daya, menemukan jalan ke upgrade & tahanan |
+| **Floor 2 — The Forgotten Hall** | Mage dan musuh reguler lain, pemain mengatur Daya, menemukan jalan ke upgrade & tahanan |
 | **Upgrade Chamber** | Satu Meja Tempa Lentera, jeda sebelum boss |
 | **Boss Chamber — The Sealed Chamber** | Arena luas untuk Orc Warlord |
 | **Rescue / Ending** | Ruang tahanan, bebaskan Laras, layar To Be Continued |
 
 ### Layout Dungeon Kastel (11 Desember 2026)
 
-Tahap geometri tersimpan di `Assets/Scenes/DungeonKastel.unity`. Layout memakai satu jalur utama dan satu cabang opsional:
+Tahap geometri tersimpan di `Assets/Scenes/DungeonKastel.unity`. Layout memakai jalur atas, jalur selatan, dan cabang utara:
 
-- **Jalur utama:** Start → ruang netral → combat 1 → 4 → 5 → 2 → Ruang Aman Ki Lintang → gerbang timur → arena boss. Pemain boleh langsung ke boss tanpa upgrade dan tanpa masuk cabang utara.
+- **Jalur utama:** Start → ruang netral → combat 1 → 4 → 5 → 2 → Ruang Aman Ki Lintang → gerbang timur → arena boss. Upgrade opsional. Kunci arena harus diambil di cabang utara.
 - **Cabang utara (opsional):** gerbang utara Ruang Aman → lorong → Ruang Utara 1 → persimpangan. Ke barat: Ruang 2 → 4 → 5 → 6. Ke timur: Ruang 3 → lorong panjang → Ruang 7 dan 6. Kedua sisi bertemu di Ruang 6, jadi cabang ini melingkar. Masuk dan keluar lewat gerbang utara yang sama.
 - **Setelah boss:** penjara Laras di utara arena dan gerbang finis di timur arena.
-- **Cabang selatan (14 Des 2026):** dari ujung bawah combat 4, lorong turun ke South room 1, lalu menyambung ke South room 2, 3, dan 4. Dari South room 4, jalur naik lewat South room 5 dan lorong ke sisi selatan Safe Room. Cabang ini tanpa gerbang. Jumlah musuh dan loot belum ditentukan.
-- **Ruang tangga (Stairs room):** di timur ruang finis, terhubung lewat bukaan di sudut kanan atas ruang finis. Ini akhir dungeon dan jalan turun ke lantai berikutnya. Trigger finis (`FinishGate.finishTrigger`) dipindah ke depan tangga. Tirai ungu di lorong boss tetap menjadi kuncinya.
+- **Cabang selatan (14 Des 2026):** dari ujung bawah combat 4, lorong turun ke South room 1, lalu menyambung ke South room 2, 3, dan 4. Dari South room 4, jalur naik lewat South room 5 dan lorong ke sisi selatan Safe Room. Ada gerbang otomatis sebelum masuk Ruang Aman dari selatan.
+- **Ruang tangga (Stairs room):** di timur ruang finis, terhubung lewat bukaan di sudut kanan atas ruang finis. Ini akhir dungeon dan jalan turun ke lantai berikutnya. Trigger finis (`FinishGate.finishTrigger`) dipindah ke depan tangga. Tekan E di depan tangga setelah reuni. Pemicu tangga terpisah dari gerbang timur.
 - Geometri kedua area dibangun lewat menu `Dungeon/Build South Branch and Stairs Room` (`Assets/Editor/DungeonExtensionBuilder.cs`). Data selnya diambil dari denah merah pemilik pada skala 5,23 px per tile. Menu ini hanya menambah, dan menolak berjalan dua kali.
 
 Cabang bawah lama sudah dihapus dari scene, dan aksesnya dari ruang netral serta Ruang Aman ditutup dinding. Aset dan prefab sumbernya tetap ada. Ruang Utara 1–7 sudah memiliki lantai, dinding ber-collider, dan obor. Goblin Berserker ditempatkan di Ruang Utara 2 dan Skeleton Shadow Mage di Ruang Utara 3. Penandanya bernama `North room 1–7` di `Room markers`, `Dungeon Rooms`, dan `Interior Manual`.
 
-Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lantai memakai pola batu besar `blok_0` dari prototipe, dan dinding memakai batu berbingkai serta balok sudut dari `dinding.png`. Obor lorong memakai prefab dengan Light2D. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe. Snapshot saat ini berisi 1 musuh aktif (Slime di combat 1), 13 trigger ruangan, dan 37 obor. Setelah mengubah tile `Solid walls` lewat skrip, matikan lalu nyalakan `TilemapCollider2D` agar collider gabungan ikut diperbarui. Jumlah musuh final mengikuti hasil playtest.
+Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lantai memakai pola batu besar `blok_0` dari prototipe, dan dinding memakai batu berbingkai serta balok sudut dari `dinding.png`. Obor lorong memakai prefab dengan Light2D. Dungeon Kastel menjadi scene gameplay utama. Arka mulai di ruang kiri atas dengan kamera Cinemachine dari scene prototipe. Setelah mengubah tile `Solid walls` lewat skrip, matikan lalu nyalakan `TilemapCollider2D` agar collider gabungan ikut diperbarui. Jumlah musuh final mengikuti hasil playtest.
 
 **Interior manual (10 Des 2026).** Tata dekorasi langsung di `DungeonKastel` dengan drag and drop dari panel Project, lalu kelompokkan lewat `Interior Manual` jika perlu. `Interior Props` masih menampung sebagian objek builder. Menu editor `Dungeon/Build Interior` membangun ulang `Interior Props`, `Dungeon Rooms`, dan `Dungeon Gates`. Pakai menu itu bila memang ingin mengganti isi ketiga root tersebut. Saat memindahkan prop yang sudah punya collider, pindahkan parent bersama sprite dan collider. QA membersihkan 75 collider tanpa sprite atau yang tertinggal di posisi lama. Lintasan bekas Meja Tempa di ruang obor hijau sudah diuji di Play Mode, termasuk tabrakan dengan dinding.
 
@@ -503,7 +513,13 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lant
 
 **Properti jalur utama.** `Assets/Sprites/Obstacle and Other/Royal_Main_Route/` berisi 24 sprite dekorasi siap drag and drop. Koleksinya terbagi menjadi ruang kedatangan, ruang tunggu, pos pemeriksaan (combat 1), barak (combat 4), aula kerajaan (combat 5), pos penjaga dalam (combat 2), Ruang Aman Ki Lintang, dan arena boss. Kayu hangat, kain marun, kuningan, dan bayangan gelap menyatukan tampilan. Gunakan prop di tepi ruang agar jalur gerak terbaca. Sprite api memuat gambar nyala. Pencahayaan dunia mengikuti obor Light2D di scene.
 
-**Gerbang.** Biru di layout = `DungeonGate`: jeruji naik dan memudar saat Arka dalam 3,5 unit, turun lagi saat menjauh. Ruang Aman punya tiga: barat (dari combat 2), utara (cabang eksplorasi), dan timur (arena boss). Gerbang boss terkunci selama Arka di arena dan masih ada musuh hidup. Jeruji penjara Laras memakai komponen yang sama dengan `requireClearedRoom` = arena boss, jadi baru terbuka setelah arena bersih. Ungu terang = `FinishGate` di lorong timur arena boss: tirai ungu terkunci sampai arena bersih, lalu memanggil event `onFinish` (layar akhir menyusul di M9). Lorong dan ruangan biasa tidak berpintu.
+**Gerbang.** Gerbang pendekatan Ruang Aman membuka otomatis. Gerbang Grakthar memakai jeruji besi dengan ornamen emas. Ambil kunci dengan E, lalu tekan E di gerbang untuk membukanya dan menghapus kunci dari HUD. Gerbang menutup saat pertarungan berlangsung. Setelah Grakthar kalah, penjara Laras bisa diakses dan gerbang fisik timur terbuka, termasuk setelah respawn. Tangga tetap memerlukan reuni Laras.
+
+### 9.1.1 Checkpoint dan respawn
+
+- Ruang awal disimpan otomatis tanpa notifikasi. Ruang Aman dan pengambilan kunci juga bisa menyimpan sebelum batu manual aktif. Masuk arena dan selesai reuni menyimpan checkpoint cerita.
+- Tekan E pada batu untuk menyimpan posisi saat interaksi. Batu aktif menyala biru. Batu terakhir tetap aktif saat respawn dan tidak meminta interaksi lagi. Checkpoint manual diprioritaskan sampai checkpoint cerita arena atau reuni.
+- Lanjut dari checkpoint memulihkan snapshot Nyr, upgrade, kunci, musuh, loot, dan kemajuan cerita. Kemenangan Grakthar disimpan tanpa memindahkan titik respawn yang sudah dipilih. Editor menyimpan checkpoint selama sesi Play Mode. Build menyimpan dengan PlayerPrefs.
 
 ## 9.2 Prinsip layout
 - 4–6 ruangan utama, bukan dungeon luas. Hindari lorong panjang.
@@ -525,7 +541,7 @@ Lantai, lorong, dan dinding memakai Tilemap terpisah. Dinding ber-collider. Lant
 ## 10.2 UI tambahan
 
 Bar HP di atas Slime, Goblin Swordsman, dan Skeleton Mage tampil setelah tebasan pertama. Isi merah mengikuti HP, jejak amber menandai damage terakhir, dan bar hilang saat musuh tumbang atau setelah 2,5 dtk tanpa hit.
-Interaction prompt, panel pilihan upgrade, bar HP boss, Game Over, Victory / To Be Continued.
+Guide interaksi tampil dekat objek saat pemain mendekat. Batu menampilkan **E Simpan** lalu **Tersimpan**. Gerbang Orc menampilkan gembok saja atau **E** dan ikon kunci di sisi kiri. Pintu Laras dan tangga memakai ikon masuk dan keluar. Ada pula panel upgrade, bar HP boss, menu jeda, Game Over dengan opsi lanjut dari checkpoint, dan objektif yang muncul ketika berubah.
 
 Palet UI: Background `#0B1020` · Panel `#121722` · Panel Light `#1C2430` · Border `#303844` · Primary Text `#E8E2D4` · Secondary Text `#A9A59B` · Disabled `#686A6D`.
 Jangan UI glossy ala mobile game. Panel sederhana bernuansa dark fantasy.
@@ -643,12 +659,12 @@ Assets/
 | Regen Daya | 25/dtk setelah jeda 1 dtk |
 | Damage pedang | 1 |
 | Dodge durasi / i-frames | 0,2 / 0,15 dtk |
-| HP Slime / Goblin Swordsman / Skeleton Mage / Goblin Mage / Boss | 2 / 4 / 3 / 3 / 24 |
+| HP Slime / Goblin Swordsman / Berserker / Skeleton Mage / Shadow Mage / Boss | 2 / 3 / 2 / 3 / 3 / 24 |
 | Slime: deteksi / jarak dash / wind-up / recovery | 5 / 4,2 unit / 0,30 / 1,2 dtk |
-| Goblin Mage: jarak jaga / wind-up / cooldown | 4–6 unit / 0,6 / 2 dtk |
-| Nyr Bolt: kecepatan / umur | 6 unit/dtk / 2,5 dtk |
+| Mage standar: jarak tembak maksimum / wind-up / cooldown | 7 unit / 0,55 / 0,8 dtk |
+| Kecepatan bolt standar / Shadow | 7,5 / 10 unit/dtk |
 | Drop Nyr Crystal / Heart | 75% / 25% (hijau = 1, biru = 2 poin + 20 Daya) |
-| Pemulihan Vitalitas | 15 kristal |
+| Pemulihan Vitalitas | 6 kristal |
 | Harga tempa per level | Lihat bagian 8 |
 | Boss Phase 2 | HP ≤ 50%, Bloodrage aktif sesudah recovery |
 
@@ -683,49 +699,40 @@ Semua angka adalah titik awal untuk playtest dan harus jadi `[SerializeField]` a
 - [x] Ikon 3 upgrade
 - [x] Pintu / akses ruang tahanan (jeruji terbuka setelah arena boss bersih)
 - [x] Chest kristal merah + Nyr Crystal merah (+5)
-- [x] Gerbang jeruji & gerbang finis
+- [x] Gerbang jeruji, gerbang Grakthar, gerbang finis, kunci, dan batu checkpoint
 
 **Environment**
 - [x] Floor & wall tiles, torch, statue, carpet, chest
 - [x] Aset banner merah lusuh, arena boss, penjara Laras, dan prop interior
 - [x] Sprite drag and drop untuk Dungeon Kastel, Ruang Aman Ki Lintang, dan Enchanted Green Flame
-- [ ] Tata ulang interior manual dan fungsi Ruang Aman Ki Lintang
+- [x] Interior jalur utama dan selatan serta fungsi Ruang Aman Ki Lintang
 - [ ] Altar kuno
 
 **UI**
 - [x] Heart penuh/kosong, bar Daya
 - [x] Ikon & counter kristal
-- [x] Gelembung interaksi, panel dialog dan panel upgrade
+- [x] Guide interaksi, panel dialog dan panel upgrade
 - [x] Bar HP boss
 - [x] Game Over, menu Jeda, vignette luka merah
 - [x] Bar HP Slime, Goblin Swordsman, dan Skeleton Mage
-- [ ] Victory / To Be Continued
+- [x] Cinematic reuni Laras dan objektif Temukan Bima di tangga
+- [ ] Layar penutup dan audio expo
 
 ---
 
-# 16. Status Project Saat Ini (per 10 Desember 2026)
+# 16. Status Project Saat Ini (18 Desember 2026)
 
-| Sistem | File | Status | Yang kurang |
-|---|---|---|---|
-| Gerak Arka | `Scripts/Player/PlayerController.cs` | ✅ | Arah hadap hanya kiri/kanan mengikuti mouse |
-| Dodge | `PlayerController.Dash()` | ✅ | Pakai Daya 30, i-frames 0,15 dtk (M2) |
-| Tebasan | `Sword.cs`, `SlashAnim.cs`, `DamageSource.cs`, `ActiveWeapon.cs` | ✅ | Pakai Daya 20 (M2) |
-| Daya | `Scripts/Player/PlayerStamina.cs` | ✅ | — (M2) |
-| HUD Heart & Daya | `Scripts/UI/HUDController.cs`, `Prefabs/UI/HUD.prefab`, `Sprites/UI/` | ✅ | HP boss di prefab Orc Warlord |
-| Drop, pickup, counter kristal | `Scripts/Items/` (`ResourceManager`, `EnemyDrop`, `PickupItem`), `Scripts/UI/CrystalCounterUI.cs`, `Prefabs/Pickups/`, `Prefabs/GameSystems.prefab`, sprite `Sprites/Items/` (generator `Tools/gen_item_sprites.py`) | ✅ | Suara pickup belum ada (M10) |
-| Heart | `PlayerHealth.cs` (`TakeHit`, `Heal`, `IncreaseMaxHealth`, event `OnHealthChanged`, `OnDied`) | ✅ | Animasi Death: `Animations/Player/Death.anim` (trigger `Die`, unscaled time), sprite `spr_arka_death.png` dari `Tools/gen_player_death.py`. Pedang disembunyikan saat tumbang; panel Game Over muncul 1,6 dtk kemudian |
-| Game Over, Jeda, vignette luka | `Scripts/UI/GameOverScreen.cs`, `PauseMenu.cs`, `DamageVignette.cs`, `MenuPanel.cs`, `Prefabs/UI/GameUI.prefab`, generator sprite `Tools/gen_ui_sprites.py` | ✅ | Panel Jeda dan Game Over tersembunyi saat scene dibuka untuk diedit. Tombol Menu Utama sementara memuat ulang level (M3) |
-| Knockback & Flash | `Scripts/Misc/` | ✅ | — |
-| Skeleton Mage | `Scripts/Enemies/SkeletonMageAI.cs`, `MagicProjectile.cs`, `Prefabs/SkeletonMage.prefab`, `Animations/SkeletonMage/` | ✅ | Belum ada yang aktif di Dungeon Kastel sejak cabang bawah dihapus. Animasi hanya samping |
-| Goblin Swordsman | `Scripts/Enemies/GoblinSwordsmanAI.cs`, `Prefabs/GoblinSwordsman.prefab`, `Animations/Goblin/` | ✅ | Belum ada yang aktif di Dungeon Kastel sejak cabang bawah dihapus. Animasi hanya samping (kiri/kanan) |
-| Slime | `Scripts/Enemies/SlimeAI.cs`, `EnemyPathfinding.cs`, `EnemyHealth.cs`, `Prefabs/Slime.prefab` | ✅ | Dash Ram sudah jalan (M1). Sprite frame Wind-up/Dash/Recovery belum ada, sementara pakai squash/stretch skala |
-| Environment | `Scenes/DungeonKastel.unity`, `Tilemap/DungeonKastel/`, `Sprites/Props/`, `Sprites/Obstacle and Other/` | 🟡 | Interior dalam penataan manual. Collider tanpa sprite dan collider yang tertinggal sudah dibersihkan |
-| Ruang Aman Ki Lintang | `Sprites/Obstacle and Other/Safe_Room_Ki_Lintang/`, `Scenes/DungeonKastel.unity` | 🟡 | Dialog V2, tempa dan pemulihan terpasang. Gerbang utara aktif. Distribusi Nyr menunggu pengisian musuh dan loot |
-| Bar HP musuh | `Scripts/UI/EnemyHealthBar.cs`, tiga prefab musuh reguler | ✅ | Slime 2, Goblin Swordsman 4, Skeleton Mage 3 tebasan dasar |
-| Fungsi ruangan | `Scripts/Dungeon/` (`DungeonRoom`, `DungeonGate`, `FinishGate`, `TreasureChest`), `Prefabs/Pickups/NyrCrystalRed.prefab` | ✅ | Gerbang finis dan penjara menunggu arena bersih |
-| Sprite Laras & Bima | `Sprites/Laras/`, `Sprites/Bima/` | 🟡 | Cleanup manual, animasi |
-| Orc Warlord | `Prefabs/OrcWarlord.prefab`, `OrcWarlordAI.cs`, `OrcPresentation.cs` | ✅ | M8, balancing perlu playtest |
-| Goblin Mage, alur, audio | — | ❌ | Lihat bagian 17 |
+| Sistem | Status di branch playtest | Lokasi utama |
+|---|---|---|
+| Arka | Gerak, aiming pedang, tebasan, dodge, stamina, Heart, animasi gugur | `Assets/Scripts/Player/` |
+| Laras | Tab, busur, panah, dan kursor bidik. Akses awal khusus Editor | `Assets/Scripts/Player/PlayerController.Laras.cs` |
+| Musuh reguler | Slime, Goblin Swordsman dan Berserker, Skeleton Mage dan Shadow Mage. Balancing masih perlu uji | `Assets/Scripts/Enemies/`, `Assets/Prefabs/` |
+| Ki Lintang | Percakapan, tiga upgrade, pemulihan, dan bonus jalur | `Assets/Scripts/Upgrade/`, `Assets/Data/Forge/` |
+| Level dan gerbang | Jalur atas, selatan, utara, safe room, arena, penjara, ruang tangga. Arka digambar di atas musuh dan di bawah properti interior | `Assets/Scenes/DungeonKastel.unity`, `Assets/Scripts/Dungeon/` |
+| Checkpoint dan UI | Batu manual, checkpoint cerita, Game Over, jeda, HUD, dan guide interaksi | `Assets/Scripts/Dungeon/CheckpointRun.cs`, `Assets/Prefabs/CheckpointStone.prefab`, `Assets/Scripts/UI/` |
+| Grakthar | Dua fase dengan enam serangan, gerbang berkunci, dan pembuka yang dapat dilewati | `Assets/Prefabs/OrcWarlord.prefab`, `Assets/Scripts/Enemies/OrcWarlordAI.cs` |
+| Prolog dan reuni | Prolog bergambar, klip altar, reuni Laras, akses keluar. Tangga menjadi batas konten playable | `Assets/Scripts/UI/PrologueCinematic.cs`, `Assets/Scripts/UI/GraktharDialogue.Reunion.cs` |
+| Penyelesaian Expo | Layar penutup, audio, QA dan durasi 5–10 menit masih perlu dikerjakan atau divalidasi | Bagian 17–18 |
 
 **Bersih-bersih aset (6 Des 2026, selesai):**
 - Dihapus: `Destructible.cs`, `RandomIdleAnimation.cs`, objek & sprite **Ghost**, prefab Rock1–3 / barrel / Bush VFX / Death VFX (lama), sprite obstacle & player/slime lama yang tidak dipakai, `coba.anim`, `New Animation.anim`, `Slime1.controller`, palet `Coba` + tile miliknya, folder `_Recovery/`, sisa template Unity (scene template, `InputSystem_Actions`).
@@ -752,12 +759,12 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 | **M2 ✅** | Daya + Dodge i-frames + HUD Heart & Daya | Bagian 6.3–6.5 & 10.1 terpenuhi |
 | **M3 ✅** | Death & Game Over | Heart 0 → Game Over → Ulangi berfungsi |
 | **M4 ✅** | Drop, pickup, counter kristal | Roll 75/25, Heart penuh → kristal, counter menyala saat ≥ 5 |
-| **M5** | Goblin Mage + Nyr Bolt (5.2) | Jaga jarak, telegraph cast terlihat, proyektil lurus, bisa di-dodge |
-| **M6** | Meja Tempa Lentera + 3 upgrade (8) | Stat, pemulihan, saldo dan kunjungan ulang benar selama satu run |
-| **M7** | Susun level: Awakening, Floor 1, Floor 2, Upgrade Chamber, Boss Chamber, ruang Laras | Bisa jalan dari awal sampai pintu boss |
-| **M8** | Orc Warlord + bar HP boss (5.3) | 3 serangan per fase, bisa dikalahkan |
-| **M9** | Prolog, rescue Laras, To Be Continued | Demo bisa dimainkan dari awal sampai akhir |
-| **M10** | Bersih-bersih aset lama (16), audio dasar, playtest 5–10 menit | Acceptance criteria (bagian 18) terpenuhi |
+| **M5 🟡** | Combat mage sudah memakai Skeleton Mage dan Shadow Mage | Validasi keterbacaan tembakan ganda dan peralihan ke melee. Goblin Mage masih konsep |
+| **M6 ✅** | Meja Tempa Lentera, pemulihan, bonus jalur, dan tiga upgrade | Validasi saldo dan pilihan peningkatan pada playtest penuh |
+| **M7 ✅** | Dungeon Kastel, safe room, tiga jalur eksplorasi, arena dan penjara | Uji jalur atas dan selatan serta akses ke kunci utara |
+| **M8 ✅** | Orc Warlord dan bar HP boss | Uji keseimbangan kedua fase dan retry arena |
+| **M9 🟡** | Prolog, reuni Laras, dan perjalanan sampai tangga sudah terpasang | Tambahkan layar penutup demo |
+| **M10 🟡** | Aset prototipe sudah dibersihkan | Selesaikan audio dan validasi sesi 5–10 menit |
 
 ---
 
@@ -769,7 +776,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 4. Tebasan dan Dodge mengonsumsi Daya.
 5. Daya beregenerasi setelah tidak digunakan.
 6. Slime mengejar dan melakukan **Dash Ram** dengan telegraph yang terbaca.
-7. Goblin Mage menjaga jarak dan menembakkan Nyr Bolt.
+7. Skeleton Mage dan Shadow Mage menembak dari jauh serta memukul dari dekat tanpa dash menghindar.
 8. Semua serangan musuh punya telegraph, attack, dan recovery yang terbaca.
 9. Musuh reguler melakukan satu kali roll reward saat mati.
 10. Reward hanya Nyr Crystal atau Heart Pickup.
@@ -779,7 +786,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 14. Upgrade mengubah statistik Arka dengan benar.
 15. Orc Warlord punya tiga serangan per fase.
 16. Boss dapat dikalahkan.
-17. Pemain mencapai Laras dan memicu ending.
+17. Pemain membebaskan Laras dan mencapai tangga. Layar penutup adalah bagian yang belum terpasang.
 18. Sesi selesai dalam ±5–10 menit setelah balancing.
 
 ---
@@ -791,7 +798,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 - Party: Arka, Laras, Bima. Laras diselamatkan; Bima belum ditemukan.
 - Cerita dimulai dari reruntuhan dan altar yang memindahkan party.
 - Demo: Floor 1, Floor 2, upgrade, boss, rescue ending.
-- Musuh reguler: **Slime (Dash Ram, menerjang dan menabrak — tidak melompat)** dan **Goblin Mage (Nyr Bolt)**.
+- Musuh di scene: Slime, Goblin Swordsman, Goblin Berserker, Skeleton Mage, dan Skeleton Shadow Mage.
 - Boss: Orc Warlord V5, 3 serangan per fase.
 - HUD Heart berupa ikon di kiri atas; bar Daya tepat di bawahnya.
 - Daya untuk Tebasan & Dodge, beregenerasi saat tidak dipakai.
@@ -827,6 +834,7 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 ## 19.3 Riwayat perubahan
 | Versi | Perubahan |
 |---|---|
+| 2.7 | Ringkasan branch playtest, jalur selatan dan utara, checkpoint, guide interaksi, Laras playable, AI mage, gerbang, dan cinematic terbaru. |
 | 2.6 | Revisi pemilik untuk menyeragamkan font ke Romulus dan memperjelas lantai batu top-down pada grid 16 px. |
 | 2.6 | 12 Desember 2026. Atas revisi pemilik, Orc Warlord v2 menggantikan rancangan The Forgotten Knight sebagai satu-satunya boss. HP uji 24 menggantikan 30. |
 | 1.0 | GDD awal Expo MVP |
