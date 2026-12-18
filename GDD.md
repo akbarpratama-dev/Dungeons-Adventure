@@ -768,6 +768,20 @@ Milestone selesai = semua kriteria terpenuhi **dan** dites dengan Play di Unity 
 
 ---
 
+## 17.1 Rencana kontribusi berikutnya
+
+Ketiga fitur ini masih **direncanakan**. Pembagian di bawah bisa dipakai untuk membagi pekerjaan setelah pull.
+
+| Fitur | Cakupan awal | Cek saat playtest |
+|---|---|---|
+| Audio game | SFX tebasan, kena hit, dodge, pickup, gerbang, checkpoint dan UI. Tambahkan ambience dungeon serta musik pertarungan Grakthar | Efek terdengar pada momen yang tepat dan petunjuk serangan tetap terbaca |
+| Minimap | Tampilkan posisi pemain dan bentuk ruangan serta lorong Dungeon Kastel. Detail yang ditampilkan, termasuk area yang belum dijelajahi dan penanda objektif, masih perlu disepakati | Cek posisi dan arah pemain saat berpindah antara jalur atas, selatan, dan utara. Pastikan minimap tidak menutup HUD |
+| Panduan awal dalam game | Tampilkan petunjuk singkat di ruang awal setelah prolog. Gunakan mapping di bagian 6.1 untuk WASD, mouse, klik kiri, Spasi, dan E. Perkenalkan Tab ketika pergantian karakter tersedia | Pemain baru bisa mulai bergerak, menyerang, dodge, dan berinteraksi tanpa membaca GDD |
+
+Utamakan script, aset, dan prefab per fitur. Koordinasikan pemasangan ke `DungeonKastel.unity` sesuai aturan bagian 20 agar perubahan scene antaranggota tim tidak bertabrakan.
+
+---
+
 # 18. Acceptance Criteria Demo
 
 1. Pemain menyelesaikan prolog dan memahami alasan Arka di dungeon.
